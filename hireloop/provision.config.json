@@ -1,0 +1,26 @@
+{
+  "project": "hireloop",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": [
+    "*"
+  ],
+  "tenants": [
+    {
+      "key": "talentbridge",
+      "label": "TalentBridge Search",
+      "tenantName": "TalentBridge Search",
+      "email": "hireloop.talentbridge@example.com",
+      "fullName": "Alex Morgan"
+    },
+    {
+      "key": "northstar",
+      "label": "Northstar People",
+      "tenantName": "Northstar People",
+      "email": "hireloop.northstar@example.com",
+      "fullName": "Riley Chen"
+    }
+  ]
+}

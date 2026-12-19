@@ -1,0 +1,184 @@
+{
+  "at": "2026-12-19T12:03:03.451Z",
+  "rows": [
+    {
+      "id": "I01",
+      "label": "POST identity register",
+      "status": 201,
+      "brief": "201 {\"id\":\"node_1797681782999_iykif7vkk\",\"message\":\"Registration successful. Please check your email to verify your account.\"}",
+      "detail": "{\"id\":\"node_1797681782999_iykif7vkk\",\"message\":\"Registration successful. Please check your email to verify your account.\"}"
+    },
+    {
+      "id": "I02",
+      "label": "POST identity login BEFORE verification",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Account not verified\",\"code\":\"ACCOUNT_NOT_VERIFIED\",\"timestamp\":\"2026-12-19T12:03:03.213Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/login\",\"method\":\"POST\",\"requestId\":\"3eae6e7c-9cd9-423d-8988-8b5c06904f17\",\"context\":{\"tenantId\":\"e…",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Account not verified\",\"code\":\"ACCOUNT_NOT_VERIFIED\",\"timestamp\":\"2026-12-19T12:03:03.213Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/login\",\"method\":\"POST\",\"requestId\":\"3eae6e7c-9cd9-423d-898"
+    },
+    {
+      "id": "I03",
+      "label": "POST identity verify wrong token",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid or expired verification token\",\"code\":\"TOKEN_ERROR\",\"timestamp\":\"2026-12-19T12:03:03.218Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/verify\",\"method\":\"POST\",\"requestId\":\"37478dd1-8867-47da-93b7-59929db803f1\",\"stack\":\"Iden…",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid or expired verification token\",\"code\":\"TOKEN_ERROR\",\"timestamp\":\"2026-12-19T12:03:03.218Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/verify\",\"method\":\"POST\",\"requestId\":\"37478dd1-88"
+    },
+    {
+      "id": "I04",
+      "label": "POST identity verify correct token",
+      "status": 200,
+      "brief": "200 {\"verified\":true}",
+      "detail": "{\"verified\":true}"
+    },
+    {
+      "id": "I05",
+      "label": "POST identity login after verify",
+      "status": 200,
+      "brief": "200 {\"accessToken\":\"eyJ<REDACTED_JWT>…",
+      "detail": {
+        "status": 200,
+        "keys": [
+          "accessToken",
+          "refreshToken",
+          "expiresIn",
+          "user"
+        ],
+        "hasAccess": true,
+        "hasRefresh": true,
+        "expiresIn": 900,
+        "userKeys": [
+          "id",
+          "createdAt",
+          "tier",
+          "entityType",
+          "_isVerified",
+          "tenantId",
+          "name",
+          "email",
+          "updatedAt"
+        ],
+        "passwordRedacted": true
+      }
+    },
+    {
+      "id": "I06",
+      "label": "GET identity me",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681782999_iykif7vkk\",\"createdAt\":\"2026-12-19T12:03:02.999Z\",\"tier\":\"gold\",\"entityType\":\"Member\",\"_isVerified\":true,\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe End User\",\"email\":\"probe.enduser.1797681782915@example.com\",\"updatedAt\":\"2026-12-19T12:03:03.232Z\"}",
+      "detail": {
+        "status": 200,
+        "id": "node_1797681782999_iykif7vkk",
+        "email": "probe.enduser.1797681782915@example.com",
+        "name": "Probe End User",
+        "hasPassword": false
+      }
+    },
+    {
+      "id": "I07",
+      "label": "end-user token on foreign tenant /me (expect 401/403)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired token\",\"timestamp\":\"2026-12-19T12:03:03.339Z\",\"path\":\"/api/v1/identity/4cb3cbdc-2be9-4cea-854e-f97c5787507a/me\",\"method\":\"GET\",\"requestId\":\"c8a35b69-e825-43e7-a8af-5aa658a79044\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired token\",\"timestamp\":\"2026-12-19T12:03:03.339Z\",\"path\":\"/api/v1/identity/4cb3cbdc-2be9-4cea-854e-f97c5787507a/me\",\"method\":\"GET\",\"requestId\":\"c8a35b69-e825-43e7-a8af-5aa658a79044\"}"
+    },
+    {
+      "id": "I08",
+      "label": "POST identity refresh",
+      "status": 200,
+      "brief": "200 {\"accessToken\":\"eyJ<REDACTED_JWT>…",
+      "detail": {
+        "status": 200,
+        "keys": [
+          "accessToken",
+          "expiresIn"
+        ],
+        "newAccess": true,
+        "rotatedRefresh": true,
+        "expiresIn": 900
+      }
+    },
+    {
+      "id": "I09",
+      "label": "refresh token used on foreign tenant (expect 401/403)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired refresh token\",\"code\":\"TOKEN_ERROR\",\"timestamp\":\"2026-12-19T12:03:03.347Z\",\"path\":\"/api/v1/identity/4cb3cbdc-2be9-4cea-854e-f97c5787507a/refresh\",\"method\":\"POST\",\"requestId\":\"dc6e61ea-303d-4400-954b-2b025f30ba64\",\"stack\":\"Identit…",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired refresh token\",\"code\":\"TOKEN_ERROR\",\"timestamp\":\"2026-12-19T12:03:03.347Z\",\"path\":\"/api/v1/identity/4cb3cbdc-2be9-4cea-854e-f97c5787507a/refresh\",\"method\":\"POST\",\"requestId\":\"dc6e61ea-303d-"
+    },
+    {
+      "id": "I10",
+      "label": "end-user token on Dynamic REST GET Task (expect 401/403)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.349Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"210c5a97-334f-4aed-93b0-a540736da48d\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.349Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"210c5a97-334f-4aed-93b0-a540736da48d\"}"
+    },
+    {
+      "id": "I11",
+      "label": "end-user token on Dynamic REST POST query",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.351Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"1212bf9a-6145-440f-a913-54c5662dd61f\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.351Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"1212bf9a-6145-440f-a913-54c5662dd61f\"}"
+    },
+    {
+      "id": "I12",
+      "label": "end-user token on Dynamic GraphQL (expect 401/403)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.354Z\",\"path\":\"/api/v1/dynamic-gql/eedf88fc-88db-463b-b19e-e424da8b1e55\",\"method\":\"POST\",\"requestId\":\"a1da87b8-9ee3-4f91-93f2-d28f3bdac553\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.354Z\",\"path\":\"/api/v1/dynamic-gql/eedf88fc-88db-463b-b19e-e424da8b1e55\",\"method\":\"POST\",\"requestId\":\"a1da87b8-9ee3-4f91-93f2-d28f3bdac553\"}"
+    },
+    {
+      "id": "I13",
+      "label": "end-user token on /auth/me (expect 401)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.355Z\",\"path\":\"/api/v1/auth/me\",\"method\":\"GET\",\"requestId\":\"bef9c99b-b7ac-4f77-9658-fa5130dd07a4\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"timestamp\":\"2026-12-19T12:03:03.355Z\",\"path\":\"/api/v1/auth/me\",\"method\":\"GET\",\"requestId\":\"bef9c99b-b7ac-4f77-9658-fa5130d"
+    },
+    {
+      "id": "I14",
+      "label": "POST identity logout",
+      "status": 200,
+      "brief": "200 {\"message\":\"Logout successful\"}",
+      "detail": "{\"message\":\"Logout successful\"}"
+    },
+    {
+      "id": "I15",
+      "label": "refresh after logout (expect 401)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired refresh token\",\"code\":\"TOKEN_ERROR\",\"timestamp\":\"2026-12-19T12:03:03.359Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/refresh\",\"method\":\"POST\",\"requestId\":\"2669f18f-dcb5-4677-8418-5deac77d7531\",\"stack\":\"Identit…",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired refresh token\",\"code\":\"TOKEN_ERROR\",\"timestamp\":\"2026-12-19T12:03:03.359Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/refresh\",\"me"
+    },
+    {
+      "id": "I16",
+      "label": "me with access token after logout (JWT still valid?)",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681782999_iykif7vkk\",\"createdAt\":\"2026-12-19T12:03:02.999Z\",\"tier\":\"gold\",\"entityType\":\"Member\",\"_isVerified\":true,\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe End User\",\"email\":\"probe.enduser.1797681782915@example.com\",\"updatedAt\":\"2026-12-19T12:03:03.232Z\"}",
+      "detail": "{\"id\":\"node_1797681782999_iykif7vkk\",\"createdAt\":\"2026-12-19T12:03:02.999Z\",\"tier\":\"gold\",\"entityType\":\"Member\",\"_isVerified\":true,\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe End User\",\"email\":\"probe."
+    },
+    {
+      "id": "I17",
+      "label": "duplicate identity register (expect 409)",
+      "status": 409,
+      "brief": "409 {\"statusCode\":409,\"error\":\"Conflict\",\"message\":\"An account with this identifier already exists\",\"code\":\"IDENTIFIER_EXISTS\",\"timestamp\":\"2026-12-19T12:03:03.370Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/register\",\"method\":\"POST\",\"requestId\":\"59963b28-5b85-4c82-bb83-ef11c92c7f6f\"…",
+      "detail": "{\"statusCode\":409,\"error\":\"Conflict\",\"message\":\"An account with this identifier already exists\",\"code\":\"IDENTIFIER_EXISTS\",\"timestamp\":\"2026-12-19T12:03:03.370Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/register\",\"method\":\"POST\",\"requestId"
+    },
+    {
+      "id": "I18",
+      "label": "identity login wrong password (expect 401)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\",\"code\":\"INVALID_CREDENTIALS\",\"timestamp\":\"2026-12-19T12:03:03.443Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/login\",\"method\":\"POST\",\"requestId\":\"3aa736be-f921-4834-8bf7-d70f9f550ed6\",\"context\":{\"tenantId\":\"…",
+      "detail": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\",\"code\":\"INVALID_CREDENTIALS\",\"timestamp\":\"2026-12-19T12:03:03.443Z\",\"path\":\"/api/v1/identity/eedf88fc-88db-463b-b19e-e424da8b1e55/login\",\"method\":\""
+    },
+    {
+      "id": "I19",
+      "label": "GET identity config",
+      "status": 200,
+      "brief": "200 {\"id\":\"8ee33641-ad47-49ae-b041-bfabce7fa9d6\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"accessTokenExpiryMinutes\":15,\"refreshTokenExpiryDays\":7,\"minPasswordLength\":8,\"requireEmailVerification\":true,\"createdAt\":\"2026-12-19T12:00:08.639Z\",\"updatedAt\":\"2026-12-19T12:00:08.646Z\"}",
+      "detail": {
+        "requireEmailVerification": true,
+        "minPasswordLength": 8,
+        "id": "8ee33641-ad47-49ae-b041-bfabce7fa9d6"
+      }
+    }
+  ],
+  "email": "probe.enduser.1797681782915@example.com",
+  "userId": "node_1797681782999_iykif7vkk",
+  "tokenFound": true,
+  "logoutRefreshStillWorked": false
+}

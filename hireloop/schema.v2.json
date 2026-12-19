@@ -1,0 +1,322 @@
+{
+  "name": "HireLoop ATS",
+  "version": "1.1.0",
+  "description": "Recruitment and applicant tracking: clients, jobs, candidates, applications and interviews.",
+  "entities": [
+    {
+      "name": "Client",
+      "description": "A hiring company that HireLoop recruits for",
+      "fields": [
+        {
+          "name": "companyName",
+          "type": "STRING",
+          "required": true,
+          "description": "Hiring company name",
+          "searchable": true
+        },
+        {
+          "name": "industry",
+          "type": "STRING",
+          "required": false,
+          "description": "Industry vertical"
+        },
+        {
+          "name": "contactName",
+          "type": "STRING",
+          "required": false,
+          "description": "Primary hiring contact"
+        },
+        {
+          "name": "contactEmail",
+          "type": "STRING",
+          "required": false,
+          "description": "Contact email address"
+        },
+        {
+          "name": "tier",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "standard",
+            "preferred",
+            "strategic"
+          ],
+          "description": "Account service tier"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "required": false,
+          "description": "Account notes",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "name": "Job",
+      "description": "An open requisition at a client company",
+      "fields": [
+        {
+          "name": "title",
+          "type": "STRING",
+          "required": true,
+          "description": "Role title",
+          "searchable": true
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "required": false,
+          "description": "Work location"
+        },
+        {
+          "name": "employmentType",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "full_time",
+            "part_time",
+            "contract"
+          ],
+          "description": "Employment type"
+        },
+        {
+          "name": "seniority",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "junior",
+            "mid",
+            "senior",
+            "lead"
+          ],
+          "description": "Seniority level"
+        },
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "open",
+            "on_hold",
+            "closed"
+          ],
+          "description": "Requisition status"
+        },
+        {
+          "name": "salaryMin",
+          "type": "NUMBER",
+          "required": false,
+          "description": "Salary band minimum"
+        },
+        {
+          "name": "salaryMax",
+          "type": "NUMBER",
+          "required": false,
+          "description": "Salary band maximum"
+        },
+        {
+          "name": "openedAt",
+          "type": "DATETIME",
+          "required": false,
+          "description": "Date the role opened"
+        },
+        {
+          "name": "workMode",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "onsite",
+            "hybrid",
+            "remote"
+          ],
+          "description": "Work arrangement"
+        },
+        {
+          "name": "equityBand",
+          "type": "STRING",
+          "required": false,
+          "description": "Equity band offered with the role (e.g. 0.05% – 0.12%)"
+        }
+      ]
+    },
+    {
+      "name": "Candidate",
+      "description": "A person in the HireLoop talent pool",
+      "fields": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "required": true,
+          "description": "Candidate full name",
+          "searchable": true
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "required": false,
+          "description": "Candidate email"
+        },
+        {
+          "name": "headline",
+          "type": "STRING",
+          "required": false,
+          "description": "Professional headline",
+          "searchable": true
+        },
+        {
+          "name": "skills",
+          "type": "STRING_ARRAY",
+          "required": false,
+          "description": "Skills and technologies"
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "required": false,
+          "description": "Candidate location"
+        },
+        {
+          "name": "source",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "referral",
+            "linkedin",
+            "website",
+            "event",
+            "outbound"
+          ],
+          "description": "How the candidate was sourced"
+        },
+        {
+          "name": "yearsExperience",
+          "type": "NUMBER",
+          "required": false,
+          "description": "Years of relevant experience"
+        },
+        {
+          "name": "visaSponsorship",
+          "type": "BOOLEAN",
+          "required": false,
+          "description": "Whether the candidate needs visa sponsorship"
+        }
+      ]
+    },
+    {
+      "name": "Application",
+      "description": "A candidate's application to a job",
+      "fields": [
+        {
+          "name": "stage",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "sourced",
+            "screening",
+            "interview",
+            "offer",
+            "hired",
+            "rejected"
+          ],
+          "description": "Current pipeline stage"
+        },
+        {
+          "name": "score",
+          "type": "NUMBER",
+          "required": false,
+          "description": "Recruiter score 1-5"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "required": false,
+          "description": "Recruiter notes",
+          "searchable": true
+        },
+        {
+          "name": "appliedAt",
+          "type": "DATETIME",
+          "required": false,
+          "description": "Date added to the pipeline"
+        }
+      ]
+    },
+    {
+      "name": "Interview",
+      "description": "An interview scheduled for an application",
+      "fields": [
+        {
+          "name": "scheduledAt",
+          "type": "DATETIME",
+          "required": false,
+          "description": "Interview start time"
+        },
+        {
+          "name": "format",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "video",
+            "phone",
+            "onsite"
+          ],
+          "description": "Interview format"
+        },
+        {
+          "name": "interviewer",
+          "type": "STRING",
+          "required": false,
+          "description": "Interviewer name"
+        },
+        {
+          "name": "outcome",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "pending",
+            "passed",
+            "failed"
+          ],
+          "description": "Interview outcome"
+        },
+        {
+          "name": "feedback",
+          "type": "TEXT",
+          "required": false,
+          "description": "Interview feedback"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "HAS_JOB",
+      "sourceEntityName": "Client",
+      "targetEntityName": "Job",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Jobs opened by a client"
+    },
+    {
+      "name": "HAS_APPLICATION",
+      "sourceEntityName": "Job",
+      "targetEntityName": "Application",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Applications to a job"
+    },
+    {
+      "name": "SUBMITTED_APPLICATION",
+      "sourceEntityName": "Candidate",
+      "targetEntityName": "Application",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Applications made by a candidate"
+    },
+    {
+      "name": "HAS_INTERVIEW",
+      "sourceEntityName": "Application",
+      "targetEntityName": "Interview",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Interviews scheduled for an application"
+    }
+  ]
+}

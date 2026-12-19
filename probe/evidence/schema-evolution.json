@@ -1,0 +1,219 @@
+{
+  "at": "2026-12-19T12:00:31.857Z",
+  "rows": [
+    {
+      "id": "S01",
+      "label": "schema diff v2 (additive)",
+      "status": 200,
+      "brief": "200 ",
+      "detail": {
+        "exit": 0,
+        "stdout": "{\"file\":\"/tmp/flxbl-probe/schema.v2.json\",\"remote\":{\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\"},\"added\":[{\"kind\":\"entity\",\"description\":\"Entity ProbeDoc (4 fields)\"},{\"kind\":\"field\",\"entity\":\"Task\",\"field\":\"reviewNote\",\"description\":\"Task.reviewNote: STRING\"}],\"removed\":[],\"changed\":[],\"breakingChanges\":[],\"hasChanges\":true}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "S02",
+      "label": "schema migrate v2 --yes --json",
+      "status": 200,
+      "brief": "200 ",
+      "detail": {
+        "exit": 0,
+        "stdout": "{\"schemaId\":\"15caf03c-f237-4f86-9e82-2e5138676021\",\"version\":\"1.1.0\",\"migrationId\":\"2d72327f-5cb8-4ad1-8c35-889898d4a9b7\",\"status\":\"PENDING\",\"schemaStatus\":\"MIGRATING\",\"breakingChanges\":[],\"executed\":false}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "S03",
+      "label": "migration status after poll",
+      "status": 200,
+      "brief": "200 ",
+      "detail": {
+        "id": "2d72327f-5cb8-4ad1-8c35-889898d4a9b7",
+        "tenantSchemaId": "15caf03c-f237-4f86-9e82-2e5138676021",
+        "fromVersion": "1.0.0",
+        "toVersion": "1.1.0",
+        "status": "COMPLETED",
+        "progress": 100,
+        "processedNodes": 8,
+        "totalNodes": 8,
+        "startedAt": "2026-12-19T12:00:30.366Z",
+        "completedAt": "2026-12-19T12:00:30.612Z",
+        "createdAt": "2026-12-19T12:00:30.352Z",
+        "operations": [
+          {
+            "id": "5340207d-9c5d-472b-b8d4-59c27b716d3a",
+            "migrationId": "2d72327f-5cb8-4ad1-8c35-889898d4a9b7",
+            "operationType": "ADD_FIELD",
+            "entityName": "Task",
+            "details": {
+              "required": false,
+              "fieldName": "reviewNote",
+              "fieldType": "STRING",
+              "defaultValue": ""
+            },
+            "status": "COMPLETED",
+            "createdAt": "2026-12-19T12:00:30.352Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "label": "schema migration-status (CLI)",
+      "status": 200,
+      "brief": "200 ",
+      "detail": {
+        "exit": 0,
+        "stdout": "{\"id\":\"2d72327f-5cb8-4ad1-8c35-889898d4a9b7\",\"tenantSchemaId\":\"15caf03c-f237-4f86-9e82-2e5138676021\",\"fromVersion\":\"1.0.0\",\"toVersion\":\"1.1.0\",\"status\":\"COMPLETED\",\"progress\":100,\"processedNodes\":8,\"totalNodes\":8,\"startedAt\":\"2026-12-19T12:00:30.366Z\",\"completedAt\":\"2026-12-19T12:00:30.612Z\",\"createdAt\":\"2026-12-19T12:00:30.352Z\",\"operations\":[{\"id\":\"5340207d-9c5d-472b-b8d4-59c27b716d3a\",\"migrationId\":\"2d72327f-5cb8-4ad1-8c35-889898d4a9b7\",\"operationType\":\"ADD_FIELD\",\"entityName\":\"Task\",\"details\":{\"required\":false,\"fieldName\":\"reviewNote\",\"fieldType\":\"STRING\",\"defaultValue\":\"\"},\"status\":\"COMPLETED\",\"createdAt\":\"2026-12-19T12:00:30.352Z\"}]}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "S05",
+      "label": "schema active v1.1.0?",
+      "status": 200,
+      "brief": "200 ",
+      "detail": {
+        "v2": {
+          "version": "1.1.0",
+          "status": "ACTIVE",
+          "isActive": true
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "label": "old data preserved after v2",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"reviewNote\":\"\",\"title\":\"QA1 alpha apple task\",\"estim…",
+      "detail": {
+        "n": 8,
+        "firstKeys": [
+          "id",
+          "labels",
+          "tenantId",
+          "entityType",
+          "createdAt",
+          "updatedAt",
+          "dueAt",
+          "reviewNote",
+          "title",
+          "estimateHours",
+          "priority",
+          "done"
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "label": "PATCH old task with new v2 field reviewNote",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T12:00:31.158Z\",\"reviewNote\":\"QA review note v2\",\"priority\":\"medium\",\"estimateHours\":2.5,\"title\":\"QA1 cherry task…",
+      "detail": {
+        "status": 200,
+        "reviewNote": "QA review note v2"
+      }
+    },
+    {
+      "id": "S08",
+      "label": "query new v2 field",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T12:00:31.158Z\",\"reviewNote\":\"QA review note v2\",\"priority\":\"medium\",\"estimateHours\":2.5,\"title\":\"QA1 ch…",
+      "detail": {
+        "n": 1,
+        "reviewNote": "QA review note v2"
+      }
+    },
+    {
+      "id": "S09",
+      "label": "create ProbeDoc (new entity) with 8-dim vector",
+      "status": 201,
+      "brief": "201 {\"id\":\"node_1797681631205_u3fhqbjep\",\"labels\":[\"ProbeDoc\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"ProbeDoc\",\"createdAt\":\"2026-12-19T12:00:31.205Z\",\"updatedAt\":\"2026-12-19T12:00:31.205Z\",\"rank\":1,\"label\":\"QA doc zero\",\"embedding\":[1,0,0,0,0,0,0,0],\"category\":\"greek\"}",
+      "detail": {
+        "status": 201,
+        "id": "node_1797681631205_u3fhqbjep",
+        "dims": 8
+      }
+    },
+    {
+      "id": "S10",
+      "label": "schema diff v3-breaking (remove Task.estimateHours)",
+      "status": 200,
+      "brief": "200 ",
+      "detail": {
+        "exit": 0,
+        "stdout": "{\"file\":\"/tmp/flxbl-probe/schema.v3-breaking.json\",\"remote\":{\"name\":\"Showcase Capability Probe\",\"version\":\"1.1.0\"},\"added\":[],\"removed\":[{\"kind\":\"field\",\"entity\":\"Task\",\"field\":\"estimateHours\",\"description\":\"Task.estimateHours: FLOAT\"}],\"changed\":[],\"breakingChanges\":[{\"type\":\"FIELD_REMOVED\",\"entity\":\"Task\",\"field\":\"estimateHours\",\"description\":\"Field \\\"estimateHours\\\" will be removed from \\\"Task\\\". Data in this field will be lost.\"}],\"hasChanges\":true}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "S11",
+      "label": "schema migrate v3 WITHOUT --yes (must not apply)",
+      "status": 500,
+      "brief": "500 ",
+      "detail": {
+        "exit": 7,
+        "stdout": "",
+        "stderr": "{\"error\":true,\"code\":\"BREAKING_CHANGE\",\"message\":\"Breaking changes detected. Review and re-run with --yes to accept.\",\"exitCode\":7,\"details\":{\"schemaId\":\"aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"version\":\"1.2.0\",\"migrationId\":\"4365898f-8160-4921-ba6a-f39314993083\",\"schemaStatus\":\"PENDING_MIGRATION\",\"breakingChanges\":[{\"type\":\"field_removed\",\"entityName\":\"Task\",\"fieldName\":\"estimateHours\",\"descriptio"
+      }
+    },
+    {
+      "id": "S12",
+      "label": "breaking change not auto-applied; v1.1.0 still ACTIVE",
+      "status": 200,
+      "brief": "200 ",
+      "detail": [
+        {
+          "version": "1.2.0",
+          "status": "PENDING_MIGRATION",
+          "isActive": false
+        },
+        {
+          "version": "1.1.0",
+          "status": "ACTIVE",
+          "isActive": true
+        },
+        {
+          "version": "1.0.0",
+          "status": "SUPERSEDED",
+          "isActive": false
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "label": "old field estimateHours still queryable before confirm",
+      "status": 503,
+      "brief": "503 {\"statusCode\":503,\"error\":\"Service Unavailable\",\"message\":\"Schema migration is pending confirmation for tenant eedf88fc-88db-463b-b19e-e424da8b1e55. The Dynamic API is temporarily unavailable. Please try again later.\",\"timestamp\":\"2026-12-19T12:00:31.650Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method…",
+      "detail": {}
+    },
+    {
+      "id": "S15",
+      "label": "schema migrate v3 WITH --yes",
+      "status": 500,
+      "brief": "500 ",
+      "detail": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "{\"error\":true,\"code\":\"SERVER_ERROR\",\"message\":\"Migration 'unknown' failed during operation 'create_schema_version': Failed to create schema version: Migration '4365898f-8160-4921-ba6a-f39314993083' is pending tenant confirmation for schema 'aa79c85e-91b4-4d50-9776-b7a76c88dabb'\",\"exitCode\":1,\"details\":{\"statusCode\":500,\"timestamp\":\"2026-12-19T12:00:31.824Z\",\"path\":\"/api/v1/schemas/15caf03c-f237-4f"
+      }
+    },
+    {
+      "id": "S17",
+      "label": "data preserved after breaking v3",
+      "status": 503,
+      "brief": "503 {\"statusCode\":503,\"error\":\"Service Unavailable\",\"message\":\"Schema migration is pending confirmation for tenant eedf88fc-88db-463b-b19e-e424da8b1e55. The Dynamic API is temporarily unavailable. Please try again later.\",\"timestamp\":\"2026-12-19T12:00:31.852Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method…",
+      "detail": {
+        "firstKeys": []
+      }
+    },
+    {
+      "id": "S18",
+      "label": "removed field estimateHours filter after v3",
+      "status": 503,
+      "brief": "503 {\"statusCode\":503,\"error\":\"Service Unavailable\",\"message\":\"Schema migration is pending confirmation for tenant eedf88fc-88db-463b-b19e-e424da8b1e55. The Dynamic API is temporarily unavailable. Please try again later.\",\"timestamp\":\"2026-12-19T12:00:31.857Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method…",
+      "detail": "{\"statusCode\":503,\"error\":\"Service Unavailable\",\"message\":\"Schema migration is pending confirmation for tenant eedf88fc-88db-463b-b19e-e424da8b1e55. The Dynamic API is temporarily unavailable. Please try again later.\",\"timestamp\":\"2026-12-19T12:00:31.857Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method"
+    }
+  ]
+}

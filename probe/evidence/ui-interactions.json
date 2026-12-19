@@ -1,0 +1,117 @@
+{
+  "dataExplorerTask": {
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer / Task Data Explorer Showcase Capability Probe · v1.3.0 Viewing Task records Schema Editor Refresh Create Record ENTITIES Workspace Task Note ProbeDoc Member Data Explorer Browse, create, edit, and delete records for your schema entities. The Data Explorer provides server-side search, sorting, and pagination for optimal performance with large datasets. Select an entity from the sidebar to view its records Use checkboxes to select multiple records for batch operations Click on any record to view details and edit or delete it TASK RECORDS Server-side search, sorting, pagination, and record actions Records Rows per page: 8 records found ID title done priority dueAt reviewNote Created Updated node_179... QA1 alpha apple task HIGH 2026-12-20 11:00 2026-12-19 12:52 2026-12-19 12:52 node_179... QA1 banana task LOW 2026-12-18 11:00 2026-12-19 12:52 2026-12-19 12:52 node_179... QA1 cherry task MEDIUM QA review note v2 2026-12-19 12:52 2026-12-19 13:00 node_179... QA1 date task HIGH 2026-12-19 12:52 2026-12-19 12:52 node_179... QA1 elderberry task LOW 2026-12-22 11:00 2026-12-19 12:52 2026-12-19 12:52 node_179... QA1 fig task MEDIUM 2026-12-21 11:00 2026-12-19 12:52 2026-12-19 12:52 node_179... QA1 key test target LOW 2026-12-19 12:55 2026-12-19 12:55 node_179... QA1 keyed create LOW 2026-12-19 12:55 2026-12-19 12:55",
+    "errors": [
+      "A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some",
+      "A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some",
+      "A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some"
+    ]
+  },
+  "apiKeyDialog": {
+    "text": "Create API Key API keys provide programmatic access to your data. Select specific scopes to limit what the key can access. Keys with no scopes will have no access. Name * A descriptive name to identify this API key Custom Prefix (optional) Use letters, numbers, underscores, or hyphens. A random prefix is generated when omitted. Select Permissions 0 SELECTED ENTITY PERMISSIONS Select all entity permissions Deselect all entity permissions Member 0/4 Note 0/4 ProbeDoc 0/4 Task 0/4 Workspace 0/4 RELATIONSHIP PERMISSIONS Select all relationship permissions Deselect all relationship permissions HAS_NOTE 0/4 HAS_TASK 0/4 Set expiration date Optionally set when this API key should expire Cancel Create API Key",
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "My Integration Key",
+        "name": "",
+        "aria": null,
+        "value": ""
+      },
+      {
+        "type": "text",
+        "placeholder": "prod, staging, or ci",
+        "name": "",
+        "aria": null,
+        "value": ""
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": "Select all Member permissions",
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": "Select all Note permissions",
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "value": false
+      }
+    ],
+    "buttons": [
+      "Select all entity permissions",
+      "Deselect all entity permissions",
+      "Member\n\n0/4",
+      "Note\n\n0/4",
+      "ProbeDoc\n\n0/4",
+      "Task\n\n0/4",
+      "Workspace\n\n0/4",
+      "Select all relationship permissions",
+      "Deselect all relationship permissions",
+      "HAS_NOTE\n\n0/4"
+    ]
+  },
+  "apiKeyAfter": {
+    "submitErr": null,
+    "maskedText": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing API Keys Manage programmatic access to your data Create API Key PROGRAMMATIC ACCESS 14 keys configured Name Prefix Scopes Created Expires Last Used Actions ui-probe-key schemapod_<redacted>... 0 SCOPES Dec 19, 2026 Never Never probe-qa-wsCreate2 schemapod_<redacted>... 2 SCOPES Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-wsCreate schemapod_<redacted>... 2 SCOPES Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-expired EXPIRED schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Dec 19, 2026 Never probe-qa-taskCreateOnly schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 12:55 PM probe-qa-wsRead schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 12:56 PM probe-qa-entityReadWild schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-relCreate schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-relRead schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 12:55 PM probe-qa-taskAll schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Never probe-qa-taskReadCreate schemapod_<redacted>... 2 SCOPES Dec 19, 2026 Never Dec 19, 2026, 12:55 PM probe-qa-taskRead schemapod_<redacted>... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-empty schemapod_<redacted>... 0 SCOPES Dec 19, 2026 Never Dec 19, 2026,",
+    "createdRow": true,
+    "newPlaintextShown": true
+  }
+}

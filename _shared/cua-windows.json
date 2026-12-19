@@ -1,0 +1,12 @@
+{
+  "note": "Chrome incognito windows owned by this session, all opened at http://localhost:5180/ hub. Use ONLY your assigned window with window-level CUA calls (setValue/invoke/click/getAccessibilityTree/getScreenshot). Do not use app-level keyboard/activate unless absolutely necessary. Each window can navigate via window.invoke on a link (e.g. 'Open RelayDesk'). To go back to the hub, invoke the app's 'Showcase hub' link.",
+  "windows": {
+    "relaydesk": "5874",
+    "fieldledger": "5885",
+    "shiftkind": "5894",
+    "hireloop": "5903",
+    "stockroom": "5912",
+    "probe": "5921"
+  },
+  "lead": "5854"
+}

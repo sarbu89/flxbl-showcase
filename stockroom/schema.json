@@ -1,0 +1,259 @@
+{
+  "name": "Stockroom",
+  "version": "1.1.0",
+  "description": "Inventory & purchasing for independent retailers: suppliers, products, purchase orders and stock movements.",
+  "entities": [
+    {
+      "name": "Supplier",
+      "description": "A wholesaler or distributor that supplies products to the store",
+      "fields": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Supplier trading name"
+        },
+        {
+          "name": "contactEmail",
+          "type": "STRING",
+          "required": true,
+          "description": "Orders and invoices contact email"
+        },
+        {
+          "name": "leadTimeDays",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Typical lead time from order to delivery, in days"
+        },
+        {
+          "name": "rating",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Reliability rating from 1 to 5"
+        },
+        {
+          "name": "active",
+          "type": "BOOLEAN",
+          "required": true,
+          "description": "Whether the supplier is currently approved for ordering"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "required": false,
+          "searchable": true,
+          "description": "Ordering notes, rep details and terms"
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "description": "A stocked SKU in the catalogue",
+      "fields": [
+        {
+          "name": "sku",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Stock keeping unit code"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Product name"
+        },
+        {
+          "name": "category",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "fasteners",
+            "tools",
+            "electrical",
+            "safety",
+            "plumbing",
+            "other"
+          ],
+          "description": "Merchandise category"
+        },
+        {
+          "name": "unitCost",
+          "type": "FLOAT",
+          "required": true,
+          "description": "What the store pays per unit"
+        },
+        {
+          "name": "unitPrice",
+          "type": "FLOAT",
+          "required": true,
+          "description": "Shelf price per unit"
+        },
+        {
+          "name": "reorderPoint",
+          "type": "NUMBER",
+          "required": true,
+          "description": "On-hand level at or below which the SKU should be reordered"
+        },
+        {
+          "name": "stockOnHand",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Units currently on the shelf"
+        },
+        {
+          "name": "active",
+          "type": "BOOLEAN",
+          "required": true,
+          "description": "Whether the SKU is actively stocked"
+        },
+        {
+          "name": "binCode",
+          "type": "STRING",
+          "required": false,
+          "searchable": true,
+          "description": "Shelf / bin location code (added in v2)"
+        },
+        {
+          "name": "abcClass",
+          "type": "ENUM",
+          "required": false,
+          "enumValues": [
+            "A",
+            "B",
+            "C"
+          ],
+          "description": "ABC velocity classification (added in v2)"
+        }
+      ]
+    },
+    {
+      "name": "PurchaseOrder",
+      "description": "A purchase order sent to a supplier",
+      "fields": [
+        {
+          "name": "reference",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Human-readable purchase order reference"
+        },
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "draft",
+            "sent",
+            "partial",
+            "received",
+            "cancelled"
+          ],
+          "description": "Order lifecycle state"
+        },
+        {
+          "name": "expectedAt",
+          "type": "DATETIME",
+          "required": true,
+          "description": "Expected delivery date"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "required": false,
+          "searchable": true,
+          "description": "Delivery instructions or buyer notes"
+        }
+      ]
+    },
+    {
+      "name": "Movement",
+      "description": "A stock ledger entry recording a change to a product's on-hand quantity",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "receipt",
+            "issue",
+            "adjustment",
+            "return"
+          ],
+          "description": "Why stock moved"
+        },
+        {
+          "name": "quantity",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Signed change to stockOnHand (receipts and returns positive, issues negative, adjustments signed)"
+        },
+        {
+          "name": "reason",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Short explanation of the movement"
+        },
+        {
+          "name": "occurredAt",
+          "type": "DATETIME",
+          "required": true,
+          "description": "When the stock change happened"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "SUPPLIES",
+      "sourceEntityName": "Supplier",
+      "targetEntityName": "Product",
+      "cardinality": "ONE_TO_MANY",
+      "description": "The supplier that provides a product"
+    },
+    {
+      "name": "HAS_PURCHASE_ORDER",
+      "sourceEntityName": "Supplier",
+      "targetEntityName": "PurchaseOrder",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Purchase orders placed with a supplier"
+    },
+    {
+      "name": "ORDERS",
+      "sourceEntityName": "PurchaseOrder",
+      "targetEntityName": "Product",
+      "cardinality": "MANY_TO_MANY",
+      "description": "Products ordered on a purchase order, with ordered and received quantities",
+      "fields": [
+        {
+          "name": "quantity",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Units ordered on this line"
+        },
+        {
+          "name": "unitCost",
+          "type": "FLOAT",
+          "required": true,
+          "description": "Agreed cost per unit on this line"
+        },
+        {
+          "name": "receivedQuantity",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Units received against this line so far"
+        }
+      ]
+    },
+    {
+      "name": "HAS_MOVEMENT",
+      "sourceEntityName": "Product",
+      "targetEntityName": "Movement",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Stock ledger entries for a product"
+    }
+  ]
+}

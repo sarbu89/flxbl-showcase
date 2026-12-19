@@ -1,0 +1,253 @@
+{
+  "at": "2026-12-19T11:59:41.915Z",
+  "rows": [
+    {
+      "id": "R01",
+      "label": "[viewer] GET Task list (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 alpha appl…",
+      "detail": "0",
+      "expect": "200"
+    },
+    {
+      "id": "R02",
+      "label": "[viewer] GET Task by id (expect 200)",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T11:52:41.926Z\",\"estimateHours\":2,\"priority\":\"medium\",\"title\":\"QA1 cherry task\",\"done\":false}",
+      "detail": "id,labels,tenantId,entityType",
+      "expect": "200"
+    },
+    {
+      "id": "R03",
+      "label": "[viewer] POST query Task (expect 200)",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": "n=1",
+      "expect": "200"
+    },
+    {
+      "id": "R04",
+      "label": "[viewer] GQL tasks query (expect 200)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}",
+      "detail": "n=obj",
+      "expect": "200"
+    },
+    {
+      "id": "R05",
+      "label": "[viewer] POST Task create (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create Task entities.\",\"timestamp\":\"2026-12-19T11:59:41.476Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"POST\",\"requestId\":\"9a95824e-f388-44c8-b0fd-8684bf6eef20\"}",
+      "detail": "You do not have permission to create Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "R06",
+      "label": "[viewer] PATCH Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to update Task entities.\",\"timestamp\":\"2026-12-19T11:59:41.484Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681161926_gjjf6c6og\",\"method\":\"PATCH\",\"requestId\":\"c18190cf-c9b8-445a-9c77-bc1228a5c6ac\"}",
+      "detail": "You do not have permission to update Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "R07",
+      "label": "[viewer] DELETE Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to delete Task entities.\",\"timestamp\":\"2026-12-19T11:59:41.490Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681161926_gjjf6c6og\",\"method\":\"DELETE\",\"requestId\":\"bc995132-05a2-4202-a63a-1504cd1746b8\"}",
+      "detail": "You do not have permission to delete Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "R08",
+      "label": "[viewer] GET rel list HAS_TASK (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"relationship\":{\"id\":\"rel_140f3846-f52e-484c-ad55-23faf218a250\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161878_s8erxh62i\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"properties\":{},\"createdAt\":\"2026-12-19T11:52:42.107Z\",\"updatedAt\":\"2026-12-19T11:…",
+      "detail": "0,1",
+      "expect": "200"
+    },
+    {
+      "id": "R09",
+      "label": "[viewer] POST rel create HAS_TASK (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_TASK relationships.\",\"timestamp\":\"2026-12-19T11:59:41.528Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"requestId\":\"82dd4f06-e9fd-44a6-89ea-b7d015d605…",
+      "detail": "You do not have permission to create HAS_TASK relationships.",
+      "expect": "403"
+    },
+    {
+      "id": "R10",
+      "label": "[viewer] GQL createTask mutation (expect FORBIDDEN)",
+      "status": 200,
+      "brief": "200 {\"data\":null,\"errors\":[{\"message\":\"You do not have permission to perform this action\",\"locations\":[{\"line\":1,\"column\":12}],\"path\":[\"createTask\"],\"extensions\":{\"code\":\"FORBIDDEN\",\"errorId\":\"2c8544b6-cc8b-44ba-acc7-1d649075759d\",\"originalError\":{\"name\":\"GraphQLError\",\"message\":\"You do not have permiss…",
+      "detail": "GQL: FORBIDDEN You do not have permission to perform this action",
+      "expect": "FORBIDDEN"
+    },
+    {
+      "id": "R11",
+      "label": "[viewer] GET /schemas (expect 200 or 403)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"54af8325-dc…",
+      "detail": "0",
+      "expect": "200 or 403"
+    },
+    {
+      "id": "R12",
+      "label": "[viewer] GET /users (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Tenant owner or admin authority is required for this operation\",\"timestamp\":\"2026-12-19T11:59:41.570Z\",\"path\":\"/api/v1/users\",\"method\":\"GET\",\"requestId\":\"526e0282-745f-4e75-a06d-917f64ede11d\"}",
+      "detail": "Tenant owner or admin authority is required for this operation",
+      "expect": "403"
+    },
+    {
+      "id": "R13",
+      "label": "[viewer] GET /keys (expect 403)",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "",
+      "expect": "403"
+    },
+    {
+      "id": "R14",
+      "label": "[viewer] POST /keys read scope (expect 403 or 201)",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"c581f918-35b4-4b54-a43f-07f2bdfc3d3f\",\"name\":\"probe-viewer-key\",\"prefix\":\"schemapod_d9c769a5\",\"scopes\":[\"entity:Task:read\"],\"createdAt\":\"2026-12-19T11:59:41.650Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>\"…",
+      "detail": "apiKey,plaintextKey",
+      "expect": "403 or 201"
+    },
+    {
+      "id": "R15",
+      "label": "[viewer] POST /keys write scope (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Scope 'entity:Task:create' exceeds user permissions for user '4ae25aad-6049-4cdd-b1ae-043a640ddb74'. API keys cannot grant permissions the user does not have. Valid scope formats: 'entity:{EntityName}:{operation}' (e.g. 'entity:Product:read'), 'relati…",
+      "detail": "Scope 'entity:Task:create' exceeds user permissions for user '4ae25aad-6049-4cdd-b1ae-043a640ddb74'. API keys cannot grant permissions the u",
+      "expect": "403"
+    },
+    {
+      "id": "R16",
+      "label": "[viewer] POST /roles (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Tenant owner or admin authority is required for this operation\",\"timestamp\":\"2026-12-19T11:59:41.671Z\",\"path\":\"/api/v1/roles\",\"method\":\"POST\",\"requestId\":\"a6b36ada-0eb2-4525-9a0b-a7effbc28784\"}",
+      "detail": "Tenant owner or admin authority is required for this operation",
+      "expect": "403"
+    },
+    {
+      "id": "R17",
+      "label": "[viewer] PUT schema (expect 403)",
+      "status": 200,
+      "brief": "200 {\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"54af8325-dc9…",
+      "detail": "id,tenantId,name,version",
+      "expect": "403"
+    },
+    {
+      "id": "R18",
+      "label": "[editor] POST Task create (expect 201)",
+      "status": 201,
+      "brief": "201 {\"id\":\"node_1797681581691_dmqfa91n9\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:59:41.691Z\",\"updatedAt\":\"2026-12-19T11:59:41.691Z\",\"priority\":\"medium\",\"title\":\"QA1 editor create\",\"done\":false}",
+      "detail": "id,labels,tenantId,entityType",
+      "expect": "201"
+    },
+    {
+      "id": "R19",
+      "label": "[editor] PATCH Task (expect 200)",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T11:59:41.707Z\",\"estimateHours\":2.5,\"priority\":\"medium\",\"title\":\"QA1 cherry task\",\"done\":false}",
+      "detail": "id,labels,tenantId,entityType",
+      "expect": "200"
+    },
+    {
+      "id": "R20",
+      "label": "[editor] DELETE Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to delete Task entities.\",\"timestamp\":\"2026-12-19T11:59:41.728Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681161926_gjjf6c6og\",\"method\":\"DELETE\",\"requestId\":\"0aac96d6-977e-42f3-9d15-c08a907f3e39\"}",
+      "detail": "You do not have permission to delete Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "R21",
+      "label": "[editor] GET rel list HAS_TASK (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"relationship\":{\"id\":\"rel_140f3846-f52e-484c-ad55-23faf218a250\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161878_s8erxh62i\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"properties\":{},\"createdAt\":\"2026-12-19T11:52:42.107Z\",\"updatedAt\":\"2026-12-19T11:…",
+      "detail": "0,1",
+      "expect": "200"
+    },
+    {
+      "id": "R22",
+      "label": "[editor] POST rel create HAS_TASK (expect 201)",
+      "status": 201,
+      "brief": "201 {\"id\":\"rel_5105892d-f454-45ca-bafb-1e685b456bf5\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161975_aimpr8u0w\",\"properties\":{},\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:59:41.773Z\",\"updatedAt\":\"2026-12-19T11:59:41.773Z\"}",
+      "detail": "id,type,sourceId,targetId",
+      "expect": "201"
+    },
+    {
+      "id": "R23",
+      "label": "[editor] GQL createTask mutation (expect 200)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"createTask\":{\"id\":\"node_1797681581793_ooeq4wkxw\",\"title\":\"QA1 editor gql\"}}}",
+      "detail": "n=obj",
+      "expect": "200"
+    },
+    {
+      "id": "R24",
+      "label": "[editor] GET /schemas (expect 200 or 403)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"54af8325-dc…",
+      "detail": "0",
+      "expect": "200 or 403"
+    },
+    {
+      "id": "R25",
+      "label": "[editor] GET /keys (expect 403)",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "",
+      "expect": "403"
+    },
+    {
+      "id": "R26",
+      "label": "[editor] GET /users (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Tenant owner or admin authority is required for this operation\",\"timestamp\":\"2026-12-19T11:59:41.818Z\",\"path\":\"/api/v1/users\",\"method\":\"GET\",\"requestId\":\"18a3e244-00d4-4bae-8843-2bd23396c66b\"}",
+      "detail": "Tenant owner or admin authority is required for this operation",
+      "expect": "403"
+    },
+    {
+      "id": "R27",
+      "label": "[norole] GET Task list (no roles) (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T11:59:41.825Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"94c91244-7b54-4b0c-89c9-59b095112044\"}",
+      "detail": "You do not have permission to read Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "R28",
+      "label": "[norole] POST query Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T11:59:41.832Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"722c5b8c-7db4-48a2-b614-a1581a3fafd5\"}",
+      "detail": "You do not have permission to read Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "R29",
+      "label": "[norole] GQL tasks query (expect FORBIDDEN)",
+      "status": 200,
+      "brief": "200 {\"data\":null,\"errors\":[{\"message\":\"You do not have permission to perform this action\",\"locations\":[{\"line\":1,\"column\":9}],\"path\":[\"tasks\"],\"extensions\":{\"code\":\"FORBIDDEN\",\"errorId\":\"fbb6a884-ddf7-4eac-8fc8-bd8f9704a3c6\",\"originalError\":{\"name\":\"GraphQLError\",\"message\":\"You do not have permission to…",
+      "detail": "GQL: FORBIDDEN You do not have permission to perform this action",
+      "expect": "FORBIDDEN"
+    },
+    {
+      "id": "R30",
+      "label": "[norole] GET /schemas (expect 200 or 403)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"54af8325-dc…",
+      "detail": "0",
+      "expect": "200 or 403"
+    },
+    {
+      "id": "R31",
+      "label": "[norole] GET /auth/me (expect 200)",
+      "status": 200,
+      "brief": "200 {\"id\":\"5e8ab5bd-c908-4536-96fe-82436b0955a4\",\"email\":\"showcase.probe.norole@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"tenant\":{\"id\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe Alpha Labs\",\"status\":\"ACTIVE\",\"plan\":{\"plan\":\"TRIAL\",\"status\":\"TRIALING\"},\"canSelfRestore\":fa…",
+      "detail": "id,email,tenantId,tenant",
+      "expect": "200"
+    }
+  ]
+}

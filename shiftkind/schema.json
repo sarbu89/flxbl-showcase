@@ -1,0 +1,231 @@
+{
+  "name": "ShiftKind",
+  "version": "1.1.0",
+  "description": "Volunteer and program coordination for community nonprofits: programs run shifts, volunteers sign up and log hours. v1.1 adds transport need and emergency contacts.",
+  "entities": [
+    {
+      "name": "Program",
+      "description": "A volunteer program run by the organization",
+      "fields": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "required": true,
+          "description": "Program name",
+          "searchable": true
+        },
+        {
+          "name": "category",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "food",
+            "housing",
+            "education",
+            "environment",
+            "health"
+          ],
+          "description": "Program category"
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "required": false,
+          "description": "Short public description of the program"
+        },
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "active",
+            "upcoming",
+            "archived"
+          ],
+          "description": "Program lifecycle status"
+        },
+        {
+          "name": "startDate",
+          "type": "DATETIME",
+          "required": true,
+          "description": "Program start date"
+        },
+        {
+          "name": "endDate",
+          "type": "DATETIME",
+          "required": false,
+          "description": "Program end date"
+        }
+      ]
+    },
+    {
+      "name": "Shift",
+      "description": "A single volunteer shift within a program",
+      "fields": [
+        {
+          "name": "title",
+          "type": "STRING",
+          "required": true,
+          "description": "Shift title",
+          "searchable": true
+        },
+        {
+          "name": "startsAt",
+          "type": "DATETIME",
+          "required": true,
+          "description": "Shift start date and time"
+        },
+        {
+          "name": "endsAt",
+          "type": "DATETIME",
+          "required": true,
+          "description": "Shift end date and time"
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "required": true,
+          "description": "Where volunteers meet",
+          "searchable": true
+        },
+        {
+          "name": "capacity",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Maximum number of volunteers"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "required": false,
+          "description": "Instructions for volunteers"
+        },
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "open",
+            "full",
+            "cancelled"
+          ],
+          "description": "Shift status"
+        },
+        {
+          "name": "transportNeeded",
+          "type": "BOOLEAN",
+          "required": false,
+          "description": "Whether this shift involves transport (rides or driving) so it can be flagged in the UI",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "Volunteer",
+      "description": "A volunteer in the organization's directory",
+      "fields": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "required": true,
+          "description": "Volunteer full name",
+          "searchable": true
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "required": true,
+          "description": "Contact email",
+          "searchable": true
+        },
+        {
+          "name": "phone",
+          "type": "STRING",
+          "required": false,
+          "description": "Contact phone"
+        },
+        {
+          "name": "skills",
+          "type": "STRING_ARRAY",
+          "required": false,
+          "description": "Skills the volunteer brings"
+        },
+        {
+          "name": "availability",
+          "type": "STRING_ARRAY",
+          "required": false,
+          "description": "Days or times the volunteer is available"
+        },
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "active",
+            "inactive"
+          ],
+          "description": "Directory status"
+        },
+        {
+          "name": "emergencyContact",
+          "type": "STRING",
+          "required": false,
+          "description": "Emergency contact name and phone for the volunteer"
+        }
+      ]
+    },
+    {
+      "name": "Signup",
+      "description": "A volunteer's signup for a shift",
+      "fields": [
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": [
+            "confirmed",
+            "attended",
+            "no_show",
+            "cancelled"
+          ],
+          "description": "Signup status"
+        },
+        {
+          "name": "hours",
+          "type": "FLOAT",
+          "required": false,
+          "description": "Hours credited after attendance"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "required": false,
+          "description": "Coordinator notes"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "HAS_SHIFT",
+      "sourceEntityName": "Program",
+      "targetEntityName": "Shift",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Shifts that belong to a program"
+    },
+    {
+      "name": "HAS_SIGNUP",
+      "sourceEntityName": "Shift",
+      "targetEntityName": "Signup",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Signups on a shift"
+    },
+    {
+      "name": "MADE_SIGNUP",
+      "sourceEntityName": "Volunteer",
+      "targetEntityName": "Signup",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Signups made by a volunteer"
+    }
+  ]
+}

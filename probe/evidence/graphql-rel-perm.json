@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-19T12:02:29.523Z",
+  "rows": [
+    {
+      "id": "P01",
+      "label": "create key entity:Workspace:read+create",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"0edd71a9-80b8-4f7c-abd4-cb32bc762c8c\",\"name\":\"probe-qa-wsCreate\",\"prefix\":\"schemapod_c7c3850d\",\"scopes\":[\"entity:Workspace:read\",\"entity:Workspace:create\"],\"createdAt\":\"2026-12-19T12:02:28.946Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "status": 201,
+        "scopes": [
+          "entity:Workspace:read",
+          "entity:Workspace:create"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "label": "GraphQL addWorkspaceHasTask with entity:Workspace:create key (LACKS relationship scope)",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Cannot query field \\\"success\\\" on type \\\"RelationshipResult\\\".\",\"locations\":[{\"line\":1,\"column\":115}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"fb624110-0e98-4bb6-a104-777ab94766e0\",\"stack\":\"GraphQLError: Cannot query field \\\"success\\\" on type \\\"RelationshipResul…",
+      "detail": "{\"errors\":[{\"message\":\"Cannot query field \\\"success\\\" on type \\\"RelationshipResult\\\".\",\"locations\":[{\"line\":1,\"column\":115}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"fb624110-0e98-4bb6-a104-777ab94766e0\",\"stack\":\"GraphQLError: Cannot query field \\\"success\\\" on type \\\"RelationshipResult\\\".\\n    at Object.Field (/Users/marko/Developer/"
+    },
+    {
+      "id": "P03",
+      "label": "REST POST rel create with same entity:Workspace:create key",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_TASK relationships.\",\"timestamp\":\"2026-12-19T12:02:29.126Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"requestId\":\"29891440-9347-4364-9d13-35275c47e0…",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_TASK relationships.\",\"timestamp\":\"2026-12-19T12:02:29.126Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"requestId\":\"29891440-9347-4364-9d13-35275c47e0"
+    },
+    {
+      "id": "P04",
+      "label": "GraphQL addWorkspaceHasTask with relationship:HAS_TASK:create key",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Cannot query field \\\"success\\\" on type \\\"RelationshipResult\\\".\",\"locations\":[{\"line\":1,\"column\":115}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"16997061-b944-4d73-b7df-0610bfc9f331\",\"stack\":\"GraphQLError: Cannot query field \\\"success\\\" on type \\\"RelationshipResul…",
+      "detail": "{\"errors\":[{\"message\":\"Cannot query field \\\"success\\\" on type \\\"RelationshipResult\\\".\",\"locations\":[{\"line\":1,\"column\":115}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"16997061-b944-4d73-b7df-0610bfc9f331\",\"stack\":\"GraphQLError: Cannot query field \\\"success\\\" on type \\\"RelationshipResult\\\".\\n    at Object.Field (/Users/marko/Developer/"
+    },
+    {
+      "id": "P05",
+      "label": "REST POST rel create with relationship:HAS_TASK:create key",
+      "status": 201,
+      "brief": "201 {\"id\":\"rel_b4158305-111d-4b0b-a525-7fbf8887d106\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161991_uidbjwwwc\",\"properties\":{},\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T12:02:29.335Z\",\"updatedAt\":\"2026-12-19T12:02:29.335Z\"}",
+      "detail": {
+        "status": 201,
+        "id": "rel_b4158305-111d-4b0b-a525-7fbf8887d106"
+      }
+    },
+    {
+      "id": "P06",
+      "label": "alpha entity:*:read API key on foreign tenant GraphQL path (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:02:29.429Z\",\"path\":\"/api/v1/dynamic-gql/4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"method\":\"POST\",\"requestId\":\"5a5d0f28-bec2-4fa1-bda9-2e1b35246da1\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:02:29.429Z\",\"path\":\"/api/v1/dynamic-gql/4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"method\":\"POST\",\"requestId\":\"5a5d0f28-bec2-4fa1-bda9-2e1b35246da1\"}"
+    },
+    {
+      "id": "P07",
+      "label": "alpha taskRead API key on own GraphQL path (expect 200)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}",
+      "detail": "{\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}"
+    }
+  ],
+  "wsCreateId": "0edd71a9-80b8-4f7c-abd4-cb32bc762c8c"
+}

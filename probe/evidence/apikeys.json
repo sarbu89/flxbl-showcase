@@ -1,0 +1,473 @@
+{
+  "at": "2026-12-19T11:56:00.723Z",
+  "rows": [
+    {
+      "id": "K01",
+      "label": "create key empty []",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"92befeb8-66d9-45b4-89c2-54037c426142\",\"name\":\"probe-qa-empty\",\"prefix\":\"schemapod_6699b011\",\"scopes\":[],\"createdAt\":\"2026-12-19T11:55:56.844Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>\"}",
+      "detail": {
+        "scopes": [],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K02",
+      "label": "create key taskRead [\"entity:Task:read\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"e5eb84d1-7c45-4ce5-a042-51950f58cff0\",\"name\":\"probe-qa-taskRead\",\"prefix\":\"schemapod_9911aa93\",\"scopes\":[\"entity:Task:read\"],\"createdAt\":\"2026-12-19T11:55:56.925Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "entity:Task:read"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K03",
+      "label": "create key taskReadCreate [\"entity:Task:read\",\"entity:Task:create\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"a95ed3d3-c5a4-40a6-bc1b-d9f6ae3ad6f8\",\"name\":\"probe-qa-taskReadCreate\",\"prefix\":\"schemapod_f0a55da7\",\"scopes\":[\"entity:Task:read\",\"entity:Task:create\"],\"createdAt\":\"2026-12-19T11:55:57.004Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "entity:Task:read",
+          "entity:Task:create"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K04",
+      "label": "create key taskAll [\"entity:Task:*\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"0250d29b-d22d-414e-a84b-92d1002e88c5\",\"name\":\"probe-qa-taskAll\",\"prefix\":\"schemapod_f3b32eba\",\"scopes\":[\"entity:Task:*\"],\"createdAt\":\"2026-12-19T11:55:57.082Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>\"}",
+      "detail": {
+        "scopes": [
+          "entity:Task:*"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K05",
+      "label": "create key relRead [\"relationship:HAS_TASK:read\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"45839a99-7b11-42b7-99b4-432a4e320e07\",\"name\":\"probe-qa-relRead\",\"prefix\":\"schemapod_f3ce8c1e\",\"scopes\":[\"relationship:HAS_TASK:read\"],\"createdAt\":\"2026-12-19T11:55:57.159Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "relationship:HAS_TASK:read"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K06",
+      "label": "create key relCreate [\"relationship:HAS_TASK:create\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"bfe9fd47-b2ec-4027-8529-17115aeaff05\",\"name\":\"probe-qa-relCreate\",\"prefix\":\"schemapod_2f63cada\",\"scopes\":[\"relationship:HAS_TASK:create\"],\"createdAt\":\"2026-12-19T11:55:57.237Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "relationship:HAS_TASK:create"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K07",
+      "label": "create key wildcard [\"*\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"a999e93e-c421-47a4-a38f-a3d4309c667b\",\"name\":\"probe-qa-wildcard\",\"prefix\":\"schemapod_15bdde9a\",\"scopes\":[\"*\"],\"createdAt\":\"2026-12-19T11:55:57.314Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>\"}",
+      "detail": {
+        "scopes": [
+          "*"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K08",
+      "label": "create key entityReadWild [\"entity:*:read\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"8cc586a8-48b5-42b7-82f4-af28cc2bc0f6\",\"name\":\"probe-qa-entityReadWild\",\"prefix\":\"schemapod_5b962237\",\"scopes\":[\"entity:*:read\"],\"createdAt\":\"2026-12-19T11:55:57.391Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "entity:*:read"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K09",
+      "label": "create key entityAllWild [\"entity:*:*\"]",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Scope 'entity:*:*' exceeds user permissions for user 'f9a05008-213a-4cf1-bed6-c6c390d8b57a'. API keys cannot grant permissions the user does not have. Wildcard scope 'entity:*:*' requires the user to hold 'entity:*:create, entity:*:read, entity:*:upda…",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Scope 'entity:*:*' exceeds user permissions for user 'f9a05008-213a-4cf1-bed6-c6c390d8b57a'. API keys cannot grant permissions the user does not have. Wildcard scope 'entity:*:*' requires the user to hold 'entity:*:create, entity:*:read, entity:*:update, entity:*:delete' or an explicit wildcard permission such as 'entity:*:*'. Valid scope formats: '"
+    },
+    {
+      "id": "K10",
+      "label": "create key wsRead [\"entity:Workspace:read\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"e58e5095-4ef8-4451-aa96-aa572bc8677b\",\"name\":\"probe-qa-wsRead\",\"prefix\":\"schemapod_fd7fa817\",\"scopes\":[\"entity:Workspace:read\"],\"createdAt\":\"2026-12-19T11:55:57.481Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "entity:Workspace:read"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K11",
+      "label": "create key taskCreateOnly [\"entity:Task:create\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"b7631e6b-294f-4da5-a0e3-242a744d01c5\",\"name\":\"probe-qa-taskCreateOnly\",\"prefix\":\"schemapod_9bcc85ca\",\"scopes\":[\"entity:Task:create\"],\"createdAt\":\"2026-12-19T11:55:57.558Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "entity:Task:create"
+        ],
+        "expiresAt": null
+      }
+    },
+    {
+      "id": "K12",
+      "label": "create key badOp [\"entity:Task:fly\"]",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid scope format 'entity:Task:fly': Expected an entity, relationship, or wildcard scope. Valid scope formats: 'entity:{EntityName}:{operation}' (e.g. 'entity:Product:read'), 'relationship:{RelationshipName}:{operation}' (e.g. 'relationship:HAS_C…",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid scope format 'entity:Task:fly': Expected an entity, relationship, or wildcard scope. Valid scope formats: 'entity:{EntityName}:{operation}' (e.g. 'entity:Product:read'), 'relationship:{RelationshipName}:{operation}' (e.g. 'relationship:HAS_CONTACT:create'), or '*' for full access. '*' is also allowed in the name or operation segments (e.g."
+    },
+    {
+      "id": "K13",
+      "label": "create key badEntity [\"entity:Nope:read\"]",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid scope format 'entity:Nope:read': Entity 'Nope' does not exist in the tenant's active schema. Use an existing entity name or a wildcard scope (e.g. 'entity:*:read').. Valid scope formats: 'entity:{EntityName}:{operation}' (e.g. 'entity:Produc…",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid scope format 'entity:Nope:read': Entity 'Nope' does not exist in the tenant's active schema. Use an existing entity name or a wildcard scope (e.g. 'entity:*:read').. Valid scope formats: 'entity:{EntityName}:{operation}' (e.g. 'entity:Product:read'), 'relationship:{RelationshipName}:{operation}' (e.g. 'relationship:HAS_CONTACT:create'), or"
+    },
+    {
+      "id": "K14",
+      "label": "create key sourceNameAsRel [\"relationship:Workspace:read\"]",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid scope format 'relationship:Workspace:read': Relationship 'Workspace' does not exist in the tenant's active schema. Use an existing relationship name or a wildcard scope (e.g. 'relationship:*:read').. Valid scope formats: 'entity:{EntityName}…",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Invalid scope format 'relationship:Workspace:read': Relationship 'Workspace' does not exist in the tenant's active schema. Use an existing relationship name or a wildcard scope (e.g. 'relationship:*:read').. Valid scope formats: 'entity:{EntityName}:{operation}' (e.g. 'entity:Product:read'), 'relationship:{RelationshipName}:{operation}' (e.g. 'rel"
+    },
+    {
+      "id": "K15",
+      "label": "create key expired [\"*\"]",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"b1862d4a-7822-4040-a9a9-933c80ad7ec8\",\"name\":\"probe-qa-expired\",\"prefix\":\"schemapod_2f01cd35\",\"scopes\":[\"*\"],\"createdAt\":\"2026-12-19T11:55:57.660Z\",\"expiresAt\":\"2026-12-19T11:54:56.746Z\",\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "scopes": [
+          "*"
+        ],
+        "expiresAt": "2026-12-19T11:54:56.746Z"
+      }
+    },
+    {
+      "id": "K16",
+      "label": "[empty] GET Task list (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T11:55:57.757Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"bd5c7231-5531-4b0f-851e-9499c9a3658b\"}",
+      "detail": "You do not have permission to read Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K17",
+      "label": "[empty] query POST (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T11:55:57.832Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"d3a7ef6e-ff17-44a4-af29-24063b0c9e52\"}",
+      "detail": "You do not have permission to read Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K18",
+      "label": "[empty] GET /auth/me (expect 403)",
+      "status": 200,
+      "brief": "200 {\"id\":\"f9a05008-213a-4cf1-bed6-c6c390d8b57a\",\"email\":\"showcase.probe.alpha@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"tenant\":{\"id\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe Alpha Labs\",\"status\":\"ACTIVE\",\"plan\":{\"plan\":\"TRIAL\",\"status\":\"TRIALING\"},\"canSelfRestore\":fal…",
+      "detail": "id,email,tenantId,tenant",
+      "expect": "403"
+    },
+    {
+      "id": "K19",
+      "label": "[empty] GET /schemas (unscoped key control-plane GET allowed?) (expect 200 per guard contract)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"54af8325-dc…",
+      "detail": "0",
+      "expect": "200 per guard contract"
+    },
+    {
+      "id": "K20",
+      "label": "[taskRead] GET Task list (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 alpha appl…",
+      "detail": "0",
+      "expect": "200"
+    },
+    {
+      "id": "K21",
+      "label": "[taskRead] GET Task by id (expect 200)",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 alpha apple…",
+      "detail": "id,labels,tenantId,entityType,createdAt",
+      "expect": "200"
+    },
+    {
+      "id": "K22",
+      "label": "[taskRead] query POST Task (expect 200)",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": "n=1",
+      "expect": "200"
+    },
+    {
+      "id": "K23",
+      "label": "[taskRead] GET Workspace list (other entity) (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Workspace entities.\",\"timestamp\":\"2026-12-19T11:55:58.301Z\",\"path\":\"/api/v1/dynamic/Workspace\",\"method\":\"GET\",\"requestId\":\"47e6d209-0710-4744-b4fc-2744ae42c1d5\"}",
+      "detail": "You do not have permission to read Workspace entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K24",
+      "label": "[taskRead] POST Task create (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create Task entities.\",\"timestamp\":\"2026-12-19T11:55:58.374Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"POST\",\"requestId\":\"f5e518e0-28b1-4be9-9106-817445ff04c9\"}",
+      "detail": "You do not have permission to create Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K25",
+      "label": "[taskRead] PATCH Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to update Task entities.\",\"timestamp\":\"2026-12-19T11:55:58.447Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681161878_s8erxh62i\",\"method\":\"PATCH\",\"requestId\":\"b7a0ffaa-8306-4f88-8a27-c048e32c8b0d\"}",
+      "detail": "You do not have permission to update Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K26",
+      "label": "[taskRead] DELETE Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to delete Task entities.\",\"timestamp\":\"2026-12-19T11:55:58.522Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681161878_s8erxh62i\",\"method\":\"DELETE\",\"requestId\":\"d53bd357-1114-46d7-b07c-69e0dc68c50e\"}",
+      "detail": "You do not have permission to delete Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K27",
+      "label": "[taskRead] GET rel list HAS_TASK (entity scope only) (expect 403 (rel scope needed))",
+      "status": 429,
+      "brief": "429 {\"statusCode\":429,\"error\":\"Too Many Requests\",\"message\":\"ThrottlerException: Too Many Requests\",\"retryAfter\":60}",
+      "detail": "ThrottlerException: Too Many Requests",
+      "expect": "403 (rel scope needed)"
+    },
+    {
+      "id": "K28",
+      "label": "[taskRead] GQL query tasks (expect 200)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}",
+      "detail": "n=undefined",
+      "expect": "200"
+    },
+    {
+      "id": "K29",
+      "label": "[taskRead] GQL mutation createTask (expect 403)",
+      "status": 200,
+      "brief": "200 {\"data\":null,\"errors\":[{\"message\":\"You do not have permission to perform this action\",\"locations\":[{\"line\":1,\"column\":12}],\"path\":[\"createTask\"],\"extensions\":{\"code\":\"FORBIDDEN\",\"errorId\":\"2face9a3-01ee-42d4-8e6f-bbb7e33fc784\",\"originalError\":{\"name\":\"GraphQLError\",\"message\":\"You do not have permiss…",
+      "detail": "GQL error: You do not have permission to perform this action",
+      "expect": "403"
+    },
+    {
+      "id": "K30",
+      "label": "[taskRead] GET /auth/me (control plane) (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T11:55:58.758Z\",\"path\":\"/api/v1/auth/me\",\"method\":\"GET\",\"requestId\":\"0a9f4567-26dc-44ca-98b8-8b887669e780\"}",
+      "detail": "API keys with data-plane scopes cannot access control-plane endpoints.",
+      "expect": "403"
+    },
+    {
+      "id": "K31",
+      "label": "[taskRead] GET /schemas (control plane, scoped) (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T11:55:58.832Z\",\"path\":\"/api/v1/schemas\",\"method\":\"GET\",\"requestId\":\"64564d96-ed18-48b7-a698-7b4178834a65\"}",
+      "detail": "API keys with data-plane scopes cannot access control-plane endpoints.",
+      "expect": "403"
+    },
+    {
+      "id": "K32",
+      "label": "[taskRead] POST /keys (control plane write) (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys cannot modify control-plane resources. Use a user token.\",\"timestamp\":\"2026-12-19T11:55:58.903Z\",\"path\":\"/api/v1/keys\",\"method\":\"POST\",\"requestId\":\"cc4f6985-8235-445c-837b-20b3f5b5d98f\"}",
+      "detail": "API keys cannot modify control-plane resources. Use a user token.",
+      "expect": "403"
+    },
+    {
+      "id": "K33",
+      "label": "[taskReadCreate] POST Task create (expect 201)",
+      "status": 201,
+      "brief": "201 {\"id\":\"node_1797681358975_fgeoxchy8\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:55:58.975Z\",\"updatedAt\":\"2026-12-19T11:55:58.975Z\",\"priority\":\"low\",\"title\":\"QA1 keyed create\",\"done\":false}",
+      "detail": "id,labels,tenantId,entityType,createdAt",
+      "expect": "201"
+    },
+    {
+      "id": "K34",
+      "label": "[taskReadCreate] PATCH Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to update Task entities.\",\"timestamp\":\"2026-12-19T11:55:59.056Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681357671_y07p37pr0\",\"method\":\"PATCH\",\"requestId\":\"6c9d0733-e69f-48a6-8dfa-432c2c5a89c3\"}",
+      "detail": "You do not have permission to update Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K35",
+      "label": "[taskReadCreate] DELETE Task (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to delete Task entities.\",\"timestamp\":\"2026-12-19T11:55:59.130Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681357671_y07p37pr0\",\"method\":\"DELETE\",\"requestId\":\"1b2df392-6682-4457-8d77-b7caebf15a19\"}",
+      "detail": "You do not have permission to delete Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K36",
+      "label": "[taskCreateOnly] GET Task list (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T11:55:59.226Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"b9cd5b8a-2380-4688-b774-8e4e9550c590\"}",
+      "detail": "You do not have permission to read Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K37",
+      "label": "[relRead] GET rel list HAS_TASK (expect 200)",
+      "status": 429,
+      "brief": "429 {\"statusCode\":429,\"error\":\"Too Many Requests\",\"message\":\"ThrottlerException: Too Many Requests\",\"retryAfter\":60}",
+      "detail": "ThrottlerException: Too Many Requests",
+      "expect": "200"
+    },
+    {
+      "id": "K38",
+      "label": "[relRead] GET Task list (no entity scope) (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T11:55:59.301Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"8f7e7f87-de36-42fd-9b13-183019f93208\"}",
+      "detail": "You do not have permission to read Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K39",
+      "label": "[relRead] POST rel create (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_TASK relationships.\",\"timestamp\":\"2026-12-19T11:55:59.375Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"requestId\":\"853d9928-7747-49c0-ac97-2b48e58ec8…",
+      "detail": "You do not have permission to create HAS_TASK relationships.",
+      "expect": "403"
+    },
+    {
+      "id": "K40",
+      "label": "[relCreate] POST rel create (expect 403 (wrong rel scope))",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_NOTE relationships.\",\"timestamp\":\"2026-12-19T11:55:59.456Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_NOTE\",\"method\":\"POST\",\"requestId\":\"a6db0611-9453-48a2-aed7-c666e4dc78…",
+      "detail": "You do not have permission to create HAS_NOTE relationships.",
+      "expect": "403 (wrong rel scope)"
+    },
+    {
+      "id": "K41",
+      "label": "[relCreate] POST rel create HAS_TASK (expect 201)",
+      "status": 201,
+      "brief": "201 {\"id\":\"rel_3650feb0-993c-413a-871a-0614b4463c1e\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161908_yp9qhituo\",\"properties\":{},\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:55:59.565Z\",\"updatedAt\":\"2026-12-19T11:55:59.565Z\"}",
+      "detail": "id,type,sourceId,targetId,properties",
+      "expect": "201"
+    },
+    {
+      "id": "K42",
+      "label": "[relCreate] GET rel list HAS_TASK (create only) (expect 403)",
+      "status": 429,
+      "brief": "429 {\"statusCode\":429,\"error\":\"Too Many Requests\",\"message\":\"ThrottlerException: Too Many Requests\",\"retryAfter\":60}",
+      "detail": "ThrottlerException: Too Many Requests",
+      "expect": "403"
+    },
+    {
+      "id": "K43",
+      "label": "[wsRead] GET Workspace list (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"caption\":\"alpha only\",\"status\":\"active\"}]",
+      "detail": "0",
+      "expect": "200"
+    },
+    {
+      "id": "K44",
+      "label": "[wsRead] GQL nested workspaces->tasks (scope leak?) (expect 200 or 403? nested entity scope)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"workspaces\":[{\"name\":\"QA1 Workspace Primary qa1\",\"tasks\":[{\"title\":\"QA1 alpha apple task\",\"dueAt\":\"2026-12-20T10:00:00.000Z\"},{\"title\":\"QA1 banana task\",\"dueAt\":\"2026-12-18T10:00:00.000Z\"}]}]}}",
+      "detail": "n=undefined",
+      "expect": "200 or 403? nested entity scope"
+    },
+    {
+      "id": "K45",
+      "label": "[wsRead] GQL nested workspaces->notes (expect 200 or 403?)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"workspaces\":[{\"notes\":[{\"body\":\"QA1 note alpha nebula\",\"pinned\":true}]}]}}",
+      "detail": "n=undefined",
+      "expect": "200 or 403?"
+    },
+    {
+      "id": "K46",
+      "label": "[wsRead] GET rel list HAS_TASK via workspace (expect 403?)",
+      "status": 429,
+      "brief": "429 {\"statusCode\":429,\"error\":\"Too Many Requests\",\"message\":\"ThrottlerException: Too Many Requests\",\"retryAfter\":60}",
+      "detail": "ThrottlerException: Too Many Requests",
+      "expect": "403?"
+    },
+    {
+      "id": "K47",
+      "label": "[wildcard] GET Task list (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 alpha appl…",
+      "detail": "0",
+      "expect": "200"
+    },
+    {
+      "id": "K48",
+      "label": "[entityReadWild] GET Workspace list (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"caption\":\"alpha only\",\"status\":\"active\"}]",
+      "detail": "0",
+      "expect": "200"
+    },
+    {
+      "id": "K49",
+      "label": "[entityReadWild] POST Task create (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create Task entities.\",\"timestamp\":\"2026-12-19T11:56:00.409Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"POST\",\"requestId\":\"70327d64-3f7d-47bd-b275-9b55a401944f\"}",
+      "detail": "You do not have permission to create Task entities.",
+      "expect": "403"
+    },
+    {
+      "id": "K50",
+      "label": "[expired] GET Task list with expired key (expect 401/403)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired API key\",\"timestamp\":\"2026-12-19T11:56:00.411Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"5fcbd09c-d573-4f99-a553-da701c50954f\"}",
+      "detail": "Invalid or expired API key",
+      "expect": "401/403"
+    },
+    {
+      "id": "K51",
+      "label": "revoke wildcard key",
+      "status": 204,
+      "brief": "204 ",
+      "detail": 204
+    },
+    {
+      "id": "K52",
+      "label": "[wildcard] GET Task list after revoke (expect 401/403)",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid or expired API key\",\"timestamp\":\"2026-12-19T11:56:00.421Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"a95ae98f-dc3f-46c9-a07a-c0c3a0b51149\"}",
+      "detail": "Invalid or expired API key",
+      "expect": "401/403"
+    }
+  ],
+  "targetId": "node_1797681357671_y07p37pr0",
+  "keyIds": {
+    "empty": "92befeb8-66d9-45b4-89c2-54037c426142",
+    "taskRead": "e5eb84d1-7c45-4ce5-a042-51950f58cff0",
+    "taskReadCreate": "a95ed3d3-c5a4-40a6-bc1b-d9f6ae3ad6f8",
+    "taskAll": "0250d29b-d22d-414e-a84b-92d1002e88c5",
+    "relRead": "45839a99-7b11-42b7-99b4-432a4e320e07",
+    "relCreate": "bfe9fd47-b2ec-4027-8529-17115aeaff05",
+    "wildcard": "a999e93e-c421-47a4-a38f-a3d4309c667b",
+    "entityReadWild": "8cc586a8-48b5-42b7-82f4-af28cc2bc0f6",
+    "wsRead": "e58e5095-4ef8-4451-aa96-aa572bc8677b",
+    "taskCreateOnly": "b7631e6b-294f-4da5-a0e3-242a744d01c5",
+    "expired": "b1862d4a-7822-4040-a9a9-933c80ad7ec8"
+  }
+}

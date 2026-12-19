@@ -1,0 +1,56 @@
+{
+  "name": "RelayDesk",
+  "version": "1.0.0",
+  "description": "Agency client feedback and product roadmap: clients, projects, feedback items and comments.",
+  "entities": [
+    {
+      "name": "Client",
+      "description": "An agency client account",
+      "fields": [
+        { "name": "name", "type": "STRING", "required": true, "searchable": true, "description": "Client organisation name" },
+        { "name": "industry", "type": "STRING", "required": true, "description": "Industry or sector" },
+        { "name": "contactEmail", "type": "STRING", "required": true, "description": "Primary contact email" },
+        { "name": "status", "type": "ENUM", "required": true, "enumValues": ["active", "prospect", "archived"], "description": "Relationship status" },
+        { "name": "notes", "type": "TEXT", "required": false, "searchable": true, "description": "Account notes and context" }
+      ]
+    },
+    {
+      "name": "Project",
+      "description": "A client project or product engagement",
+      "fields": [
+        { "name": "name", "type": "STRING", "required": true, "searchable": true, "description": "Project name" },
+        { "name": "summary", "type": "TEXT", "required": false, "searchable": true, "description": "What the project is about" },
+        { "name": "ownerName", "type": "STRING", "required": true, "description": "Delivery lead or account owner" },
+        { "name": "status", "type": "ENUM", "required": true, "enumValues": ["discovery", "active", "paused", "launched"], "description": "Engagement phase" },
+        { "name": "targetDate", "type": "DATETIME", "required": false, "description": "Target launch date" }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "description": "A client feedback item or product idea on the roadmap",
+      "fields": [
+        { "name": "title", "type": "STRING", "required": true, "searchable": true, "description": "Short feedback headline" },
+        { "name": "detail", "type": "TEXT", "required": false, "searchable": true, "description": "Full feedback description" },
+        { "name": "status", "type": "ENUM", "required": true, "enumValues": ["new", "triage", "planned", "in_progress", "shipped", "declined"], "description": "Roadmap status" },
+        { "name": "priority", "type": "ENUM", "required": true, "enumValues": ["low", "medium", "high", "urgent"], "description": "Priority" },
+        { "name": "impact", "type": "ENUM", "required": true, "enumValues": ["small", "medium", "large"], "description": "Expected client impact" },
+        { "name": "source", "type": "ENUM", "required": true, "enumValues": ["client", "internal", "research"], "description": "Where the feedback came from" },
+        { "name": "voteCount", "type": "NUMBER", "required": true, "description": "Number of votes from stakeholders" }
+      ]
+    },
+    {
+      "name": "Comment",
+      "description": "A comment on a feedback item",
+      "fields": [
+        { "name": "author", "type": "STRING", "required": true, "description": "Comment author" },
+        { "name": "body", "type": "TEXT", "required": true, "searchable": true, "description": "Comment text" },
+        { "name": "isInternal", "type": "BOOLEAN", "required": true, "description": "Visible only to the agency team" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "name": "HAS_PROJECT", "sourceEntityName": "Client", "targetEntityName": "Project", "cardinality": "ONE_TO_MANY", "description": "Projects delivered for a client" },
+    { "name": "HAS_FEEDBACK", "sourceEntityName": "Project", "targetEntityName": "Feedback", "cardinality": "ONE_TO_MANY", "description": "Feedback items belonging to a project" },
+    { "name": "HAS_COMMENT", "sourceEntityName": "Feedback", "targetEntityName": "Comment", "cardinality": "ONE_TO_MANY", "description": "Comments on a feedback item" }
+  ]
+}

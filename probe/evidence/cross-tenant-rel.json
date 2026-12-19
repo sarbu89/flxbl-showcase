@@ -1,0 +1,139 @@
+{
+  "at": "2026-12-19T12:11:21.189Z",
+  "rows": [
+    {
+      "id": "X01",
+      "label": "B create scratch Workspace",
+      "status": 201,
+      "brief": "201 {\"id\":\"node_1797682280811_m1db6l8ig\",\"labels\":[\"Workspace\"],\"tenantId\":\"4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T12:11:20.811Z\",\"updatedAt\":\"2026-12-19T12:11:20.811Z\",\"name\":\"QA Foreign Scratch Workspace\",\"status\":\"active\"}",
+      "detail": {
+        "status": 201,
+        "id": "node_1797682280811_m1db6l8ig"
+      }
+    },
+    {
+      "id": "X02",
+      "label": "B create scratch Task",
+      "status": 201,
+      "brief": "201 {\"id\":\"node_1797682280842_wdq2z3ass\",\"labels\":[\"Task\"],\"tenantId\":\"4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T12:11:20.842Z\",\"updatedAt\":\"2026-12-19T12:11:20.842Z\",\"priority\":\"low\",\"title\":\"QA Foreign Scratch Task\",\"done\":false}",
+      "detail": {
+        "status": 201,
+        "id": "node_1797682280842_wdq2z3ass"
+      }
+    },
+    {
+      "id": "X03",
+      "label": "B create own rel (sanity)",
+      "status": 201,
+      "brief": "201 {\"id\":\"rel_875c3401-5deb-40fa-866b-360c5bcc3669\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797682280811_m1db6l8ig\",\"targetId\":\"node_1797682280842_wdq2z3ass\",\"properties\":{},\"tenantId\":\"4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"createdAt\":\"2026-12-19T12:11:20.920Z\",\"updatedAt\":\"2026-12-19T12:11:20.920Z\"}",
+      "detail": {
+        "status": 201,
+        "id": "rel_875c3401-5deb-40fa-866b-360c5bcc3669"
+      }
+    },
+    {
+      "id": "X04",
+      "label": "B POST rel B source -> alpha target (expect 404/422, no create)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:11:20.948Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797682280811_m1db6l8ig/relationships/HAS_TASK\",\"method\":\"POST\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Task:node_1797681161878_s8erxh62i' not found for tenant '4cb3cbdc…",
+      "detail": {
+        "status": 404,
+        "message": "Entity 'Task:node_1797681161878_s8erxh62i' not found for tenant '4cb3cbdc-2be9-4cea-854e-f97c5787507a'"
+      }
+    },
+    {
+      "id": "X05",
+      "label": "B POST rel alpha source -> B target (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:11:20.958Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1797681161836_s7nxfbj66' not found for tenant '4cb…",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "id": "X06",
+      "label": "alpha POST rel alpha source -> B target (expect 404/422, no create)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:11:20.973Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Task:node_1797682280842_wdq2z3ass' not found for tenant 'eedf88fc…",
+      "detail": {
+        "status": 404,
+        "message": "Entity 'Task:node_1797682280842_wdq2z3ass' not found for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55'"
+      }
+    },
+    {
+      "id": "X07",
+      "label": "alpha POST rel B source -> alpha target (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:11:20.984Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797682280811_m1db6l8ig/relationships/HAS_TASK\",\"method\":\"POST\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1797682280811_m1db6l8ig' not found for tenant 'eed…",
+      "detail": {
+        "status": 404,
+        "message": "Entity 'Workspace:node_1797682280811_m1db6l8ig' not found for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55'"
+      }
+    },
+    {
+      "id": "X08",
+      "label": "B own rel list after attempts (expect only own rel)",
+      "status": 200,
+      "brief": "200 [{\"relationship\":{\"id\":\"rel_875c3401-5deb-40fa-866b-360c5bcc3669\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797682280811_m1db6l8ig\",\"targetId\":\"node_1797682280842_wdq2z3ass\",\"tenantId\":\"4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"properties\":{},\"createdAt\":\"2026-12-19T12:11:20.920Z\",\"updatedAt\":\"2026-12-19T12:…",
+      "detail": {
+        "status": 200,
+        "n": 1,
+        "targets": [
+          "node_1797682280842_wdq2z3ass"
+        ]
+      }
+    },
+    {
+      "id": "X09",
+      "label": "alpha rel list after attempts (no foreign targets)",
+      "status": 200,
+      "brief": "200 [{\"relationship\":{\"id\":\"rel_b4158305-111d-4b0b-a525-7fbf8887d106\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161991_uidbjwwwc\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"properties\":{},\"createdAt\":\"2026-12-19T12:02:29.335Z\",\"updatedAt\":\"2026-12-19T12:…",
+      "detail": {
+        "status": 200,
+        "n": 4,
+        "targets": [
+          "node_1797681161991_uidbjwwwc",
+          "node_1797681161975_aimpr8u0w",
+          "node_1797681161908_yp9qhituo",
+          "node_1797681161878_s8erxh62i"
+        ]
+      }
+    },
+    {
+      "id": "X10",
+      "label": "alpha GET B rel list (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:11:21.049Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797682280811_m1db6l8ig/relationships/HAS_TASK\",\"method\":\"GET\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1797682280811_m1db6l8ig' not found for tenant 'eedf…",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "id": "X11",
+      "label": "cleanup B rel",
+      "status": 204,
+      "brief": "204 ",
+      "detail": {
+        "status": 204
+      }
+    },
+    {
+      "id": "X12",
+      "label": "cleanup B task",
+      "status": 204,
+      "brief": "204 ",
+      "detail": {
+        "status": 204
+      }
+    },
+    {
+      "id": "X13",
+      "label": "cleanup B workspace",
+      "status": 204,
+      "brief": "204 ",
+      "detail": {
+        "status": 204
+      }
+    }
+  ]
+}

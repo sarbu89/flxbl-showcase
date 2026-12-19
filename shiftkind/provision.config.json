@@ -1,0 +1,26 @@
+{
+  "project": "shiftkind",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": [
+    "*"
+  ],
+  "tenants": [
+    {
+      "key": "riverside",
+      "label": "Riverside Mutual Aid",
+      "tenantName": "Riverside Mutual Aid",
+      "email": "shiftkind.riverside@example.com",
+      "fullName": "Nora Ellis"
+    },
+    {
+      "key": "brightpaths",
+      "label": "BrightPaths Foundation",
+      "tenantName": "BrightPaths Foundation",
+      "email": "shiftkind.brightpaths@example.com",
+      "fullName": "Priya Shah"
+    }
+  ]
+}

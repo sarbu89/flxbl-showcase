@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.secrets/
+.vite/
+*.log
+test-results/
+playwright-report/
+screenshots/cua/
+.DS_Store

@@ -1,0 +1,112 @@
+[
+  {
+    "label": "Schemas",
+    "clicked": true,
+    "url": "/schemas",
+    "heading": "Schemas",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas Manage your application's data models Import Schema Create Schema SCHEMA INVENTORY 4 schema versions across 1 model Showcase Capability Probe ACTIVE Data Explorer API Hub 4 versions Entities 5 Relationships 2 v1.3.0 ACTIVE 5 entities • 2 relationships View/Edit v1.2.0 SUPERSEDED 4 entities • 2 relationships View/Edit v1.1.0 SUPERSEDED 4 entities • 2 relationships View/Edit v1.0.0 SUPERSEDED 3 entities • 2 relationships View/Edit Design and manage your data models. Create entities, define relationships, and publish schema versions. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Data Explorer",
+    "clicked": true,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Webhooks",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "API Keys",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Audit Log",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Users",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Roles",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Profile",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Settings",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Billing",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  },
+  {
+    "label": "Dashboard",
+    "clicked": false,
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records. Member",
+    "tables": 0,
+    "inputs": 0,
+    "errors": []
+  }
+]

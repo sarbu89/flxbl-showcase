@@ -1,0 +1,166 @@
+{
+  "at": "2026-12-19T12:01:01.588Z",
+  "rows": [
+    {
+      "id": "V01",
+      "label": "REST vector topK 3, vector=e1",
+      "status": 200,
+      "brief": "200 [{\"data\":{\"id\":\"node_1797681631205_u3fhqbjep\",\"createdAt\":\"2026-12-19T12:00:31.205Z\",\"entityType\":\"ProbeDoc\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"rank\":1,\"embedding\":[1,0,0,0,0,0,0,0],\"label\":\"QA doc zero\",\"category\":\"greek\",\"updatedAt\":\"2026-12-19T12:00:31.205Z\"},\"score\":1},{\"data\":{\"…",
+      "detail": "QA doc zero:1 | QA vec alpha-axis:1 | QA vec near-alpha:0.9969894886016846 keys=data,score"
+    },
+    {
+      "id": "V02",
+      "label": "REST where category=greek topK 5",
+      "status": 200,
+      "brief": "200 [{\"data\":{\"id\":\"node_1797681660964_he3w5an3r\",\"createdAt\":\"2026-12-19T12:01:00.964Z\",\"entityType\":\"ProbeDoc\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"rank\":1,\"label\":\"QA vec alpha-axis\",\"embedding\":[1,0,0,0,0,0,0,0],\"category\":\"greek\",\"updatedAt\":\"2026-12-19T12:01:00.964Z\"},\"score\":1},{\"da…",
+      "detail": "QA vec alpha-axis:1 | QA doc zero:1 | QA vec beta-axis:0.5 keys=data,score"
+    },
+    {
+      "id": "V03",
+      "label": "REST select label,category (score always?)",
+      "status": 200,
+      "brief": "200 [{\"data\":{\"id\":\"node_1797681631205_u3fhqbjep\",\"label\":\"QA doc zero\",\"category\":\"greek\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"ProbeDoc\",\"createdAt\":\"2026-12-19T12:00:31.205Z\",\"updatedAt\":\"2026-12-19T12:00:31.205Z\"},\"score\":1},{\"data\":{\"id\":\"node_1797681660964_he3w5an3r\",\"lab…",
+      "detail": "QA doc zero:1 | QA vec alpha-axis:1 keys=data,score"
+    },
+    {
+      "id": "V04",
+      "label": "REST default topK (no topK)",
+      "status": 200,
+      "brief": "200 [{\"data\":{\"id\":\"node_1797681660964_he3w5an3r\",\"createdAt\":\"2026-12-19T12:01:00.964Z\",\"entityType\":\"ProbeDoc\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"rank\":1,\"label\":\"QA vec alpha-axis\",\"embedding\":[1,0,0,0,0,0,0,0],\"category\":\"greek\",\"updatedAt\":\"2026-12-19T12:01:00.964Z\"},\"score\":1},{\"da…",
+      "detail": "QA vec alpha-axis:1 | QA doc zero:1 | QA vec near-alpha:0.9969894886016846 | QA vec gamma-axis:0.5 | QA vec beta-axis:0.5 keys=data,score"
+    },
+    {
+      "id": "V05",
+      "label": "REST topK 0",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"topK\\\" must be between 1 and 100\",\"timestamp\":\"2026-12-19T12:01:01.157Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"5824ec4a-5e69-4d32-8d3b-9433facb7ce3\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"topK\\\" must be between 1 and 100\",\"timestamp\":\"2026-12-19T12:01:01.157Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"5824ec4a-5e69-4d32-8d3b-9433facb7ce3\"}"
+    },
+    {
+      "id": "V06",
+      "label": "REST topK 101",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"topK\\\" must be between 1 and 100\",\"timestamp\":\"2026-12-19T12:01:01.168Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"be50bc8f-7398-47ac-8b00-f81e52e3d750\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"topK\\\" must be between 1 and 100\",\"timestamp\":\"2026-12-19T12:01:01.168Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"be50bc8f-7398-47ac-8b00-f81e52e3d750\"}"
+    },
+    {
+      "id": "V07",
+      "label": "REST topK -1",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"topK\\\" must be between 1 and 100\",\"timestamp\":\"2026-12-19T12:01:01.178Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"fffd7f7c-f0bb-4db8-a771-31d0cd54c712\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"topK\\\" must be between 1 and 100\",\"timestamp\":\"2026-12-19T12:01:01.178Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"fffd7f7c-f0bb-4db8-a771-31d0cd54c712\"}"
+    },
+    {
+      "id": "V08",
+      "label": "REST dimension mismatch 7 dims",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Vector dimension mismatch: field 'embedding' requires 8 dimensions, got 7\",\"timestamp\":\"2026-12-19T12:01:01.186Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"cb4e834c-8601-4928-b41b-7c311cac9790\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Vector dimension mismatch: field 'embedding' requires 8 dimensions, got 7\",\"timestamp\":\"2026-12-19T12:01:01.186Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"cb4e834c-8601-4928-b41b-7c311cac9790\"}"
+    },
+    {
+      "id": "V09",
+      "label": "REST missing vector",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Both \\\"field\\\" and \\\"vector\\\" are required in the request body\",\"timestamp\":\"2026-12-19T12:01:01.194Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"8e3bf0b9-6281-490a-ad61-ac4b37a8d12b\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Both \\\"field\\\" and \\\"vector\\\" are required in the request body\",\"timestamp\":\"2026-12-19T12:01:01.194Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"8e3bf0b9-6281-490a-ad61-ac4b37a8d12b\"}"
+    },
+    {
+      "id": "V10",
+      "label": "REST non-vector field label",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Field 'label' is not a VECTOR type field (type: STRING)\",\"timestamp\":\"2026-12-19T12:01:01.203Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"042bd22b-e4bd-4c39-b40a-896e5353dd53\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Field 'label' is not a VECTOR type field (type: STRING)\",\"timestamp\":\"2026-12-19T12:01:01.203Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"042bd22b-e4bd-4c39-b40a-896e5353dd53\"}"
+    },
+    {
+      "id": "V11",
+      "label": "REST unknown field nope",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Field 'nope' not found on entity 'ProbeDoc'\",\"timestamp\":\"2026-12-19T12:01:01.210Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"43be99ed-5b0f-4728-8298-f9352d47e60c\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Field 'nope' not found on entity 'ProbeDoc'\",\"timestamp\":\"2026-12-19T12:01:01.210Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"43be99ed-5b0f-4728-8298-f9352d47e60c\"}"
+    },
+    {
+      "id": "V12",
+      "label": "REST unknown entity",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Entity 'Nope' not found in schema. Available entities: Workspace, Task, Note, ProbeDoc\",\"timestamp\":\"2026-12-19T12:01:01.217Z\",\"path\":\"/api/v1/dynamic/Nope/vector-search\",\"method\":\"POST\",\"requestId\":\"fb49a1e0-dada-4b3a-a6a3-0199a113ecd3\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Entity 'Nope' not found in schema. Available entities: Workspace, Task, Note, ProbeDoc\",\"timestamp\":\"2026-12-19T12:01:01.217Z\",\"path\":\"/api/v1/dynamic/Nope/vector-search\",\"method\":\"POST\",\"requestId\":\"fb49a1e0-dada-4b3a-a6a3-0199a113ecd3\"}"
+    },
+    {
+      "id": "V13",
+      "label": "REST string vector element",
+      "status": 500,
+      "brief": "500 {\"statusCode\":500,\"timestamp\":\"2026-12-19T12:01:01.229Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"error\":\"QueryExecutionError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Failed …",
+      "detail": "{\"statusCode\":500,\"timestamp\":\"2026-12-19T12:01:01.229Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"error\":\"QueryExecutionError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Failed "
+    },
+    {
+      "id": "V14",
+      "label": "REST where tenantId=alpha",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Unknown fields in where clause: tenantId\",\"timestamp\":\"2026-12-19T12:01:01.238Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"f0b0c265-3487-4c0f-8738-596418fe3dc0\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Unknown fields in where clause: tenantId\",\"timestamp\":\"2026-12-19T12:01:01.238Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"f0b0c265-3487-4c0f-8738-596418fe3dc0\"}"
+    },
+    {
+      "id": "V15",
+      "label": "REST where tenantId=zero",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Unknown fields in where clause: tenantId\",\"timestamp\":\"2026-12-19T12:01:01.249Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"828f7a0d-fd54-4880-9722-4bb7d4926f5d\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"Unknown fields in where clause: tenantId\",\"timestamp\":\"2026-12-19T12:01:01.249Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"828f7a0d-fd54-4880-9722-4bb7d4926f5d\"}"
+    },
+    {
+      "id": "V16",
+      "label": "REST vector-search with taskRead key (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read ProbeDoc entities.\",\"timestamp\":\"2026-12-19T12:01:01.327Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"878057b8-6eb8-4dac-8698-46b9568a3b22\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read ProbeDoc entities.\",\"timestamp\":\"2026-12-19T12:01:01.327Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"878057b8-6eb8-4dac-8698-46b9568a3b22\"}"
+    },
+    {
+      "id": "V17",
+      "label": "REST vector-search with entity:*:read key (expect 200)",
+      "status": 200,
+      "brief": "200 [{\"data\":{\"id\":\"node_1797681631205_u3fhqbjep\",\"createdAt\":\"2026-12-19T12:00:31.205Z\",\"entityType\":\"ProbeDoc\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"rank\":1,\"embedding\":[1,0,0,0,0,0,0,0],\"label\":\"QA doc zero\",\"category\":\"greek\",\"updatedAt\":\"2026-12-19T12:00:31.205Z\"},\"score\":1},{\"data\":{\"…",
+      "detail": "QA doc zero:1 | QA vec alpha-axis:1 keys=data,score"
+    },
+    {
+      "id": "V18",
+      "label": "GQL probeDocVectorSearch topK 3",
+      "status": 200,
+      "brief": "200 {\"data\":{\"probeDocVectorSearch\":[{\"score\":1,\"data\":{\"label\":\"QA doc zero\",\"category\":\"greek\",\"rank\":1}},{\"score\":1,\"data\":{\"label\":\"QA vec alpha-axis\",\"category\":\"greek\",\"rank\":1}},{\"score\":0.9969894886016846,\"data\":{\"label\":\"QA vec near-alpha\",\"category\":\"latin\",\"rank\":3}}]}}",
+      "detail": "QA doc zero:1 | QA vec alpha-axis:1 | QA vec near-alpha:0.9969894886016846"
+    },
+    {
+      "id": "V19",
+      "label": "GQL vector search with where greek",
+      "status": 200,
+      "brief": "200 {\"data\":{\"probeDocVectorSearch\":[{\"score\":1,\"data\":{\"label\":\"QA vec alpha-axis\"}},{\"score\":1,\"data\":{\"label\":\"QA doc zero\"}},{\"score\":0.5,\"data\":{\"label\":\"QA vec beta-axis\"}}]}}",
+      "detail": "QA vec alpha-axis:1 | QA doc zero:1 | QA vec beta-axis:0.5"
+    },
+    {
+      "id": "V20",
+      "label": "GQL vector search select label only",
+      "status": 200,
+      "brief": "200 {\"data\":{\"probeDocVectorSearch\":[{\"score\":1,\"data\":{\"label\":\"QA doc zero\",\"category\":null,\"rank\":null}},{\"score\":1,\"data\":{\"label\":\"QA vec alpha-axis\",\"category\":null,\"rank\":null}}]}}",
+      "detail": "QA doc zero:1 | QA vec alpha-axis:1"
+    },
+    {
+      "id": "V21",
+      "label": "GQL vector search dim mismatch",
+      "status": 200,
+      "brief": "200 {\"data\":null,\"errors\":[{\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: Index query vector has 3 dimensions, but indexed vectors…",
+      "detail": "{\"data\":null,\"errors\":[{\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: Index query vector has 3 dimensions, but indexed vectors have 8.\",\"locations\":[{\"line\":1,\"column\":9}],\"pat"
+    },
+    {
+      "id": "V22",
+      "label": "GQL vector search non-vector field",
+      "status": 200,
+      "brief": "200 {\"data\":null,\"errors\":[{\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: schemapod_idx_vec_…",
+      "detail": "{\"data\":null,\"errors\":[{\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: schemapod_<REDACTED_KEY>\",\"locations\":[{\"line\":1,\"column\":9}"
+    },
+    {
+      "id": "V23",
+      "label": "GQL vector search topK 101",
+      "status": 200,
+      "brief": "200 {\"data\":{\"probeDocVectorSearch\":[{\"score\":1,\"data\":{\"label\":\"QA vec alpha-axis\"}},{\"score\":1,\"data\":{\"label\":\"QA doc zero\"}},{\"score\":0.9969894886016846,\"data\":{\"label\":\"QA vec near-alpha\"}},{\"score\":0.5,\"data\":{\"label\":\"QA vec gamma-axis\"}},{\"score\":0.5,\"data\":{\"label\":\"QA vec beta-axis\"}}]}}",
+      "detail": "QA vec alpha-axis:1 | QA doc zero:1 | QA vec near-alpha:0.9969894886016846 | QA vec gamma-axis:0.5 | QA vec beta-axis:0.5"
+    }
+  ]
+}

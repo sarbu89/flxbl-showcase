@@ -1,0 +1,25 @@
+{
+  "name": "stockroom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Stockroom \u2014 inventory & purchasing for independent retailers, powered by FLXBL",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "seed": "node seed.mjs",
+    "test:e2e": "playwright test",
+    "test": "playwright test",
+    "generate": "flxbl generate --output src/flxbl/_generated --json && node scripts/patch-generated.mjs"
+  },
+  "dependencies": {
+    "@flxbl-dev/client": "0.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

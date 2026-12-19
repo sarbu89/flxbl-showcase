@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-19T11:54:39.115Z",
+  "rows": [
+    {
+      "id": "R-QAViewer",
+      "label": "create role QAViewer",
+      "status": 201,
+      "brief": "201 {\"id\":\"f94c45c8-8781-4bba-a958-a5cb672f107a\",\"name\":\"QAViewer\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"permissions\":[{\"id\":\"5ebf140d-4e56-4047-8364-85fdda02c595\",\"action\":\"entity:*:read\"},{\"id\":\"ebdab7f2-9223-44c6-920a-4cb0ddc18fbf\",\"action\":\"relationship:*:read\"}],\"createdAt\":\"2026-12-19…",
+      "detail": {
+        "id": "f94c45c8-8781-4bba-a958-a5cb672f107a",
+        "perms": [
+          "entity:*:read",
+          "relationship:*:read"
+        ]
+      }
+    },
+    {
+      "id": "R-QAEditor",
+      "label": "create role QAEditor",
+      "status": 201,
+      "brief": "201 {\"id\":\"0e849cb8-d824-4948-b291-694b0a654b34\",\"name\":\"QAEditor\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"permissions\":[{\"id\":\"cd6e4051-0776-4215-98cf-dd75fc795806\",\"action\":\"entity:*:read\"},{\"id\":\"9cc9ee81-4507-4e41-9a8f-57a8d2b556fc\",\"action\":\"entity:*:create\"},{\"id\":\"3e874520-b3b6-4254-87…",
+      "detail": {
+        "id": "0e849cb8-d824-4948-b291-694b0a654b34",
+        "perms": [
+          "entity:*:read",
+          "entity:*:create",
+          "entity:*:update",
+          "relationship:*:read",
+          "relationship:*:create",
+          "relationship:*:update"
+        ]
+      }
+    },
+    {
+      "id": "I-viewer",
+      "label": "invite viewer roles=[\"QAViewer\"]",
+      "status": 201,
+      "brief": "201 {\"id\":\"4ae25aad-6049-4cdd-b1ae-043a640ddb74\",\"email\":\"showcase.probe.viewer@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:54:38.516Z\"}",
+      "detail": {
+        "id": "4ae25aad-6049-4cdd-b1ae-043a640ddb74",
+        "email": "showcase.probe.viewer@example.com",
+        "tenantId": "eedf88fc-88db-463b-b19e-e424da8b1e55",
+        "createdAt": "2026-12-19T11:54:38.516Z"
+      }
+    },
+    {
+      "id": "I-editor",
+      "label": "invite editor roles=[\"QAEditor\"]",
+      "status": 201,
+      "brief": "201 {\"id\":\"a594648c-79a2-4a7d-9e40-364bcdbd880e\",\"email\":\"showcase.probe.editor@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:54:38.748Z\"}",
+      "detail": {
+        "id": "a594648c-79a2-4a7d-9e40-364bcdbd880e",
+        "email": "showcase.probe.editor@example.com",
+        "tenantId": "eedf88fc-88db-463b-b19e-e424da8b1e55",
+        "createdAt": "2026-12-19T11:54:38.748Z"
+      }
+    },
+    {
+      "id": "I-norole",
+      "label": "invite norole roles=[\"Viewer\"]",
+      "status": 201,
+      "brief": "201 {\"id\":\"5e8ab5bd-c908-4536-96fe-82436b0955a4\",\"email\":\"showcase.probe.norole@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:54:38.984Z\"}",
+      "detail": {
+        "id": "5e8ab5bd-c908-4536-96fe-82436b0955a4",
+        "email": "showcase.probe.norole@example.com",
+        "tenantId": "eedf88fc-88db-463b-b19e-e424da8b1e55",
+        "createdAt": "2026-12-19T11:54:38.984Z"
+      }
+    }
+  ],
+  "users": [
+    {
+      "key": "viewer",
+      "email": "showcase.probe.viewer@example.com",
+      "role": "QAViewer",
+      "userId": "4ae25aad-6049-4cdd-b1ae-043a640ddb74",
+      "inviteMail": {
+        "subject": "You've been invited to Probe Alpha Labs",
+        "hasTemp": true
+      }
+    },
+    {
+      "key": "editor",
+      "email": "showcase.probe.editor@example.com",
+      "role": "QAEditor",
+      "userId": "a594648c-79a2-4a7d-9e40-364bcdbd880e",
+      "inviteMail": {
+        "subject": "You've been invited to Probe Alpha Labs",
+        "hasTemp": true
+      }
+    },
+    {
+      "key": "norole",
+      "email": "showcase.probe.norole@example.com",
+      "userId": "5e8ab5bd-c908-4536-96fe-82436b0955a4",
+      "inviteMail": {
+        "subject": "You've been invited to Probe Alpha Labs",
+        "hasTemp": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "at": "2026-12-19T11:54:00.241Z",
+  "rows": [
+    {
+      "id": "G01 basic tasks",
+      "label": "query { tasks(where:{title:{startsWith:\"QA1 \"}}, orderBy:[{field:\"titl",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"title\":\"QA1 alpha apple task\",\"priority\":\"high\",\"done\":false,\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5},{\"id\":\"node_1797681161908_yp9qhituo\",\"title\":\"QA1 banana task\",\"priority\":\"low\",\"done\":true,\"dueAt\":\"2026-12-18T10:00:00.000Z\",…",
+      "detail": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task"
+    },
+    {
+      "id": "G02 where equals done",
+      "label": "query { tasks(where:{done:{equals:false}}, limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"},{\"title\":\"QA1 cherry task\"},{\"title\":\"QA1 elderberry task\"},{\"title\":\"QA1 fig task\"}]}}",
+      "detail": "QA1 alpha apple task|QA1 cherry task|QA1 elderberry task|QA1 fig task"
+    },
+    {
+      "id": "G03 where not",
+      "label": "query { tasks(where:{priority:{not:low}}, limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: {not: low}.\",\"locations\":[{\"line\":1,\"column\":31}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"3025943b-270b-42b1-a1d7-0d51548683b1\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represent non-en…",
+      "detail": "{\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: {not: low}.\",\"locations\":[{\"line\":1,\"column\":31}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"3025943b-270b-42b1-a1d7-0d51548683b1\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: {not: low}.\\n    at GraphQLEnumType.parseLiteral (/Users/marko/Developer/flxbl-monolith/no"
+    },
+    {
+      "id": "G04 where enum direct",
+      "label": "query { tasks(where:{priority:high}, limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"},{\"title\":\"QA1 date task\"}]}}",
+      "detail": "QA1 alpha apple task|QA1 date task"
+    },
+    {
+      "id": "G05 where enum object (expected error)",
+      "label": "query { tasks(where:{priority:{equals:\"high\"}}, limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: {equals: \\\"high\\\"}.\",\"locations\":[{\"line\":1,\"column\":31}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"03e036d8-3292-4c0e-9ecf-853839e2abc2\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represen…",
+      "detail": "{\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: {equals: \\\"high\\\"}.\",\"locations\":[{\"line\":1,\"column\":31}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"03e036d8-3292-4c0e-9ecf-853839e2abc2\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: {equals: \\\"high\\\"}.\\n    at GraphQLEnumType.parseLiteral (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/type/definition.js:1158:13)\\n    at isValidValueNode (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorrectTypeRule.js:165:30)\\n    at Object.ObjectValue (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/ru"
+    },
+    {
+      "id": "G06 strings in",
+      "label": "query { tasks(where:{title:{in:[\"QA1 banana task\",\"QA1 date task\"]}}, ",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 banana task\"},{\"title\":\"QA1 date task\"}]}}",
+      "detail": "QA1 banana task|QA1 date task"
+    },
+    {
+      "id": "G07 isNull dueAt",
+      "label": "query { tasks(where:{dueAt:{isNull:true}}, limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 cherry task\"},{\"title\":\"QA1 date task\"}]}}",
+      "detail": "QA1 cherry task|QA1 date task"
+    },
+    {
+      "id": "G08 number gt",
+      "label": "query { tasks(where:{estimateHours:{gt:2}}, limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"},{\"title\":\"QA1 elderberry task\"}]}}",
+      "detail": "QA1 alpha apple task|QA1 elderberry task"
+    },
+    {
+      "id": "G09 AND OR",
+      "label": "query { tasks(where:{AND:[{OR:[{priority:low},{priority:high}]},{done:",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 banana task\"},{\"title\":\"QA1 date task\"}]}}",
+      "detail": "QA1 banana task|QA1 date task"
+    },
+    {
+      "id": "G10 search apple",
+      "label": "query { tasks(search:\"apple\", limit:20){ title } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}",
+      "detail": "QA1 alpha apple task"
+    },
+    {
+      "id": "G11 search + where",
+      "label": "query { tasks(search:\"apple\", where:{done:{equals:true}}, limit:20){ t",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[]}}",
+      "detail": ""
+    },
+    {
+      "id": "G12 count",
+      "label": "query { tasksCount(where:{title:{startsWith:\"QA1 \"}}) }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasksCount\":6}}",
+      "detail": "{\"data\":{\"tasksCount\":6}}"
+    },
+    {
+      "id": "G13 connection first2",
+      "label": "query { tasksConnection(first:2, where:{title:{startsWith:\"QA1 \"}}, or",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasksConnection\":{\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=\",\"node\":{\"title\":\"QA1 alpha apple task\"}},{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIG…",
+      "detail": {
+        "titles": [
+          "QA1 alpha apple task",
+          "QA1 banana task"
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "hasPreviousPage": false,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        },
+        "totalCount": null
+      }
+    },
+    {
+      "id": "G14 aggregate",
+      "label": "query { tasksAggregate(where:{title:{startsWith:\"QA1 \"}}){ count _sum{",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasksAggregate\":{\"count\":6,\"_sum\":{\"estimateHours\":15},\"_avg\":{\"estimateHours\":3},\"_min\":{\"dueAt\":\"2026-12-18T10:00:00.000Z\"},\"_max\":{\"dueAt\":\"2026-12-22T10:00:00.000Z\"}}}}",
+      "detail": "{\"data\":{\"tasksAggregate\":{\"count\":6,\"_sum\":{\"estimateHours\":15},\"_avg\":{\"estimateHours\":3},\"_min\":{\"dueAt\":\"2026-12-18T10:00:00.000Z\"},\"_max\":{\"dueAt\":\"2026-12-22T10:00:00.000Z\"}}}}"
+    },
+    {
+      "id": "G15 nested traversal",
+      "label": "query { workspaces(where:{name:{startsWith:\"QA1 \"}}){ name tasks(where",
+      "status": 200,
+      "brief": "200 {\"data\":{\"workspaces\":[{\"name\":\"QA1 Workspace Primary qa1\",\"tasks\":[{\"title\":\"QA1 alpha apple task\"}],\"notes\":[{\"body\":\"QA1 note alpha nebula\"}]}]}}",
+      "detail": [
+        {
+          "name": "QA1 Workspace Primary qa1",
+          "tasks": [
+            "QA1 alpha apple task"
+          ],
+          "notes": [
+            "QA1 note alpha nebula"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G16 introspection",
+      "label": "query { __schema { queryType { name } mutationType { name } } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"__schema\":{\"queryType\":{\"name\":\"Query\"},\"mutationType\":{\"name\":\"Mutation\"}}}}",
+      "detail": [
+        "queryType",
+        "mutationType"
+      ]
+    },
+    {
+      "id": "G17 unknown field",
+      "label": "query { tasks { nope } }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Cannot query field \\\"nope\\\" on type \\\"Task\\\". Did you mean \\\"done\\\"?\",\"locations\":[{\"line\":1,\"column\":17}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"84e7481e-d4b5-4813-b20e-e7a6a1984dc3\",\"stack\":\"GraphQLError: Cannot query field \\\"nope\\\" on type \\\"Task\\\". Did you…",
+      "detail": "{\"errors\":[{\"message\":\"Cannot query field \\\"nope\\\" on type \\\"Task\\\". Did you mean \\\"done\\\"?\",\"locations\":[{\"line\":1,\"column\":17}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"84e7481e-d4b5-4813-b20e-e7a6a1984dc3\",\"stack\":\"GraphQLError: Cannot query field \\\"nope\\\" on type \\\"Task\\\". Did you mean \\\"done\\\"?\\n    at Object.Field (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/FieldsOnCorrectTypeRule.js:51:13)\\n    at Object.enter (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/language/visitor.js:298:32)\\n    at Object.enter (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/utilities/TypeInfo.js:391:27)\\n    at visit (/Users/marko/Deve"
+    },
+    {
+      "id": "G18 invalid enum",
+      "label": "query { tasks(where:{priority:\"urgent\"}){ title } }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: \\\"urgent\\\".\",\"locations\":[{\"line\":1,\"column\":31}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"14340362-b2ac-4947-9340-aa1ed39b28f8\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represent non-en…",
+      "detail": "{\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: \\\"urgent\\\".\",\"locations\":[{\"line\":1,\"column\":31}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"14340362-b2ac-4947-9340-aa1ed39b28f8\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: \\\"urgent\\\".\\n    at GraphQLEnumType.parseLiteral (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/type/definition.js:1158:13)\\n    at isValidValueNode (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorrectTypeRule.js:165:30)\\n    at Object.StringValue (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorr"
+    },
+    {
+      "id": "G19 wrong arg type",
+      "label": "query { tasks(limit:\"ten\"){ title } }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Int cannot represent non-integer value: \\\"ten\\\"\",\"locations\":[{\"line\":1,\"column\":21}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"8dcff77f-32db-4dc1-ba76-4fbbe5ce2d5d\",\"stack\":\"GraphQLError: Int cannot represent non-integer value: \\\"ten\\\"\\n at GraphQLScalarType.par…",
+      "detail": "{\"errors\":[{\"message\":\"Int cannot represent non-integer value: \\\"ten\\\"\",\"locations\":[{\"line\":1,\"column\":21}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"8dcff77f-32db-4dc1-ba76-4fbbe5ce2d5d\",\"stack\":\"GraphQLError: Int cannot represent non-integer value: \\\"ten\\\"\\n    at GraphQLScalarType.parseLiteral (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/type/scalars.js:98:13)\\n    at isValidValueNode (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorrectTypeRule.js:165:30)\\n    at Object.StringValue (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorrectTypeRule.js:129:28)\\n    at Object.enter (/Users"
+    },
+    {
+      "id": "G20 missing required arg mutation",
+      "label": "mutation { createTask(input:{title:\"x\"}){ id } }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Field \\\"CreateTaskInput.done\\\" of required type \\\"Boolean!\\\" was not provided.\",\"locations\":[{\"line\":1,\"column\":29}],\"extensions\":{\"code\":\"BAD_USER_INPUT\",\"errorId\":\"44fe08f0-a0e8-4312-8b06-9402e1914abd\",\"stack\":\"GraphQLError: Field \\\"CreateTaskInput.done\\\" of required type \\\"…",
+      "detail": "{\"errors\":[{\"message\":\"Field \\\"CreateTaskInput.done\\\" of required type \\\"Boolean!\\\" was not provided.\",\"locations\":[{\"line\":1,\"column\":29}],\"extensions\":{\"code\":\"BAD_USER_INPUT\",\"errorId\":\"44fe08f0-a0e8-4312-8b06-9402e1914abd\",\"stack\":\"GraphQLError: Field \\\"CreateTaskInput.done\\\" of required type \\\"Boolean!\\\" was not provided.\\n    at Object.ObjectValue (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorrectTypeRule.js:66:13)\\n    at Object.enter (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/language/visitor.js:298:32)\\n    at Object.enter (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/utilities/TypeInfo.js:391:27)\\n    at visit"
+    },
+    {
+      "id": "G21 syntax error",
+      "label": "query { tasks { title }",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Syntax Error: Expected Name, found <EOF>.\",\"locations\":[{\"line\":1,\"column\":24}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"5a1a32c5-4ae0-4b90-897f-36433d33b4c9\",\"stack\":\"GraphQLError: Syntax Error: Expected Name, found <EOF>.\\n at syntaxError (/Users/marko/Develop…",
+      "detail": "{\"errors\":[{\"message\":\"Syntax Error: Expected Name, found <EOF>.\",\"locations\":[{\"line\":1,\"column\":24}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"5a1a32c5-4ae0-4b90-897f-36433d33b4c9\",\"stack\":\"GraphQLError: Syntax Error: Expected Name, found <EOF>.\\n    at syntaxError (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/error/syntaxError.js:15:10)\\n    at Parser.expectToken (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/language/parser.js:1522:40)\\n    at Parser.parseName (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/language/parser.js:150:24)\\n    at Parser.parseField (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/language/parser.j"
+    },
+    {
+      "id": "G22 single task by id",
+      "label": "query { task(id:\"node_1797681161878_s8erxh62i\"){ title priority } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"task\":{\"title\":\"QA1 alpha apple task\",\"priority\":\"high\"}}}",
+      "detail": "{\"data\":{\"task\":{\"title\":\"QA1 alpha apple task\",\"priority\":\"high\"}}}"
+    },
+    {
+      "id": "G23 task not found",
+      "label": "query { task(id:\"node_0000000000000_doesnotexist\"){ title } }",
+      "status": 200,
+      "brief": "200 {\"data\":{\"task\":null}}",
+      "detail": "{\"data\":{\"task\":null}}"
+    },
+    {
+      "id": "G24 createTask mutation",
+      "label": "mutation { createTask(input:{title:\"QA1 gql created\", done:false, prio",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: \\\"medium\\\". Did you mean the enum value \\\"medium\\\"?\",\"locations\":[{\"line\":1,\"column\":76}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"2ca0a35d-f88e-4d12-ba67-b800c2300569\",\"stack\":\"GraphQLError: Enum \\\"Tas…",
+      "detail": "{\"errors\":[{\"message\":\"Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: \\\"medium\\\". Did you mean the enum value \\\"medium\\\"?\",\"locations\":[{\"line\":1,\"column\":76}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"2ca0a35d-f88e-4d12-ba67-b800c2300569\",\"stack\":\"GraphQLError: Enum \\\"TaskPriority_Enum\\\" cannot represent non-enum value: \\\"medium\\\". Did you mean the enum value \\\"medium\\\"?\\n    at GraphQLEnumType.parseLiteral (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/type/definition.js:1158:13)\\n    at isValidValueNode (/Users/marko/Developer/flxbl-monolith/node_modules/graphql/validation/rules/ValuesOfCorrectTypeRule.js:165:30)\\n    at Object.StringValue (/Users/m"
+    },
+    {
+      "id": "G28",
+      "label": "sanity direct",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"},{\"title\":\"QA1 banana task\"},{\"title\":\"QA1 cherry task\"},{\"title\":\"QA1 date task\"},{\"title\":\"QA1 elderberry task\"},{\"title\":\"QA1 fig task\"}]}}",
+      "detail": "{\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"},{\"title\":\"QA1 banana task\"},{\"title\":\"QA1 cherry "
+    },
+    {
+      "id": "G29",
+      "label": "random tenant path with alpha jwt",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T11:54:00.235Z\",\"path\":\"/api/v1/dynamic-gql/00000000-0000-0000-0000-000000000001\",\"method\":\"POST\",\"requestId\":\"0c6efb6f-534a-462f-aa4c-584ca5c3e686\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T11:54:00.235Z\",\"path\":\"/api/v1/dynamic-gql/00000000-0000-0000-0000-000000000001\",\"method\":\"POST\",\"requestId\":\"0c6efb6f-534a-462f-aa4c-584ca5c3e686\"}"
+    },
+    {
+      "id": "G30",
+      "label": "malformed tenant path",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T11:54:00.241Z\",\"path\":\"/api/v1/dynamic-gql/not-a-uuid\",\"method\":\"POST\",\"requestId\":\"a64dbeb6-f0c2-49d8-a579-a6ba11930f8a\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T11:54:00.241Z\",\"path\":\"/api/v1/dynamic-gql/not-a-uuid\",\"method\":\"POST\",\"requestId\":\"a64dbeb6-f0c2-49d8-a579-a6ba11930f8a\"}"
+    }
+  ],
+  "createdId": null
+}

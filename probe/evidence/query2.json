@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-19T11:53:32.374Z",
+  "rows": [
+    {
+      "id": "X1",
+      "label": "search apple + where done=false",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 1,
+        "titles": [
+          "QA1 alpha apple task"
+        ]
+      }
+    },
+    {
+      "id": "X2",
+      "label": "search apple + where done=true",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": []
+      }
+    },
+    {
+      "id": "X3",
+      "label": "search multiword QA1 apple",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 6,
+        "titles": [
+          "QA1 alpha apple task",
+          "QA1 fig task",
+          "QA1 elderberry task",
+          "QA1 date task",
+          "QA1 cherry task",
+          "QA1 banana task"
+        ]
+      }
+    },
+    {
+      "id": "X4",
+      "label": "search banana",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 1,
+        "titles": [
+          "QA1 banana task"
+        ]
+      }
+    },
+    {
+      "id": "X5",
+      "label": "select only title (check keys)",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": [
+        "id",
+        "labels",
+        "tenantId",
+        "entityType",
+        "createdAt",
+        "updatedAt",
+        "dueAt",
+        "estimateHours",
+        "priority",
+        "title",
+        "done"
+      ]
+    },
+    {
+      "id": "X6",
+      "label": "filter id eq",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 1,
+        "titles": [
+          "QA1 alpha apple task"
+        ]
+      }
+    },
+    {
+      "id": "X7",
+      "label": "filter createdAt gt",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 5,
+        "titles": [
+          "QA1 banana task",
+          "QA1 cherry task",
+          "QA1 date task",
+          "QA1 elderberry task",
+          "QA1 fig task"
+        ]
+      }
+    },
+    {
+      "id": "X8",
+      "label": "filter labels",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T11:53:32.333Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Query validation failed:\\nField 'labels' not found in entity 'Task'\",\"requestId\":\"a8965702-ea6a-4ab5-b840-a9dd59d155b5\",\"d…",
+      "detail": "{\"statusCode\":422,\"timestamp\":\"2026-12-19T11:53:32.333Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Query validation failed:\\nField 'labels' not found in entity 'Task'\",\"requestId\":\"a8965702-ea6a-4ab5-b840-a9dd59d155b5\",\"d"
+    },
+    {
+      "id": "X9",
+      "label": "orderBy createdAt + title? (comma)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T11:53:32.341Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"DataPlaneError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Unsafe Cypher property 'priority,title'\",\"requestId\":\"3f68852a-47a6-4a5d-8819-11707b99fdad\",\"operation\":\"translate_runtime_query\"…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T11:53:32.341Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"DataPlaneError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Unsafe Cypher property 'priority,title'\",\"requestId\":\"3f68852a-47a6-4a5d-8819-11707b99fdad\",\"operation\":\"translate_runtime_query\""
+    },
+    {
+      "id": "X10",
+      "label": "orderBy multi-field array",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"orderBy must be a string\"],\"timestamp\":\"2026-12-19T11:53:32.350Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"faf00a18-9acd-4360-b4bf-93a79213aeac\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"orderBy must be a string\"],\"timestamp\":\"2026-12-19T11:53:32.350Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"faf00a18-9acd-4360-b4bf-93a79213aeac\"}"
+    },
+    {
+      "id": "X11",
+      "label": "where $or with raw field",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 alpha apple task",
+          "QA1 date task"
+        ]
+      }
+    }
+  ]
+}

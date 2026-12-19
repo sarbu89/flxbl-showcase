@@ -1,0 +1,273 @@
+{
+  "at": "2026-12-19T11:53:44.254Z",
+  "rows": [
+    {
+      "id": "C01",
+      "label": "first:2",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=\",\"node\":{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 alpha apple task",
+          "QA1 banana task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "hasPreviousPage": false,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "label": "after endCursor first:2",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkyNl9nampmNmM2b2ciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGNoZXJyeSB0YXNrIn19\",\"node\":{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"u…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 cherry task",
+          "QA1 date task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkyNl9nampmNmM2b2ciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGNoZXJyeSB0YXNrIn19",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk0OV9xcTlwODMzZWMiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGRhdGUgdGFzayJ9fQ=="
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "hasPreviousPage": true,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkyNl9nampmNmM2b2ciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGNoZXJyeSB0YXNrIn19",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk0OV9xcTlwODMzZWMiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGRhdGUgdGFzayJ9fQ=="
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "label": "next page after p2",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==\",\"node\":{\"id\":\"node_1797681161975_aimpr8u0w\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 elderberry task",
+          "QA1 fig task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "hasPreviousPage": true,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "label": "first:2 includeCount",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=\",\"node\":{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 alpha apple task",
+          "QA1 banana task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "hasPreviousPage": false,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        },
+        "totalCount": 6
+      }
+    },
+    {
+      "id": "C05",
+      "label": "last:2",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==\",\"node\":{\"id\":\"node_1797681161975_aimpr8u0w\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 elderberry task",
+          "QA1 fig task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "hasPreviousPage": true,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "label": "before startCursor last:2",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkyNl9nampmNmM2b2ciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGNoZXJyeSB0YXNrIn19\",\"node\":{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"u…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 cherry task",
+          "QA1 date task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkyNl9nampmNmM2b2ciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGNoZXJyeSB0YXNrIn19",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk0OV9xcTlwODMzZWMiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGRhdGUgdGFzayJ9fQ=="
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "hasPreviousPage": true,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkyNl9nampmNmM2b2ciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGNoZXJyeSB0YXNrIn19",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk0OV9xcTlwODMzZWMiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGRhdGUgdGFzayJ9fQ=="
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "label": "last:2 includeCount",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==\",\"node\":{\"id\":\"node_1797681161975_aimpr8u0w\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 elderberry task",
+          "QA1 fig task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "hasPreviousPage": true,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        },
+        "totalCount": 6
+      }
+    },
+    {
+      "id": "C08",
+      "label": "first:101",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"Invalid pagination arguments: \\\"first\\\" must not exceed 100\",\"first must not be greater than 100\"],\"timestamp\":\"2026-12-19T11:53:44.144Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"f44ebd97-7c92-4352-9b6b-3513bf93ab4b\"}",
+      "detail": "Invalid pagination arguments: \"first\" must not exceed 100,first must not be greater than 100"
+    },
+    {
+      "id": "C09",
+      "label": "first:0",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"Invalid pagination arguments: \\\"first\\\" must be a positive integer\",\"first must not be less than 1\"],\"timestamp\":\"2026-12-19T11:53:44.153Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"f1002501-b3ca-4b3c-ab18-03dccc9893bf\"}",
+      "detail": "Invalid pagination arguments: \"first\" must be a positive integer,first must not be less than 1"
+    },
+    {
+      "id": "C10",
+      "label": "first + last both",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"Invalid pagination arguments: Cannot use both \\\"first\\\" and \\\"last\\\" pagination arguments simultaneously\",\"Invalid pagination arguments: Cannot use both \\\"first\\\" and \\\"last\\\" pagination arguments simultaneously\"],\"timestamp\":\"2026-12-19T11:53:44.1…",
+      "detail": "Invalid pagination arguments: Cannot use both \"first\" and \"last\" pagination arguments simultaneously,Invalid pagination arguments: Cannot use both \"first\" and \"last\" pagination arguments simultaneously"
+    },
+    {
+      "id": "C11",
+      "label": "after without first",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"Invalid pagination arguments: \\\"after\\\" cursor requires \\\"first\\\" argument\"],\"timestamp\":\"2026-12-19T11:53:44.170Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"59ed36eb-f67c-4c22-aa95-bb0eb60d3fe2\"}",
+      "detail": "Invalid pagination arguments: \"after\" cursor requires \"first\" argument"
+    },
+    {
+      "id": "C12",
+      "label": "invalid cursor",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"timestamp\":\"2026-12-19T11:53:44.177Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"InvalidCursorError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Invalid cursor 'not-a-valid-cursor': Failed to decode: Unexpected token '�', \\\"��~k�ږ'~r��\\\" is not valid JSON\",\"requestId\":\"…",
+      "detail": "Invalid cursor 'not-a-valid-cursor': Failed to decode: Unexpected token '�', \"��~k�ږ'~r��\" is not valid JSON"
+    },
+    {
+      "id": "C13",
+      "label": "first:2 + limit:1 offset:3 (cursor precedence)",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=\",\"node\":{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 alpha apple task",
+          "QA1 banana task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "hasPreviousPage": false,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTg3OF9zOGVyeGg2MmkiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGFscGhhIGFwcGxlIHRhc2sifX0=",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTkwOF95cDlxaGl0dW8iLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGJhbmFuYSB0YXNrIn19"
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "label": "first:2 on empty filter",
+      "status": 200,
+      "brief": "200 {\"edges\":[],\"pageInfo\":{\"hasNextPage\":false,\"hasPreviousPage\":false,\"startCursor\":null,\"endCursor\":null}}",
+      "detail": {
+        "n": 0,
+        "titles": [],
+        "cursors": [],
+        "pageInfo": {
+          "hasNextPage": false,
+          "hasPreviousPage": false,
+          "startCursor": null,
+          "endCursor": null
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "label": "first:2 last page (after 4)",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"Invalid pagination arguments: \\\"after\\\" cursor must be a non-empty string\"],\"timestamp\":\"2026-12-19T11:53:44.221Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"edc32d08-4f1d-4947-b46d-84dad67481f2\"}",
+      "detail": "Invalid pagination arguments: \"after\" cursor must be a non-empty string"
+    },
+    {
+      "id": "C15",
+      "label": "last page walk",
+      "status": 200,
+      "brief": "200 {\"edges\":[{\"cursor\":\"eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==\",\"node\":{\"id\":\"node_1797681161975_aimpr8u0w\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.…",
+      "detail": {
+        "n": 2,
+        "titles": [
+          "QA1 elderberry task",
+          "QA1 fig task"
+        ],
+        "cursors": [
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "hasPreviousPage": true,
+          "startCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk3NV9haW1wcjh1MHciLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGVsZGVyYmVycnkgdGFzayJ9fQ==",
+          "endCursor": "eyJpZCI6Im5vZGVfMTc5NzY4MTE2MTk5MV91aWRiand3d2MiLCJzb3J0VmFsdWVzIjp7InRpdGxlIjoiUUExIGZpZyB0YXNrIn19"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-19T11:54:07.582Z",
+  "rows": [
+    {
+      "id": "M01",
+      "label": "createTask unquoted enum",
+      "status": 200,
+      "brief": "200 {\"data\":{\"createTask\":{\"id\":\"node_1797681247491_uk47agv17\",\"title\":\"QA1 gql created\",\"priority\":\"medium\",\"estimateHours\":1.5,\"done\":false}}}",
+      "detail": "{\"data\":{\"createTask\":{\"id\":\"node_1797681247491_uk47agv17\",\"title\":\"QA1 gql created\",\"priority\":\"medium\",\"estimateHours\":1.5,\"done\":false}}}"
+    },
+    {
+      "id": "M02",
+      "label": "updateTask",
+      "status": 200,
+      "brief": "200 {\"data\":{\"updateTask\":{\"id\":\"node_1797681247491_uk47agv17\",\"title\":\"QA1 gql updated\",\"done\":true,\"priority\":\"medium\"}}}",
+      "detail": "{\"data\":{\"updateTask\":{\"id\":\"node_1797681247491_uk47agv17\",\"title\":\"QA1 gql updated\",\"done\":true,\"priority\":\"medium\"}}}"
+    },
+    {
+      "id": "M03",
+      "label": "deleteTask",
+      "status": 200,
+      "brief": "200 {\"data\":{\"deleteTask\":\"node_1797681247491_uk47agv17\"}}",
+      "detail": "{\"data\":{\"deleteTask\":\"node_1797681247491_uk47agv17\"}}"
+    },
+    {
+      "id": "M04",
+      "label": "task after delete",
+      "status": 200,
+      "brief": "200 {\"data\":{\"task\":null}}",
+      "detail": "{\"data\":{\"task\":null}}"
+    },
+    {
+      "id": "M05",
+      "label": "GraphQL validation error full shape",
+      "status": 200,
+      "brief": "200 {\"errors\":[{\"message\":\"Cannot query field \\\"nope\\\" on type \\\"Task\\\". Did you mean \\\"done\\\"?\",\"locations\":[{\"line\":1,\"column\":17}],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"errorId\":\"0b643ead-1be6-4567-887f-534460733a2e\",\"stack\":\"GraphQLError: Cannot query field \\\"nope\\\" on type \\\"Task\\\". Did you…",
+      "detail": {
+        "code": "INTERNAL_SERVER_ERROR",
+        "hasStack": true,
+        "errorId": "0b643ead-1be6-4567-887f-534460733a2e"
+      }
+    }
+  ]
+}

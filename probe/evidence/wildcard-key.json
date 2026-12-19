@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-19T12:11:11.739Z",
+  "rows": [
+    {
+      "id": "WK01",
+      "label": "create wildcard key for control-plane test",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"4e025465-2219-4288-9515-70d4d660c443\",\"name\":\"probe-qa-wild-control\",\"prefix\":\"schemapod_ed64bf61\",\"scopes\":[\"*\"],\"createdAt\":\"2026-12-19T12:11:11.167Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>\"}",
+      "detail": {
+        "status": 201,
+        "scopes": [
+          "*"
+        ]
+      }
+    },
+    {
+      "id": "WK01",
+      "label": "wildcard key GET /auth/me",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.251Z\",\"path\":\"/api/v1/auth/me\",\"method\":\"GET\",\"requestId\":\"584551eb-6455-41fc-a8ae-51d61630c043\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.251Z\",\"path\":\"/api/v1/auth/me\",\"method\":\"GET\","
+    },
+    {
+      "id": "WK02",
+      "label": "wildcard key GET /schemas",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.325Z\",\"path\":\"/api/v1/schemas\",\"method\":\"GET\",\"requestId\":\"5aa38da1-99e3-4ca8-b292-eb33525a35b3\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.325Z\",\"path\":\"/api/v1/schemas\",\"method\":\"GET\","
+    },
+    {
+      "id": "WK03",
+      "label": "wildcard key GET /keys",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.399Z\",\"path\":\"/api/v1/keys\",\"method\":\"GET\",\"requestId\":\"da2487d2-37a3-437f-9945-b68e86c2c7e7\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.399Z\",\"path\":\"/api/v1/keys\",\"method\":\"GET\",\"re"
+    },
+    {
+      "id": "WK04",
+      "label": "wildcard key GET /users",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.473Z\",\"path\":\"/api/v1/users\",\"method\":\"GET\",\"requestId\":\"1cb60544-4c30-4ecf-82b3-7535dadd0768\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys with data-plane scopes cannot access control-plane endpoints.\",\"timestamp\":\"2026-12-19T12:11:11.473Z\",\"path\":\"/api/v1/users\",\"method\":\"GET\",\"r"
+    },
+    {
+      "id": "WK05",
+      "label": "wildcard key POST /keys",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys cannot modify control-plane resources. Use a user token.\",\"timestamp\":\"2026-12-19T12:11:11.547Z\",\"path\":\"/api/v1/keys\",\"method\":\"POST\",\"requestId\":\"bcabf8f4-327f-4c72-8bb5-06d6f85f9f68\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"API keys cannot modify control-plane resources. Use a user token.\",\"timestamp\":\"2026-12-19T12:11:11.547Z\",\"path\":\"/api/v1/keys\",\"method\":\"POST\",\"reques"
+    },
+    {
+      "id": "WK06",
+      "label": "wildcard key GET /api/v1/dynamic/Task?limit=1",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"reviewNote\":\"\",\"priority\":\"high\",\"title\":\"QA1 alpha apple ta…",
+      "detail": "[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.8"
+    },
+    {
+      "id": "WK07",
+      "label": "wildcard key POST /api/v1/dynamic-gql/<tenant>",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}",
+      "detail": "{\"data\":{\"tasks\":[{\"title\":\"QA1 alpha apple task\"}]}}"
+    },
+    {
+      "id": "WK10",
+      "label": "revoke wildcard key",
+      "status": 204,
+      "brief": "204 ",
+      "detail": {
+        "status": 204
+      }
+    }
+  ]
+}

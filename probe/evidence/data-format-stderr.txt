@@ -1,0 +1,3 @@
+warn  --format json is deprecated; use --json instead
+… Querying Task...
+1 of 6 records

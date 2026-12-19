@@ -1,0 +1,110 @@
+{
+  "at": "2026-12-19T12:00:41.063Z",
+  "rows": [
+    {
+      "id": "R1",
+      "label": "GraphQL during pending migration (expect 503?)",
+      "status": 503,
+      "brief": "503 {\"statusCode\":503,\"error\":\"Service Unavailable\",\"message\":\"Schema migration is pending confirmation for tenant eedf88fc-88db-463b-b19e-e424da8b1e55. The GraphQL API is temporarily unavailable. Please try again later.\",\"timestamp\":\"2026-12-19T12:00:40.481Z\",\"path\":\"/api/v1/dynamic-gql/eedf88fc-88db-4…",
+      "detail": "{\"statusCode\":503,\"error\":\"Service Unavailable\",\"message\":\"Schema migration is pending confirmation for tenant eedf88fc-88db-463b-b19e-e424da8b1e55. The GraphQL API is temporarily unavailable. Please try again later.\",\"timestamp\":\"2026-12-19T12:00:40.481Z\",\"pa"
+    },
+    {
+      "id": "R10",
+      "label": "POST migrations/:id/execute (confirm pending breaking migration)",
+      "status": 202,
+      "brief": "202 {\"newSchemaId\":\"aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"newSchemaVersion\":\"1.2.0\",\"migrationId\":\"4365898f-8160-4921-ba6a-f39314993083\",\"status\":\"PENDING\",\"schemaStatus\":\"MIGRATING\",\"requiresConfirmation\":false,\"message\":\"Migration execution queued successfully. Job ID: migration-4365898f-8160-4921-ba…",
+      "detail": "{\"newSchemaId\":\"aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"newSchemaVersion\":\"1.2.0\",\"migrationId\":\"4365898f-8160-4921-ba6a-f39314993083\",\"status\":\"PENDING\",\"schemaStatus\":\"MIGRATING\",\"requiresConfirmation\":false,\"message\":\"Migration execution queued successfully. Job ID: migration-4365898f-8160-4921-ba6a-f39314993083\",\"queuedAt\":\"2026-12-19T12:00:40.498Z\",\"breakingChanges\":[],\"hasBreakingChanges\":false}"
+    },
+    {
+      "id": "R11",
+      "label": "final migration status",
+      "status": 200,
+      "brief": "200 {\"id\":\"4365898f-8160-4921-ba6a-f39314993083\",\"tenantSchemaId\":\"aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"fromVersion\":\"1.1.0\",\"toVersion\":\"1.2.0\",\"status\":\"COMPLETED\",\"progress\":100,\"processedNodes\":5,\"totalNodes\":8,\"startedAt\":\"2026-12-19T12:00:40.503Z\",\"completedAt\":\"2026-12-19T12:00:40.570Z\",\"create…",
+      "detail": {
+        "status": "COMPLETED",
+        "progress": 100,
+        "processedNodes": 5,
+        "totalNodes": 8
+      }
+    },
+    {
+      "id": "R12",
+      "label": "schemas after execute",
+      "status": 200,
+      "brief": "200 [{\"id\":\"aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.2.0\",\"description\":\"Lead probe schema v1.2: breaking removal of Task.estimateHours\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"472b36b7-d87f-491c-…",
+      "detail": [
+        {
+          "version": "1.2.0",
+          "status": "ACTIVE",
+          "isActive": true
+        },
+        {
+          "version": "1.1.0",
+          "status": "SUPERSEDED",
+          "isActive": false
+        },
+        {
+          "version": "1.0.0",
+          "status": "SUPERSEDED",
+          "isActive": false
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "label": "Dynamic API after breaking migration completed",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"reviewNote\":\"\",\"title\":\"QA1 alpha apple task\",\"prior…",
+      "detail": {
+        "status": 200,
+        "n": 8,
+        "firstKeys": [
+          "id",
+          "labels",
+          "tenantId",
+          "entityType",
+          "createdAt",
+          "updatedAt",
+          "dueAt",
+          "reviewNote",
+          "title",
+          "priority",
+          "done"
+        ],
+        "firstTitle": "QA1 alpha apple task",
+        "reviewNote": "QA review note v2"
+      }
+    },
+    {
+      "id": "R14",
+      "label": "removed field estimateHours filter after v1.2.0",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T12:00:41.050Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Query validation failed:\\nField 'estimateHours' not found in entity 'Task'\",\"requestId\":\"26102ba3-a5fa-4ce7-839e-a9147d15b…",
+      "detail": "{\"statusCode\":422,\"timestamp\":\"2026-12-19T12:00:41.050Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Query validation failed:\\nField 'estimateHours' not found in entity 'Task'\",\"requestId\":\"26102ba3-a5fa-4ce7-839e-a9147d15b"
+    },
+    {
+      "id": "R15",
+      "label": "GET task after v1.2.0 (data preserved)",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"reviewNote\":\"\",\"priority\":\"high\",\"title\":\"QA1 alpha apple tas…",
+      "detail": {
+        "status": 200,
+        "title": "QA1 alpha apple task",
+        "hasEstimateHours": false,
+        "keys": [
+          "id",
+          "labels",
+          "tenantId",
+          "entityType",
+          "createdAt",
+          "updatedAt",
+          "dueAt",
+          "reviewNote",
+          "priority",
+          "title",
+          "done"
+        ]
+      }
+    }
+  ]
+}

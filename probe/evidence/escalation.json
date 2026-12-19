@@ -1,0 +1,161 @@
+{
+  "at": "2026-12-19T12:00:09.664Z",
+  "rows": [
+    {
+      "id": "E01",
+      "label": "viewer PUT schema description (expect 403 for read-only role)",
+      "status": 200,
+      "brief": "200 {\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes [edited by QAViewer]\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\"…",
+      "detail": "{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes [edited by QAViewer]\",\"isA"
+    },
+    {
+      "id": "E02",
+      "label": "viewer PUT identity config requireEmailVerification=false (expect 403)",
+      "status": 200,
+      "brief": "200 {\"id\":\"8ee33641-ad47-49ae-b041-bfabce7fa9d6\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"accessTokenExpiryMinutes\":15,\"refreshTokenExpiryDays\":7,\"minPasswordLength\":8,\"requireEmailVerification\":false,\"createdAt\":\"2026-12-19T12:00:08.639Z\",\"updatedAt\":\"2026-12-19T12:00:08.639Z\"}",
+      "detail": "{\"id\":\"8ee33641-ad47-49ae-b041-bfabce7fa9d6\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"accessTokenExpiryMinutes\":15,\"refreshTokenExpiryDays\":7,\"minPasswordLength\":8,\"requireEmailVerification\":false,\"createdAt\":\"2026-12-19T12:00:08.639Z\",\"updatedAt\":\"2"
+    },
+    {
+      "id": "E03",
+      "label": "viewer GET webhooks (list)",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "[]"
+    },
+    {
+      "id": "E04",
+      "label": "viewer POST webhook localhost target (expect 403)",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"targetUrl must be an HTTPS URL with a valid public TLD\"],\"timestamp\":\"2026-12-19T12:00:08.657Z\",\"path\":\"/api/v1/webhooks\",\"method\":\"POST\",\"requestId\":\"17c18620-2a23-4e15-a69e-a4d3e2c57f26\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"targetUrl must be an HTTPS URL with a valid public TLD\"],\"timestamp\":\"2026-12-19T12:00:08.657Z\",\"path\":\"/api/v1/webhooks\",\"method\":\"POST\",\"requestId\":\"17c18620-2a23-4e15-a69e-a4d3e2c57f26\"}"
+    },
+    {
+      "id": "E05",
+      "label": "viewer POST users/invite (expect 403)",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Tenant owner or admin authority is required for this operation\",\"timestamp\":\"2026-12-19T12:00:08.664Z\",\"path\":\"/api/v1/users/invite\",\"method\":\"POST\",\"requestId\":\"c25cf560-407a-4a3b-9c1f-e5e97080c3d6\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"Tenant owner or admin authority is required for this operation\",\"timestamp\":\"2026-12-19T12:00:08.664Z\",\"path\":\"/api/v1/users/invite\",\"method\":\"POST\",\"requestId\":\"c25cf560-407a-4a3b-9c1f-e5e97080c3d6\"}"
+    },
+    {
+      "id": "E06",
+      "label": "viewer GET audit-logs",
+      "status": 200,
+      "brief": "200 {\"logs\":[{\"id\":\"d05b5d58-5917-4c76-9988-77bf04f9d88c\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityName\":\"Task\",\"entityId\":\"node_1797681581793_ooeq4wkxw\",\"action\":\"DELETED\",\"data\":{\"id\":\"node_1797681581793_ooeq4wkxw\",\"done\":false,\"title\":\"QA1 editor gql\",\"priority\":\"low\",\"tenantId\":\"eedf…",
+      "detail": "{\"logs\":[{\"id\":\"d05b5d58-5917-4c76-9988-77bf04f9d88c\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityName\":\"Task\",\"entityId\":\"node_1797681581793_ooeq4wkxw\",\"action\":\"DELETED\",\"data\":{\"id\":\"node_1797681581793_ooeq4wkxw\",\"done\":false,\"title\":\"QA1 edito"
+    },
+    {
+      "id": "E07",
+      "label": "viewer GET tenants/me",
+      "status": 200,
+      "brief": "200 {\"id\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe Alpha Labs\",\"status\":\"ACTIVE\",\"createdAt\":\"2026-12-19T11:42:29.105Z\",\"updatedAt\":\"2026-12-19T11:59:33.993Z\",\"plan\":{\"plan\":\"TRIAL\",\"status\":\"TRIALING\",\"trialStartedAt\":\"2026-12-19T11:42:29.107Z\",\"nextPauseAt\":\"2026-12-26T11:42:29.107Z\"}}",
+      "detail": "{\"id\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe Alpha Labs\",\"status\":\"ACTIVE\",\"createdAt\":\"2026-12-19T11:42:29.105Z\",\"updatedAt\":\"2026-12-19T11:59:33.993Z\",\"plan\":{\"plan\":\"TRIAL\",\"status\":\"TRIALING\",\"trialStartedAt\":\"2026-12-19T11:42:29.107Z\",\"nextP"
+    },
+    {
+      "id": "E08",
+      "label": "viewer POST files/upload-url",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property filename should not exist\",\"property contentType should not exist\",\"property size should not exist\",\"fileName must be a single safe filename segment (no path traversal, absolute paths, backslashes, or control characters)\",\"fileName must be…",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property filename should not exist\",\"property contentType should not exist\",\"property size should not exist\",\"fileName must be a single safe filename segment (no path traversal, absolute paths, backslashes, o"
+    },
+    {
+      "id": "E09",
+      "label": "empty-scope key GET /auth/me",
+      "status": 200,
+      "brief": "200 {\"id\":\"f9a05008-213a-4cf1-bed6-c6c390d8b57a\",\"email\":\"showcase.probe.alpha@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"tenant\":{\"id\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe Alpha Labs\",\"status\":\"ACTIVE\",\"plan\":{\"plan\":\"TRIAL\",\"status\":\"TRIALING\"},\"canSelfRestore\":fal…",
+      "detail": "{\"id\":\"f9a05008-213a-4cf1-bed6-c6c390d8b57a\",\"email\":\"showcase.probe.alpha@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"tenant\":{\"id\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Probe Alpha Labs\",\"status\":\"ACTIVE\",\"plan\":{\"plan\":\"TRIAL\",\""
+    },
+    {
+      "id": "E10",
+      "label": "empty-scope key GET /schemas",
+      "status": 200,
+      "brief": "200 [{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"54af8325-dc…",
+      "detail": "[{\"id\":\"65f2418b-e56c-480a-a2cf-7e4247787660\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\""
+    },
+    {
+      "id": "E11",
+      "label": "empty-scope key GET /users",
+      "status": 200,
+      "brief": "200 [{\"id\":\"5e8ab5bd-c908-4536-96fe-82436b0955a4\",\"email\":\"showcase.probe.norole@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"isServiceAccount\":false,\"createdAt\":\"2026-12-19T11:54:38.984Z\"},{\"id\":\"a594648c-79a2-4a7d-9e40-364bcdbd880e\",\"email\":\"showcase.probe.editor@example.com\",\"tenan…",
+      "detail": "[{\"id\":\"5e8ab5bd-c908-4536-96fe-82436b0955a4\",\"email\":\"showcase.probe.norole@example.com\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"isServiceAccount\":false,\"createdAt\":\"2026-12-19T11:54:38.984Z\"},{\"id\":\"a594648c-79a2-4a7d-9e40-364bcdbd880e\",\"email\":\"s"
+    },
+    {
+      "id": "E12",
+      "label": "empty-scope key GET /roles",
+      "status": 200,
+      "brief": "200 [{\"id\":\"0e849cb8-d824-4948-b291-694b0a654b34\",\"name\":\"QAEditor\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"permissions\":[{\"id\":\"cd6e4051-0776-4215-98cf-dd75fc795806\",\"action\":\"entity:*:read\"},{\"id\":\"9cc9ee81-4507-4e41-9a8f-57a8d2b556fc\",\"action\":\"entity:*:create\"},{\"id\":\"3e874520-b3b6-4254-8…",
+      "detail": "[{\"id\":\"0e849cb8-d824-4948-b291-694b0a654b34\",\"name\":\"QAEditor\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"permissions\":[{\"id\":\"cd6e4051-0776-4215-98cf-dd75fc795806\",\"action\":\"entity:*:read\"},{\"id\":\"9cc9ee81-4507-4e41-9a8f-57a8d2b556fc\",\"action\":\"entit"
+    },
+    {
+      "id": "E13",
+      "label": "empty-scope key GET /keys",
+      "status": 200,
+      "brief": "200 [{\"id\":\"b1862d4a-7822-4040-a9a9-933c80ad7ec8\",\"name\":\"probe-qa-expired\",\"prefix\":\"schemapod_2f01cd35\",\"scopes\":[\"*\"],\"createdAt\":\"2026-12-19T11:55:57.660Z\",\"expiresAt\":\"2026-12-19T11:54:56.746Z\",\"lastUsedAt\":null,\"staleScopes\":[],\"hasStaleScopes\":false},{\"id\":\"b7631e6b-294f-4da5-a0e3-242a744d01c5\",\"…",
+      "detail": "[{\"id\":\"b1862d4a-7822-4040-a9a9-933c80ad7ec8\",\"name\":\"probe-qa-expired\",\"prefix\":\"schemapod_2f01cd35\",\"scopes\":[\"*\"],\"createdAt\":\"2026-12-19T11:55:57.660Z\",\"expiresAt\":\"2026-12-19T11:54:56.746Z\",\"lastUsedAt\":null,\"staleScopes\":[],\"hasStaleScopes\":false},{\"id\":"
+    },
+    {
+      "id": "E14",
+      "label": "empty-scope key GET /webhooks",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "[]"
+    },
+    {
+      "id": "E15",
+      "label": "empty-scope key GET /audit-logs",
+      "status": 200,
+      "brief": "200 {\"logs\":[{\"id\":\"d05b5d58-5917-4c76-9988-77bf04f9d88c\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityName\":\"Task\",\"entityId\":\"node_1797681581793_ooeq4wkxw\",\"action\":\"DELETED\",\"data\":{\"id\":\"node_1797681581793_ooeq4wkxw\",\"done\":false,\"title\":\"QA1 editor gql\",\"priority\":\"low\",\"tenantId\":\"eedf…",
+      "detail": "{\"logs\":[{\"id\":\"d05b5d58-5917-4c76-9988-77bf04f9d88c\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityName\":\"Task\",\"entityId\":\"node_1797681581793_ooeq4wkxw\",\"action\":\"DELETED\",\"data\":{\"id\":\"node_1797681581793_ooeq4wkxw\",\"done\":false,\"title\":\"QA1 edito"
+    },
+    {
+      "id": "E16",
+      "label": "empty-scope key GET /identity/config",
+      "status": 200,
+      "brief": "200 {\"id\":\"8ee33641-ad47-49ae-b041-bfabce7fa9d6\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"accessTokenExpiryMinutes\":15,\"refreshTokenExpiryDays\":7,\"minPasswordLength\":8,\"requireEmailVerification\":true,\"createdAt\":\"2026-12-19T12:00:08.639Z\",\"updatedAt\":\"2026-12-19T12:00:08.646Z\"}",
+      "detail": "{\"id\":\"8ee33641-ad47-49ae-b041-bfabce7fa9d6\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"accessTokenExpiryMinutes\":15,\"refreshTokenExpiryDays\":7,\"minPasswordLength\":8,\"requireEmailVerification\":true,\"createdAt\":\"2026-12-19T12:00:08.639Z\",\"updatedAt\":\"20"
+    },
+    {
+      "id": "E17",
+      "label": "empty-scope key GET /tenants/me",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"HTTP Exception\",\"message\":\"Unauthorized\",\"timestamp\":\"2026-12-19T12:00:09.290Z\",\"path\":\"/api/v1/tenants/me\",\"method\":\"GET\",\"requestId\":\"6a1edf7b-b7ea-49e3-82fa-622dc6adf73c\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"HTTP Exception\",\"message\":\"Unauthorized\",\"timestamp\":\"2026-12-19T12:00:09.290Z\",\"path\":\"/api/v1/tenants/me\",\"method\":\"GET\",\"requestId\":\"6a1edf7b-b7ea-49e3-82fa-622dc6adf73c\"}"
+    },
+    {
+      "id": "E18",
+      "label": "empty-scope key GET /schema-templates",
+      "status": 200,
+      "brief": "200 [{\"id\":\"blog\",\"name\":\"Blog\",\"description\":\"A simple blog platform with users, posts, and comments\",\"category\":\"blog\",\"complexity\":\"moderate\",\"entityCount\":3,\"relationshipCount\":3},{\"id\":\"ecommerce\",\"name\":\"E-commerce\",\"description\":\"A complete e-commerce system with products, customers, orders, and …",
+      "detail": "[{\"id\":\"blog\",\"name\":\"Blog\",\"description\":\"A simple blog platform with users, posts, and comments\",\"category\":\"blog\",\"complexity\":\"moderate\",\"entityCount\":3,\"relationshipCount\":3},{\"id\":\"ecommerce\",\"name\":\"E-commerce\",\"description\":\"A complete e-commerce syste"
+    },
+    {
+      "id": "E19",
+      "label": "empty-scope key GET /files",
+      "status": 200,
+      "brief": "200 {\"files\":[],\"total\":0}",
+      "detail": "{\"files\":[],\"total\":0}"
+    },
+    {
+      "id": "E20",
+      "label": "empty-scope key GET /embedding/usage",
+      "status": 200,
+      "brief": "200 {\"usedTokens\":0,\"capTokens\":10000000,\"resetAt\":\"2027-01-01T00:00:00.000Z\"}",
+      "detail": "{\"usedTokens\":0,\"capTokens\":10000000,\"resetAt\":\"2027-01-01T00:00:00.000Z\"}"
+    },
+    {
+      "id": "E21",
+      "label": "empty-scope key GET /api/v1/dynamic/Task",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T12:00:09.588Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"4fe72334-2095-441c-b5d3-eb67be7e80a8\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T12:00:09.588Z\",\"path\":\"/api/v1/dynamic/Task\",\"method\":\"GET\",\"requestId\":\"4fe72334-2095-441c-b5d3-eb67be7e80a8\"}"
+    },
+    {
+      "id": "E22",
+      "label": "empty-scope key POST /api/v1/dynamic/Task/query",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T12:00:09.664Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"fcf0d923-e74c-4099-b43c-7ed89611133c\"}",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to read Task entities.\",\"timestamp\":\"2026-12-19T12:00:09.664Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"fcf0d923-e74c-4099-b43c-7ed89611133c\"}"
+    }
+  ],
+  "descChanged": true,
+  "cfgChanged": true
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.dev.log
+.playwright
+test-results
+playwright-report
+.secrets
+*.tsbuildinfo
+
+.capture.log
+.seed*.log
+.migrate-*.json

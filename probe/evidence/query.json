@@ -1,0 +1,1131 @@
+{
+  "at": "2026-12-19T11:53:20.581Z",
+  "rows": [
+    {
+      "id": "Q01",
+      "label": "eq",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 4,
+        "titles": "QA1 alpha apple task|QA1 cherry task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "done": {
+            "$eq": false
+          }
+        }
+      }
+    },
+    {
+      "id": "Q02",
+      "label": "neq",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 4,
+        "titles": "QA1 alpha apple task|QA1 cherry task|QA1 date task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "priority": {
+            "$neq": "low"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q03",
+      "label": "in",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 4,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 date task|QA1 elderberry task"
+      },
+      "body": {
+        "where": {
+          "priority": {
+            "$in": [
+              "high",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "Q04",
+      "label": "notIn",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 4,
+        "titles": "QA1 alpha apple task|QA1 cherry task|QA1 date task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "priority": {
+            "$notIn": [
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "Q05",
+      "label": "contains",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 1,
+        "titles": "QA1 alpha apple task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$contains": "apple"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q06",
+      "label": "startsWith",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 1,
+        "titles": "QA1 alpha apple task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 alpha"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q07",
+      "label": "endsWith",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$endsWith": "task"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q08",
+      "label": "and",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 1,
+        "titles": "QA1 alpha apple task"
+      },
+      "body": {
+        "where": {
+          "$and": [
+            {
+              "done": {
+                "$eq": false
+              }
+            },
+            {
+              "priority": {
+                "$eq": "high"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q09",
+      "label": "or",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 3,
+        "titles": "QA1 banana task|QA1 date task|QA1 elderberry task"
+      },
+      "body": {
+        "where": {
+          "$or": [
+            {
+              "priority": {
+                "$eq": "low"
+              }
+            },
+            {
+              "done": {
+                "$eq": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q10",
+      "label": "isNull true",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T11:52:41.926Z\",\"estimateHours\":2,\"priority\":\"medium\",\"title\":\"QA1 cherry task\",\"done\":false},{\"id\":\"nod…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 cherry task|QA1 date task"
+      },
+      "body": {
+        "where": {
+          "dueAt": {
+            "$isNull": true
+          }
+        }
+      }
+    },
+    {
+      "id": "Q11",
+      "label": "isNull false",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 4,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "dueAt": {
+            "$isNull": false
+          }
+        }
+      }
+    },
+    {
+      "id": "Q12",
+      "label": "nested and-or",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 banana task|QA1 date task"
+      },
+      "body": {
+        "where": {
+          "$and": [
+            {
+              "$or": [
+                {
+                  "priority": {
+                    "$eq": "low"
+                  }
+                },
+                {
+                  "priority": {
+                    "$eq": "high"
+                  }
+                }
+              ]
+            },
+            {
+              "done": {
+                "$eq": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q13",
+      "label": "number gt",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 alpha apple task|QA1 elderberry task"
+      },
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$gt": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "Q14",
+      "label": "number gte",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 alpha apple task|QA1 elderberry task"
+      },
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$gte": 3.5
+          }
+        }
+      }
+    },
+    {
+      "id": "Q15",
+      "label": "number lt",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 banana task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$lt": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "Q16",
+      "label": "number lte",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 banana task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$lte": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "Q17",
+      "label": "number neq",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 5,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$neq": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "Q18",
+      "label": "datetime gt",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 3,
+        "titles": "QA1 alpha apple task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "dueAt": {
+            "$gt": "2026-12-20T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q19",
+      "label": "bool eq true",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 banana task|QA1 date task"
+      },
+      "body": {
+        "where": {
+          "done": {
+            "$eq": true
+          }
+        }
+      }
+    },
+    {
+      "id": "Q20",
+      "label": "enum eq",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T11:52:41.926Z\",\"estimateHours\":2,\"priority\":\"medium\",\"title\":\"QA1 cherry task\",\"done\":false},{\"id\":\"nod…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 cherry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "priority": {
+            "$eq": "medium"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q21",
+      "label": "unknown field filter",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T11:53:12.116Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Query validation failed:\\nField 'nope' not found in entity 'Task'\",\"requestId\":\"afc50abe-b8b7-4f0f-b101-a02393acc084\",\"det…",
+      "detail": "Query validation failed:\nField 'nope' not found in entity 'Task'",
+      "body": {
+        "where": {
+          "nope": {
+            "$eq": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "Q22",
+      "label": "wrong bool type",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "where": {
+          "done": {
+            "$eq": "yes"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q23",
+      "label": "wrong date type",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "where": {
+          "dueAt": {
+            "$gt": "not-a-date"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q24",
+      "label": "wrong number type",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$gt": "abc"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q25",
+      "label": "invalid operator",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"timestamp\":\"2026-12-19T11:53:13.726Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"InvalidQueryOperatorError\",\"code\":\"INVALID_QUERY_OPERATOR\",\"message\":\"Unsupported query operator: regex. Valid operators: eq, neq, contains, startsWith, endsWith, gt, gte, lt, lte, i…",
+      "detail": "Unsupported query operator: regex. Valid operators: eq, neq, contains, startsWith, endsWith, gt, gte, lt, lte, in, notIn, isNull",
+      "body": {
+        "where": {
+          "title": {
+            "$regex": "QA1"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q26",
+      "label": "$in non-array",
+      "status": 500,
+      "brief": "500 {\"statusCode\":500,\"timestamp\":\"2026-12-19T11:53:13.758Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"QueryExecutionError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Type mismatch for p…",
+      "detail": "Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Type mismatch for parameter 'param_0': expected List<T> but was String (line 1, column 63 (offset: 62))\n\"MATCH (n:Task) WHERE n.tenantId = $tenantId AND n.priority IN $param_0 RETURN n SKIP 0 LIMIT 100\"\n                                                               ^",
+      "body": {
+        "where": {
+          "priority": {
+            "$in": "high"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q27",
+      "label": "$contains number",
+      "status": 500,
+      "brief": "500 {\"statusCode\":500,\"timestamp\":\"2026-12-19T11:53:13.790Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"QueryExecutionError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Expected a string v…",
+      "detail": "Failed to execute query for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55': Neo4j query execution failed: Expected a string value for `toLower`, but got: Double(3.500000e+00); consider converting it to a string with toString().",
+      "body": {
+        "where": {
+          "estimateHours": {
+            "$contains": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "Q28",
+      "label": "$isNull non-bool",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 4,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "dueAt": {
+            "$isNull": "yes"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q29",
+      "label": "empty where",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {}
+      }
+    },
+    {
+      "id": "Q30",
+      "label": "where tenantId alpha",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "tenantId": {
+            "$eq": "eedf88fc-88db-463b-b19e-e424da8b1e55"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q31",
+      "label": "where tenantId zero",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "where": {
+          "tenantId": {
+            "$eq": "00000000-0000-0000-0000-000000000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q32",
+      "label": "top-level tenantId bogus",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property tenantId should not exist\"],\"timestamp\":\"2026-12-19T11:53:15.383Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"8202fc84-367c-4ba4-871f-e47cc197162f\"}",
+      "detail": [
+        "property tenantId should not exist"
+      ],
+      "body": {
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        }
+      }
+    },
+    {
+      "id": "Q33",
+      "label": "order title ASC",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"title\":\"QA1 alpha apple task\",\"estimateHours\":3.5,\"p…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "title",
+        "orderDirection": "ASC",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q34",
+      "label": "order title DESC",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161991_uidbjwwwc\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.991Z\",\"updatedAt\":\"2026-12-19T11:52:41.991Z\",\"dueAt\":\"2026-12-21T10:00:00.000Z\",\"title\":\"QA1 fig task\",\"estimateHours\":0.5,\"priority\"…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 fig task|QA1 elderberry task|QA1 date task|QA1 cherry task|QA1 banana task|QA1 alpha apple task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "title",
+        "orderDirection": "DESC",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q35",
+      "label": "order dueAt ASC (nulls)",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 banana task|QA1 alpha apple task|QA1 fig task|QA1 elderberry task|QA1 cherry task|QA1 date task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "dueAt",
+        "orderDirection": "ASC",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q36",
+      "label": "order dueAt DESC (nulls)",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T11:52:41.926Z\",\"estimateHours\":2,\"priority\":\"medium\",\"title\":\"QA1 cherry task\",\"done\":false},{\"id\":\"nod…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task|QA1 alpha apple task|QA1 banana task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "dueAt",
+        "orderDirection": "DESC",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q37",
+      "label": "order estimateHours ASC (nulls)",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161991_uidbjwwwc\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.991Z\",\"updatedAt\":\"2026-12-19T11:52:41.991Z\",\"dueAt\":\"2026-12-21T10:00:00.000Z\",\"estimateHours\":0.5,\"priority\":\"medium\",\"title\":\"QA1 …",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 fig task|QA1 banana task|QA1 cherry task|QA1 alpha apple task|QA1 elderberry task|QA1 date task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "estimateHours",
+        "orderDirection": "ASC",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q38",
+      "label": "order unknown",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 5,
+        "titles": "QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 alpha apple task"
+      },
+      "body": {
+        "orderBy": "nope",
+        "orderDirection": "ASC",
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q39",
+      "label": "order lowercase dir",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"orderDirection must be one of the following values: \"],\"timestamp\":\"2026-12-19T11:53:15.586Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"a0a606dd-b9c2-4fd2-906b-9d5af98ce29c\"}",
+      "detail": [
+        "orderDirection must be one of the following values: "
+      ],
+      "body": {
+        "orderBy": "title",
+        "orderDirection": "asc",
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q40",
+      "label": "order injection",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T11:53:17.097Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"error\":\"DataPlaneError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Unsafe Cypher property 'title MATCH (n) RETURN n'\",\"requestId\":\"50c0daad-fafe-4086-a934-3db2a13438a4\",\"operation\":\"translate_runt…",
+      "detail": "Unsafe Cypher property 'title MATCH (n) RETURN n'",
+      "body": {
+        "orderBy": "title MATCH (n) RETURN n",
+        "orderDirection": "ASC",
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q41",
+      "label": "limit 2 offset 1 title",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"title\":\"QA1 banana task\",\"estimateHours\":1,\"priority…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 banana task|QA1 cherry task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "title",
+        "orderDirection": "ASC",
+        "limit": 2,
+        "offset": 1
+      }
+    },
+    {
+      "id": "Q42",
+      "label": "limit 0",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "limit": 0
+      }
+    },
+    {
+      "id": "Q43",
+      "label": "limit -1",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"limit must not be less than 0\"],\"timestamp\":\"2026-12-19T11:53:17.160Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"ab9459cd-8d61-4d49-b71f-e34585c36fc0\"}",
+      "detail": [
+        "limit must not be less than 0"
+      ],
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "limit": -1
+      }
+    },
+    {
+      "id": "Q44",
+      "label": "limit 1001",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"limit must not be greater than 1000\"],\"timestamp\":\"2026-12-19T11:53:17.168Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"986cad3a-a5db-49df-966f-08de93e17a7f\"}",
+      "detail": [
+        "limit must not be greater than 1000"
+      ],
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "limit": 1001
+      }
+    },
+    {
+      "id": "Q45",
+      "label": "offset -1",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"offset must not be less than 0\"],\"timestamp\":\"2026-12-19T11:53:17.175Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"5d86379d-992b-4010-b595-5fc0213007ee\"}",
+      "detail": [
+        "offset must not be less than 0"
+      ],
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "offset": -1
+      }
+    },
+    {
+      "id": "Q46",
+      "label": "includeCount offset",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161926_gjjf6c6og\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.926Z\",\"updatedAt\":\"2026-12-19T11:52:41.926Z\",\"title\":\"QA1 cherry task\",\"estimateHours\":2,\"priority\":\"medium\",\"done\":false},{\"id\":\"nod…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 cherry task|QA1 date task",
+        "totalCount": 6
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "orderBy": "title",
+        "orderDirection": "ASC",
+        "limit": 2,
+        "offset": 2,
+        "includeCount": true
+      }
+    },
+    {
+      "id": "Q47",
+      "label": "includeCount false",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 2,
+        "titles": "QA1 alpha apple task|QA1 banana task"
+      },
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "limit": 2
+      }
+    },
+    {
+      "id": "Q48",
+      "label": "select title",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": [
+        "id",
+        "labels",
+        "tenantId",
+        "entityType",
+        "createdAt",
+        "updatedAt",
+        "dueAt",
+        "estimateHours",
+        "priority",
+        "title",
+        "done"
+      ],
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 alpha"
+          }
+        },
+        "select": [
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "Q49",
+      "label": "select unknown",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": [
+        "id",
+        "labels",
+        "tenantId",
+        "entityType",
+        "createdAt",
+        "updatedAt",
+        "dueAt",
+        "estimateHours",
+        "priority",
+        "title",
+        "done"
+      ],
+      "body": {
+        "select": [
+          "title",
+          "nope"
+        ],
+        "limit": 1
+      }
+    },
+    {
+      "id": "Q50",
+      "label": "search apple",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 1,
+        "titles": "QA1 alpha apple task"
+      },
+      "body": {
+        "search": "apple",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q51",
+      "label": "search high nonsearchable",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "search": "high",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q52",
+      "label": "search QA1",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161908_yp9qhituo\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.908Z\",\"updatedAt\":\"2026-12-19T11:52:41.908Z\",\"dueAt\":\"2026-12-18T10:00:00.000Z\",\"estimateHours\":1,\"priority\":\"low\",\"title\":\"QA1 banan…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 banana task|QA1 fig task|QA1 elderberry task|QA1 date task|QA1 cherry task|QA1 alpha apple task"
+      },
+      "body": {
+        "search": "QA1",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q53",
+      "label": "search empty",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": {
+        "n": 6,
+        "titles": "QA1 alpha apple task|QA1 banana task|QA1 cherry task|QA1 date task|QA1 elderberry task|QA1 fig task"
+      },
+      "body": {
+        "search": "",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q54",
+      "label": "search where combo",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "search": "fruit",
+        "where": {
+          "done": {
+            "$eq": false
+          }
+        },
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q55",
+      "label": "search partial",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": {
+        "n": 0,
+        "titles": ""
+      },
+      "body": {
+        "search": "ban",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q56",
+      "label": "search note nebula",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681162018_36m2mxf7t\",\"labels\":[\"Note\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Note\",\"createdAt\":\"2026-12-19T11:52:42.018Z\",\"updatedAt\":\"2026-12-19T11:52:42.018Z\",\"pinned\":true,\"body\":\"QA1 note alpha nebula\",\"tags\":[\"qa1\",\"alpha\"]}]}",
+      "detail": {
+        "n": 1,
+        "titles": "node_1797681162018_36m2mxf7t"
+      },
+      "body": {
+        "search": "nebula",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q57",
+      "label": "search workspace Primary",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"caption\":\"alpha only\",\"status\":\"active\"}]}",
+      "detail": {
+        "n": 1,
+        "titles": "QA1 Workspace Primary qa1"
+      },
+      "body": {
+        "search": "Primary",
+        "limit": 10
+      }
+    },
+    {
+      "id": "Q58",
+      "label": "traverse out HAS_TASK",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"caption\":\"alpha only\",\"status\":\"active\"}]}",
+      "detail": "{\"data\":[{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"ca",
+      "body": {
+        "where": {
+          "name": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "traverse": [
+          {
+            "relationship": "HAS_TASK",
+            "direction": "out"
+          }
+        ],
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q59",
+      "label": "traverse out filtered",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"caption\":\"alpha only\",\"status\":\"active\"}]}",
+      "detail": "{\"data\":[{\"id\":\"node_1797681161836_s7nxfbj66\",\"labels\":[\"Workspace\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Workspace\",\"createdAt\":\"2026-12-19T11:52:41.836Z\",\"updatedAt\":\"2026-12-19T11:52:41.836Z\",\"name\":\"QA1 Workspace Primary qa1\",\"ca",
+      "body": {
+        "where": {
+          "name": {
+            "$startsWith": "QA1 "
+          }
+        },
+        "traverse": [
+          {
+            "relationship": "HAS_TASK",
+            "direction": "out",
+            "where": {
+              "title": {
+                "$contains": "apple"
+              }
+            }
+          }
+        ],
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q60",
+      "label": "traverse in from Task",
+      "status": 200,
+      "brief": "200 {\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHours\":3.5,\"priority\":\"high\",\"title\":\"QA1 al…",
+      "detail": "{\"data\":[{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"estimateHour",
+      "body": {
+        "where": {
+          "title": {
+            "$startsWith": "QA1 alpha"
+          }
+        },
+        "traverse": [
+          {
+            "relationship": "HAS_TASK",
+            "direction": "in"
+          }
+        ],
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q61",
+      "label": "traverse invalid rel",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T11:53:20.572Z\",\"path\":\"/api/v1/dynamic/Workspace/query\",\"method\":\"POST\",\"error\":\"Not Found\",\"message\":\"Relationship 'NOPE' not found in schema\",\"requestId\":\"a1c5289e-a8cc-4ebc-88fe-2ea2b3f94fef\",\"context\":{\"entityName\":\"Workspace\",\"direction\":\"out\",\"relation…",
+      "detail": "Relationship 'NOPE' not found in schema",
+      "body": {
+        "traverse": [
+          {
+            "relationship": "NOPE",
+            "direction": "out"
+          }
+        ],
+        "limit": 5
+      }
+    },
+    {
+      "id": "Q62",
+      "label": "traverse bad direction",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"traverse.0.direction must be one of the following values: \"],\"timestamp\":\"2026-12-19T11:53:20.581Z\",\"path\":\"/api/v1/dynamic/Workspace/query\",\"method\":\"POST\",\"requestId\":\"98675946-fa4f-4910-9ce3-073a90988f59\"}",
+      "detail": [
+        "traverse.0.direction must be one of the following values: "
+      ],
+      "body": {
+        "traverse": [
+          {
+            "relationship": "HAS_TASK",
+            "direction": "sideways"
+          }
+        ],
+        "limit": 5
+      }
+    }
+  ],
+  "data": {
+    "wsId": "node_1797681161836_s7nxfbj66",
+    "tasks": [
+      "node_1797681161878_s8erxh62i",
+      "node_1797681161908_yp9qhituo",
+      "node_1797681161926_gjjf6c6og",
+      "node_1797681161949_qq9p833ec",
+      "node_1797681161975_aimpr8u0w",
+      "node_1797681161991_uidbjwwwc"
+    ]
+  }
+}

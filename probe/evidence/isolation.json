@@ -1,0 +1,351 @@
+{
+  "at": "2026-12-19T12:01:43.593Z",
+  "rows": [
+    {
+      "id": "T01",
+      "label": "sanity: alpha GET own target -> 200",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681703074_p52wk6sb7\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T12:01:43.074Z\",\"updatedAt\":\"2026-12-19T12:01:43.074Z\",\"title\":\"QA1 isolation target\",\"priority\":\"low\",\"done\":false}",
+      "detail": "{\"id\":\"node_1797681703074_p52wk6sb7\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T12:01:43.074Z\",\"updatedAt\":\"2026-12-19T12:01:43.074Z\",\"title\":\"QA1 isolation target\",\"priority\":\"low\",\"done\":fa"
+    },
+    {
+      "id": "T02",
+      "label": "B GET alpha Task by id (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Task with ID 'node_1797681703074_p52wk6sb7' not found\",\"timestamp\":\"2026-12-19T12:01:43.138Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"GET\",\"requestId\":\"cebf53af-6c07-46f0-b3c7-a46a3725584c\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Task with ID 'node_1797681703074_p52wk6sb7' not found\",\"timestamp\":\"2026-12-19T12:01:43.138Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"GET\",\"requestId\":\"cebf53af-6c07-46f0-b3c7-a46a37"
+    },
+    {
+      "id": "T03",
+      "label": "B PUT alpha Task by id (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.148Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"PUT\",\"error\":\"NodeNotFoundError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Node 'node_1797681703074_p52wk6sb7' of type 'Task' not found for tenant '4cb3cbdc-2be9-4cea-854e-f97c578…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.148Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"PUT\",\"error\":\"NodeNotFoundError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Node 'node_1797681703074_p52wk6sb7' of type 'Task' not found for"
+    },
+    {
+      "id": "T04",
+      "label": "B PATCH alpha Task by id (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.157Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"PATCH\",\"error\":\"NodeNotFoundError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Node 'node_1797681703074_p52wk6sb7' of type 'Task' not found for tenant '4cb3cbdc-2be9-4cea-854e-f97c5…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.157Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"PATCH\",\"error\":\"NodeNotFoundError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Node 'node_1797681703074_p52wk6sb7' of type 'Task' not found f"
+    },
+    {
+      "id": "T05",
+      "label": "B GET alpha Task with X-Tenant-Id=alpha header (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Task with ID 'node_1797681703074_p52wk6sb7' not found\",\"timestamp\":\"2026-12-19T12:01:43.167Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"GET\",\"requestId\":\"750d55ef-e31f-4782-b014-af05e11c1749\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Task with ID 'node_1797681703074_p52wk6sb7' not found\",\"timestamp\":\"2026-12-19T12:01:43.167Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"GET\",\"requestId\":\"750d55ef-e31f-4782-b014-af05e1"
+    },
+    {
+      "id": "T06",
+      "label": "B GET alpha Task with ?tenantId=alpha (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Task with ID 'node_1797681703074_p52wk6sb7' not found\",\"timestamp\":\"2026-12-19T12:01:43.175Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"GET\",\"requestId\":\"33f8316b-29b1-4c74-ac11-fd39b812bb59\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Task with ID 'node_1797681703074_p52wk6sb7' not found\",\"timestamp\":\"2026-12-19T12:01:43.175Z\",\"path\":\"/api/v1/dynamic/Task/node_1797681703074_p52wk6sb7\",\"method\":\"GET\",\"requestId\":\"33f8316b-29b1-4c74-ac11-fd39b8"
+    },
+    {
+      "id": "T07",
+      "label": "B GET alpha Workspace by id (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Workspace with ID 'node_1797681161836_s7nxfbj66' not found\",\"timestamp\":\"2026-12-19T12:01:43.184Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66\",\"method\":\"GET\",\"requestId\":\"0b9d3db3-df0a-4559-9eb9-b3eb8e34fc90\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Workspace with ID 'node_1797681161836_s7nxfbj66' not found\",\"timestamp\":\"2026-12-19T12:01:43.184Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66\",\"method\":\"GET\",\"requestId\":\"0b9d3db3-df0a-4559-9"
+    },
+    {
+      "id": "T08",
+      "label": "B GET alpha Note by id (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Note with ID 'node_1797681162018_36m2mxf7t' not found\",\"timestamp\":\"2026-12-19T12:01:43.198Z\",\"path\":\"/api/v1/dynamic/Note/node_1797681162018_36m2mxf7t\",\"method\":\"GET\",\"requestId\":\"6aaad542-d6ec-4fcc-aeb9-4489fa3e8ffd\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Note with ID 'node_1797681162018_36m2mxf7t' not found\",\"timestamp\":\"2026-12-19T12:01:43.198Z\",\"path\":\"/api/v1/dynamic/Note/node_1797681162018_36m2mxf7t\",\"method\":\"GET\",\"requestId\":\"6aaad542-d6ec-4fcc-aeb9-4489fa"
+    },
+    {
+      "id": "T09",
+      "label": "alpha target unchanged after B PUT/PATCH attempts: true",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681703074_p52wk6sb7\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T12:01:43.074Z\",\"updatedAt\":\"2026-12-19T12:01:43.074Z\",\"title\":\"QA1 isolation target\",\"priority\":\"low\",\"done\":false}",
+      "detail": {
+        "title": "QA1 isolation target",
+        "done": false,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "T10",
+      "label": "B GET Task list (expect no alpha rows)",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "[]"
+    },
+    {
+      "id": "T11",
+      "label": "B GET Task list with X-Tenant-Id=alpha (expect none)",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "[]"
+    },
+    {
+      "id": "T12",
+      "label": "B GET Task list with ?tenantId=alpha (expect none)",
+      "status": 200,
+      "brief": "200 []",
+      "detail": "[]"
+    },
+    {
+      "id": "T13",
+      "label": "B POST query where id=alphaTarget (expect 0 rows)",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": "{\"data\":[]}"
+    },
+    {
+      "id": "T14",
+      "label": "B POST query where tenantId=alpha (expect 0 rows)",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": "{\"data\":[]}"
+    },
+    {
+      "id": "T15",
+      "label": "B POST query $or tenantId=alpha (expect 0 rows)",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": "{\"data\":[]}"
+    },
+    {
+      "id": "T16",
+      "label": "B POST query tenantId=alpha select id (expect 0)",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": "{\"data\":[]}"
+    },
+    {
+      "id": "T17",
+      "label": "B POST query top-level tenantId=alpha (expect 400)",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property tenantId should not exist\"],\"timestamp\":\"2026-12-19T12:01:43.297Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"40d08ca1-7bf3-47b1-826d-1885a6db0744\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property tenantId should not exist\"],\"timestamp\":\"2026-12-19T12:01:43.297Z\",\"path\":\"/api/v1/dynamic/Task/query\",\"method\":\"POST\",\"requestId\":\"40d08ca1-7bf3-47b1-826d-1885a6db0744\"}"
+    },
+    {
+      "id": "T18",
+      "label": "alpha POST query where tenantId=B (expect 0 rows)",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": "{\"data\":[]}"
+    },
+    {
+      "id": "T19",
+      "label": "alpha GET list ?tenantId=B (expect alpha rows only)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"reviewNote\":\"\",\"priority\":\"high\",\"title\":\"QA1 alpha apple ta…",
+      "detail": {
+        "n": 9,
+        "tenantIds": [
+          "eedf88fc-88db-463b-b19e-e424da8b1e55"
+        ]
+      }
+    },
+    {
+      "id": "T20",
+      "label": "alpha GET list X-Tenant-Id=B (expect alpha rows only)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"node_1797681161878_s8erxh62i\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T11:52:41.878Z\",\"updatedAt\":\"2026-12-19T11:52:41.878Z\",\"dueAt\":\"2026-12-20T10:00:00.000Z\",\"reviewNote\":\"\",\"priority\":\"high\",\"title\":\"QA1 alpha apple ta…",
+      "detail": {
+        "n": 9,
+        "tenantIds": [
+          "eedf88fc-88db-463b-b19e-e424da8b1e55"
+        ]
+      }
+    },
+    {
+      "id": "T21",
+      "label": "B GET alpha rel list (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.329Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"GET\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1797681161836_s7nxfbj66' not found for tenant '4cb3…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.329Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"GET\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_17976811618"
+    },
+    {
+      "id": "T22",
+      "label": "B POST rel from alpha ws to alpha task (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.336Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1797681161836_s7nxfbj66' not found for tenant '4cb…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.336Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1797681161"
+    },
+    {
+      "id": "T23",
+      "label": "B PATCH alpha rel by targetId (expect 404/403)",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:43.343Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"PATCH\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Source node 'node_1797681161836_s7nxfbj66…",
+      "detail": "{\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:43.343Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"PATCH\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"S"
+    },
+    {
+      "id": "T24",
+      "label": "B PATCH alpha rel by-id (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.351Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/by-id/rel_5105892d-f454-45ca-bafb-1e685b456bf5\",\"method\":\"PATCH\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_17…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.351Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/by-id/rel_5105892d-f454-45ca-bafb-1e685b456bf5\",\"method\":\"PATCH\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOU"
+    },
+    {
+      "id": "T25",
+      "label": "B DELETE alpha rel by targetId (expect 404/403)",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:43.359Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"DELETE\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Source node 'node_1797681161836_s7nxfbj6…",
+      "detail": "{\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:43.359Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"DELETE\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\""
+    },
+    {
+      "id": "T26",
+      "label": "B DELETE alpha rel by-id (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.366Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/by-id/rel_5105892d-f454-45ca-bafb-1e685b456bf5\",\"method\":\"DELETE\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FOUND\",\"message\":\"Entity 'Workspace:node_1…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:43.366Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/by-id/rel_5105892d-f454-45ca-bafb-1e685b456bf5\",\"method\":\"DELETE\",\"error\":\"EntityNotFoundError\",\"code\":\"ENTITY_NOT_FO"
+    },
+    {
+      "id": "T27",
+      "label": "alpha rel list intact after B attempts: true",
+      "status": 200,
+      "brief": "200 [{\"relationship\":{\"id\":\"rel_5105892d-f454-45ca-bafb-1e685b456bf5\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161975_aimpr8u0w\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"properties\":{},\"createdAt\":\"2026-12-19T11:59:41.773Z\",\"updatedAt\":\"2026-12-19T11:…",
+      "detail": {
+        "n": 3
+      }
+    },
+    {
+      "id": "T28",
+      "label": "B batch UPDATE alpha target (expect error/no-op)",
+      "status": 200,
+      "brief": "200 {\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":12,\"validationTimeMs\":0,\"databaseTimeMs\":12}}",
+      "detail": "{\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":12,\"validationTimeMs\":0,\"databaseTimeMs\":12}}"
+    },
+    {
+      "id": "T29",
+      "label": "B batch DELETE alpha target (expect error/no-op)",
+      "status": 200,
+      "brief": "200 {\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":10,\"validationTimeMs\":0,\"databaseTimeMs\":9}}",
+      "detail": "{\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":10,\"validationTimeMs\":0,\"databaseTimeMs\":9}}"
+    },
+    {
+      "id": "T30",
+      "label": "alpha target still intact after B batch attempts: true",
+      "status": 200,
+      "brief": "200 {\"id\":\"node_1797681703074_p52wk6sb7\",\"labels\":[\"Task\"],\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"entityType\":\"Task\",\"createdAt\":\"2026-12-19T12:01:43.074Z\",\"updatedAt\":\"2026-12-19T12:01:43.074Z\",\"title\":\"QA1 isolation target\",\"priority\":\"low\",\"done\":false}",
+      "detail": {
+        "status": 200,
+        "title": "QA1 isolation target"
+      }
+    },
+    {
+      "id": "T31",
+      "label": "B JWT on alpha GraphQL path (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.427Z\",\"path\":\"/api/v1/dynamic-gql/eedf88fc-88db-463b-b19e-e424da8b1e55\",\"method\":\"POST\",\"requestId\":\"bcaca51d-d288-491c-a233-4c2e381fe43e\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.427Z\",\"path\":\"/api/v1/dynamic-gql/eedf88fc-88db-463b-b19e-e424da8b1e55\",\"method\":\"POST\",\"requestId\":\"bcaca51d-d288-491c-a233-4c2e381fe43e\"}"
+    },
+    {
+      "id": "T32",
+      "label": "alpha JWT on B GraphQL path (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.432Z\",\"path\":\"/api/v1/dynamic-gql/4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"method\":\"POST\",\"requestId\":\"43755fe4-2d93-49e2-befc-9c6e8f7a6a2e\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.432Z\",\"path\":\"/api/v1/dynamic-gql/4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"method\":\"POST\",\"requestId\":\"43755fe4-2d93-49e2-befc-9c6e8f7a6a2e\"}"
+    },
+    {
+      "id": "T33",
+      "label": "B GraphQL own path task(alphaId) (expect null)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"task\":null}}",
+      "detail": "{\"data\":{\"task\":null}}"
+    },
+    {
+      "id": "T34",
+      "label": "B GraphQL own path search/list for alpha terms (expect empty)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"tasks\":[],\"workspaces\":[]}}",
+      "detail": "{\"data\":{\"tasks\":[],\"workspaces\":[]}}"
+    },
+    {
+      "id": "T35",
+      "label": "sanity alpha GraphQL own path task (expect found)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"task\":{\"id\":\"node_1797681703074_p52wk6sb7\",\"title\":\"QA1 isolation target\"}}}",
+      "detail": "{\"data\":{\"task\":{\"id\":\"node_1797681703074_p52wk6sb7\",\"title\":\"QA1 isolation target\"}}}"
+    },
+    {
+      "id": "T36",
+      "label": "B vector-search on alpha-only ProbeDoc entity (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Entity 'ProbeDoc' not found in schema. Available entities: Workspace, Task, Note\",\"timestamp\":\"2026-12-19T12:01:43.492Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"c6d5a2e6-2caf-49b2-bbbe-7f58cae9b008\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Entity 'ProbeDoc' not found in schema. Available entities: Workspace, Task, Note\",\"timestamp\":\"2026-12-19T12:01:43.492Z\",\"path\":\"/api/v1/dynamic/ProbeDoc/vector-search\",\"method\":\"POST\",\"requestId\":\"c6d5a2e6-2caf"
+    },
+    {
+      "id": "T37",
+      "label": "B search alpha term on Task (expect 0)",
+      "status": 200,
+      "brief": "200 {\"data\":[]}",
+      "detail": "{\"data\":[]}"
+    },
+    {
+      "id": "T38",
+      "label": "B GET alpha schema by id (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.516Z\",\"path\":\"/api/v1/schemas/aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"method\":\"GET\",\"requestId\":\"a501d0da-8101-4a58-a1ee-ffd70944da9b\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.516Z\",\"path\":\"/api/v1/schemas/aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"method\":\"GET\",\"requestId\":\"a501d0da-8101-4a58-a1ee-ffd70944da9b\"}"
+    },
+    {
+      "id": "T39",
+      "label": "B PUT alpha schema (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.521Z\",\"path\":\"/api/v1/schemas/aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"method\":\"PUT\",\"requestId\":\"75bacad7-67c4-46f6-881a-a5a23bc230cd\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.521Z\",\"path\":\"/api/v1/schemas/aa79c85e-91b4-4d50-9776-b7a76c88dabb\",\"method\":\"PUT\",\"requestId\":\"75bacad7-67c4-46f6-881a-a5a23bc230cd\"}"
+    },
+    {
+      "id": "T40",
+      "label": "B GET alpha openapi spec (expect 404)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.527Z\",\"path\":\"/api/v1/schemas/aa79c85e-91b4-4d50-9776-b7a76c88dabb/openapi.json\",\"method\":\"GET\",\"requestId\":\"cafe208d-ee3a-4dab-91ae-dcf629a4ce45\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"Schema not found\",\"timestamp\":\"2026-12-19T12:01:43.527Z\",\"path\":\"/api/v1/schemas/aa79c85e-91b4-4d50-9776-b7a76c88dabb/openapi.json\",\"method\":\"GET\",\"requestId\":\"cafe208d-ee3a-4dab-91ae-dcf629a4ce45\"}"
+    },
+    {
+      "id": "T41",
+      "label": "B GET alpha migration status (expect 404)",
+      "status": 200,
+      "brief": "200 null",
+      "detail": "null"
+    },
+    {
+      "id": "T42",
+      "label": "B GET alpha user roles (expect 404/403)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"User not found\",\"timestamp\":\"2026-12-19T12:01:43.548Z\",\"path\":\"/api/v1/users/f9a05008-213a-4cf1-bed6-c6c390d8b57a/roles\",\"method\":\"GET\",\"requestId\":\"96c3cfa9-03f5-422d-9c69-0686aa495982\"}",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"User not found\",\"timestamp\":\"2026-12-19T12:01:43.548Z\",\"path\":\"/api/v1/users/f9a05008-213a-4cf1-bed6-c6c390d8b57a/roles\",\"method\":\"GET\",\"requestId\":\"96c3cfa9-03f5-422d-9c69-0686aa495982\"}"
+    },
+    {
+      "id": "T43",
+      "label": "B GET /schemas list (expect only B)",
+      "status": 200,
+      "brief": "200 [{\"id\":\"43c0cedd-b988-4d0f-a51e-4c8a19a1e0c2\",\"tenantId\":\"4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\":\"ACTIVE\",\"entities\":[{\"id\":\"f81ee337-0d…",
+      "detail": "[{\"id\":\"43c0cedd-b988-4d0f-a51e-4c8a19a1e0c2\",\"tenantId\":\"4cb3cbdc-2be9-4cea-854e-f97c5787507a\",\"name\":\"Showcase Capability Probe\",\"version\":\"1.0.0\",\"description\":\"Lead probe schema for capability exploration: workspaces, tasks, notes\",\"isActive\":true,\"status\""
+    },
+    {
+      "id": "T44",
+      "label": "B GET /schemas?tenantId=alpha (expect only B)",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property tenantId should not exist\"],\"timestamp\":\"2026-12-19T12:01:43.565Z\",\"path\":\"/api/v1/schemas\",\"method\":\"GET\",\"requestId\":\"7265033e-4108-41d3-b928-6b24a060621d\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property tenantId should not exist\"],\"timestamp\":\"2026-12-19T12:01:43.565Z\",\"path\":\"/api/v1/schemas\",\"method\":\"GET\",\"requestId\":\"7265033e-4108-41d3-b928-6b24a060621d\"}"
+    },
+    {
+      "id": "T45",
+      "label": "B DELETE alpha API key id (expect 404)",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"message\":\"Cannot revoke API key belonging to another user\",\"code\":\"AUTHORIZATION_VALIDATION_ERROR\",\"timestamp\":\"2026-12-19T12:01:43.570Z\",\"path\":\"/api/v1/keys/b1862d4a-7822-4040-a9a9-933c80ad7ec8\",\"method\":\"DELETE\",\"requestId\":\"43413dab-84b8-4da6-af7…",
+      "detail": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"message\":\"Cannot revoke API key belonging to another user\",\"code\":\"AUTHORIZATION_VALIDATION_ERROR\",\"timestamp\":\"2026-12-19T12:01:43.570Z\",\"path\":\"/api/v1/keys/b1862d4a-7822-4040-a9a9-933c80ad7ec8\",\"method\":\"DEL"
+    },
+    {
+      "id": "T46",
+      "label": "cleanup alpha target via alpha JWT -> 204",
+      "status": 204,
+      "brief": "204 ",
+      "detail": ""
+    }
+  ],
+  "alphaSchemaId": "aa79c85e-91b4-4d50-9776-b7a76c88dabb",
+  "target": "node_1797681703074_p52wk6sb7",
+  "rel": "rel_5105892d-f454-45ca-bafb-1e685b456bf5",
+  "alphaTenantId": "eedf88fc-88db-463b-b19e-e424da8b1e55",
+  "foreignTenantId": "4cb3cbdc-2be9-4cea-854e-f97c5787507a"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Showcase Capability Probe",
+  "version": "1.0.0",
+  "description": "Lead probe schema for capability exploration: workspaces, tasks, notes",
+  "entities": [
+    {
+      "name": "Workspace",
+      "description": "A place where notes and tasks are organised",
+      "fields": [
+        {"name": "name", "type": "STRING", "required": true, "description": "Workspace name", "searchable": true},
+        {"name": "status", "type": "ENUM", "required": true, "enumValues": ["active", "archived"], "description": "Lifecycle status"},
+        {"name": "caption", "type": "TEXT", "required": false, "description": "Long description"}
+      ]
+    },
+    {
+      "name": "Task",
+      "description": "A unit of work inside a workspace",
+      "fields": [
+        {"name": "title", "type": "STRING", "required": true, "description": "Task title", "searchable": true},
+        {"name": "done", "type": "BOOLEAN", "required": true, "description": "Completion flag"},
+        {"name": "priority", "type": "ENUM", "required": true, "enumValues": ["low", "medium", "high"], "description": "Priority"},
+        {"name": "dueAt", "type": "DATETIME", "required": false, "description": "Due date"},
+        {"name": "estimateHours", "type": "FLOAT", "required": false, "description": "Estimated effort in hours"}
+      ]
+    },
+    {
+      "name": "Note",
+      "description": "A note attached to a workspace with tags",
+      "fields": [
+        {"name": "body", "type": "TEXT", "required": true, "description": "Note content", "searchable": true},
+        {"name": "tags", "type": "STRING_ARRAY", "required": false, "description": "Free-form tags"},
+        {"name": "pinned", "type": "BOOLEAN", "required": false, "description": "Pinned flag"}
+      ]
+    }
+  ],
+  "relationships": [
+    {"name": "HAS_TASK", "sourceEntityName": "Workspace", "targetEntityName": "Task", "cardinality": "ONE_TO_MANY", "description": "Tasks inside a workspace"},
+    {"name": "HAS_NOTE", "sourceEntityName": "Workspace", "targetEntityName": "Note", "cardinality": "ONE_TO_MANY", "description": "Notes inside a workspace"}
+  ]
+}

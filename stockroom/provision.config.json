@@ -1,0 +1,26 @@
+{
+  "project": "stockroom",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": [
+    "*"
+  ],
+  "tenants": [
+    {
+      "key": "cedar",
+      "label": "Cedar & Co. Hardware",
+      "tenantName": "Cedar & Co. Hardware",
+      "email": "stockroom.cedar@example.com",
+      "fullName": "Sam Rivera"
+    },
+    {
+      "key": "volt",
+      "label": "Volt Supply",
+      "tenantName": "Volt Supply",
+      "email": "stockroom.volt@example.com",
+      "fullName": "Devon Price"
+    }
+  ]
+}

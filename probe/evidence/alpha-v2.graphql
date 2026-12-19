@@ -1,0 +1,1731 @@
+"""A place where notes and tasks are organised"""
+type Workspace {
+  """Unique identifier for the entity"""
+  id: ID!
+
+  """ISO 8601 timestamp when the entity was created"""
+  createdAt: String!
+
+  """ISO 8601 timestamp when the entity was last updated"""
+  updatedAt: String!
+
+  """Workspace name"""
+  name: String!
+
+  """Lifecycle status"""
+  status: WorkspaceStatus_Enum!
+
+  """Long description"""
+  caption: String
+
+  """Tasks inside a workspace"""
+  tasks(
+    """Filter conditions for related Task entities"""
+    where: TaskWhereInput
+
+    """Maximum number of related entities to return"""
+    limit: Int
+
+    """Number of related entities to skip"""
+    offset: Int
+
+    """Ordering specifications for target node fields"""
+    orderBy: [OrderByInput!]
+
+    """Sort direction for legacy single-field relationship ordering"""
+    orderDirection: SortOrder
+  ): [Task!]!
+
+  """Notes inside a workspace"""
+  notes(
+    """Filter conditions for related Note entities"""
+    where: NoteWhereInput
+
+    """Maximum number of related entities to return"""
+    limit: Int
+
+    """Number of related entities to skip"""
+    offset: Int
+
+    """Ordering specifications for target node fields"""
+    orderBy: [OrderByInput!]
+
+    """Sort direction for legacy single-field relationship ordering"""
+    orderDirection: SortOrder
+  ): [Note!]!
+}
+
+"""Lifecycle status"""
+enum WorkspaceStatus_Enum {
+  active
+  archived
+}
+
+"""Filter input type for Task queries"""
+input TaskWhereInput {
+  """Filter by title"""
+  title: StringFilterInput
+
+  """Filter by done"""
+  done: BooleanFilterInput
+
+  """Filter by priority"""
+  priority: TaskPriority_Enum
+
+  """Filter by dueAt (ISO 8601 datetime)"""
+  dueAt: DateTimeFilterInput
+
+  """Filter by reviewNote"""
+  reviewNote: StringFilterInput
+
+  """Filter by entity ID"""
+  id: IDFilterInput
+
+  """Filter by creation timestamp (ISO 8601 string)"""
+  createdAt: StringFilterInput
+
+  """Filter by last update timestamp (ISO 8601 string)"""
+  updatedAt: StringFilterInput
+
+  """Filter where at least one related Workspace matches"""
+  workspace_some: WorkspaceWhereInput
+
+  """Filter where no related Workspace matches"""
+  workspace_none: WorkspaceWhereInput
+
+  """Filter where all related Workspace match"""
+  workspace_every: WorkspaceWhereInput
+
+  """Logical AND of multiple conditions"""
+  AND: [TaskWhereInput!]
+
+  """Logical OR of multiple conditions"""
+  OR: [TaskWhereInput!]
+
+  """Logical NOT - negates the condition"""
+  NOT: TaskWhereInput
+}
+
+"""Filter operators for string fields"""
+input StringFilterInput {
+  """Exact match"""
+  equals: String
+
+  """Not equal to"""
+  not: String
+
+  """Contains substring"""
+  contains: String
+
+  """Starts with prefix"""
+  startsWith: String
+
+  """Ends with suffix"""
+  endsWith: String
+
+  """Matches any value in list"""
+  in: [String!]
+
+  """Does not match any value in list"""
+  notIn: [String!]
+
+  """Is null check (true = is null, false = is not null)"""
+  isNull: Boolean
+}
+
+"""Filter operators for boolean fields"""
+input BooleanFilterInput {
+  """Exact match"""
+  equals: Boolean
+
+  """Not equal to"""
+  not: Boolean
+
+  """Is null check (true = is null, false = is not null)"""
+  isNull: Boolean
+}
+
+"""Priority"""
+enum TaskPriority_Enum {
+  low
+  medium
+  high
+}
+
+"""Filter operators for datetime fields (ISO 8601 format)"""
+input DateTimeFilterInput {
+  """Exact match (ISO 8601 datetime)"""
+  equals: String
+
+  """Not equal to (ISO 8601 datetime)"""
+  not: String
+
+  """Greater than (ISO 8601 datetime)"""
+  gt: String
+
+  """Greater than or equal (ISO 8601 datetime)"""
+  gte: String
+
+  """Less than (ISO 8601 datetime)"""
+  lt: String
+
+  """Less than or equal (ISO 8601 datetime)"""
+  lte: String
+
+  """Matches any value in list (ISO 8601 datetimes)"""
+  in: [String!]
+
+  """Does not match any value in list (ISO 8601 datetimes)"""
+  notIn: [String!]
+
+  """Is null check (true = is null, false = is not null)"""
+  isNull: Boolean
+}
+
+"""Filter operators for ID fields"""
+input IDFilterInput {
+  """Exact match"""
+  equals: ID
+
+  """Not equal to"""
+  not: ID
+
+  """Matches any ID in list"""
+  in: [ID!]
+
+  """Does not match any ID in list"""
+  notIn: [ID!]
+}
+
+"""Filter input type for Workspace queries"""
+input WorkspaceWhereInput {
+  """Filter by name"""
+  name: StringFilterInput
+
+  """Filter by status"""
+  status: WorkspaceStatus_Enum
+
+  """Filter by caption"""
+  caption: StringFilterInput
+
+  """Filter by entity ID"""
+  id: IDFilterInput
+
+  """Filter by creation timestamp (ISO 8601 string)"""
+  createdAt: StringFilterInput
+
+  """Filter by last update timestamp (ISO 8601 string)"""
+  updatedAt: StringFilterInput
+
+  """Filter where at least one related Task matches"""
+  tasks_some: TaskWhereInput
+
+  """Filter where no related Task matches"""
+  tasks_none: TaskWhereInput
+
+  """Filter where all related Task match"""
+  tasks_every: TaskWhereInput
+
+  """Filter where at least one related Note matches"""
+  notes_some: NoteWhereInput
+
+  """Filter where no related Note matches"""
+  notes_none: NoteWhereInput
+
+  """Filter where all related Note match"""
+  notes_every: NoteWhereInput
+
+  """Logical AND of multiple conditions"""
+  AND: [WorkspaceWhereInput!]
+
+  """Logical OR of multiple conditions"""
+  OR: [WorkspaceWhereInput!]
+
+  """Logical NOT - negates the condition"""
+  NOT: WorkspaceWhereInput
+}
+
+"""Filter input type for Note queries"""
+input NoteWhereInput {
+  """Filter by body"""
+  body: StringFilterInput
+
+  """Filter by tags"""
+  tags: [String!]
+
+  """Filter by pinned"""
+  pinned: BooleanFilterInput
+
+  """Filter by entity ID"""
+  id: IDFilterInput
+
+  """Filter by creation timestamp (ISO 8601 string)"""
+  createdAt: StringFilterInput
+
+  """Filter by last update timestamp (ISO 8601 string)"""
+  updatedAt: StringFilterInput
+
+  """Filter where at least one related Workspace matches"""
+  workspace_some: WorkspaceWhereInput
+
+  """Filter where no related Workspace matches"""
+  workspace_none: WorkspaceWhereInput
+
+  """Filter where all related Workspace match"""
+  workspace_every: WorkspaceWhereInput
+
+  """Logical AND of multiple conditions"""
+  AND: [NoteWhereInput!]
+
+  """Logical OR of multiple conditions"""
+  OR: [NoteWhereInput!]
+
+  """Logical NOT - negates the condition"""
+  NOT: NoteWhereInput
+}
+
+"""Ordering specification for a single field"""
+input OrderByInput {
+  """Field name to sort by"""
+  field: String!
+
+  """Sort direction (ASC or DESC)"""
+  direction: SortOrder!
+}
+
+"""Sort direction for ordering results"""
+enum SortOrder {
+  """Ascending order"""
+  ASC
+
+  """Descending order"""
+  DESC
+}
+
+"""A unit of work inside a workspace"""
+type Task {
+  """Unique identifier for the entity"""
+  id: ID!
+
+  """ISO 8601 timestamp when the entity was created"""
+  createdAt: String!
+
+  """ISO 8601 timestamp when the entity was last updated"""
+  updatedAt: String!
+
+  """Task title"""
+  title: String!
+
+  """Completion flag"""
+  done: Boolean!
+
+  """Priority"""
+  priority: TaskPriority_Enum!
+
+  """Due date"""
+  dueAt: String
+
+  """Optional reviewer note (v1.1)"""
+  reviewNote: String
+}
+
+"""A note attached to a workspace with tags"""
+type Note {
+  """Unique identifier for the entity"""
+  id: ID!
+
+  """ISO 8601 timestamp when the entity was created"""
+  createdAt: String!
+
+  """ISO 8601 timestamp when the entity was last updated"""
+  updatedAt: String!
+
+  """Note content"""
+  body: String!
+
+  """Free-form tags"""
+  tags: [String!]
+
+  """Pinned flag"""
+  pinned: Boolean
+}
+
+"""Document with 8-dim vector for vector search QA"""
+type ProbeDoc {
+  """Unique identifier for the entity"""
+  id: ID!
+
+  """ISO 8601 timestamp when the entity was created"""
+  createdAt: String!
+
+  """ISO 8601 timestamp when the entity was last updated"""
+  updatedAt: String!
+
+  """Doc label"""
+  label: String!
+
+  """Category"""
+  category: String
+
+  """Rank"""
+  rank: Float
+
+  """8-dimensional vector"""
+  embedding: [Float!]!
+}
+
+"""Root query type for all entity queries"""
+type Query {
+  """Find a single Workspace by ID"""
+  workspace(
+    """The unique identifier of the Workspace"""
+    id: ID!
+  ): Workspace
+
+  """
+  Find multiple Workspace entities with optional filtering and pagination
+  """
+  workspaces(
+    """Filter conditions for Workspace queries"""
+    where: WorkspaceWhereInput
+
+    """
+    Full-text search query. Searches across all fields marked as searchable in the schema. Results are ranked by relevance.
+    """
+    search: String
+
+    """Maximum number of results to return"""
+    limit: Int
+
+    """Number of results to skip (for pagination)"""
+    offset: Int
+
+    """
+    Array of ordering specifications for multi-field sorting. Example: [{ field: "name", direction: ASC }, { field: "createdAt", direction: DESC }]
+    """
+    orderBy: [OrderByInput!]
+  ): [Workspace!]!
+
+  """Count Workspace entities matching the filter criteria"""
+  workspacesCount(
+    """Filter conditions for counting Workspace entities"""
+    where: WorkspaceWhereInput
+  ): Int!
+
+  """
+  Paginated Workspace entities using cursor-based pagination (Relay specification)
+  """
+  workspacesConnection(
+    """
+    Number of items to return from the start (forward pagination). Maximum 100.
+    """
+    first: Int
+
+    """Return items after this cursor (forward pagination)"""
+    after: String
+
+    """
+    Number of items to return from the end (backward pagination). Maximum 100.
+    """
+    last: Int
+
+    """Return items before this cursor (backward pagination)"""
+    before: String
+
+    """Filter conditions for Workspace queries"""
+    where: WorkspaceWhereInput
+
+    """
+    Ordering specification for sorting (at most one field for connection queries). Example: [{ field: "name", direction: ASC }]
+    """
+    orderBy: [OrderByInput!]
+  ): WorkspaceConnection!
+
+  """
+  Aggregate statistics for Workspace entities (count, min, max, sum, avg)
+  """
+  workspacesAggregate(
+    """Filter conditions for Workspace aggregation"""
+    where: WorkspaceWhereInput
+  ): WorkspaceAggregateResult!
+
+  """Find a single Task by ID"""
+  task(
+    """The unique identifier of the Task"""
+    id: ID!
+  ): Task
+
+  """Find multiple Task entities with optional filtering and pagination"""
+  tasks(
+    """Filter conditions for Task queries"""
+    where: TaskWhereInput
+
+    """
+    Full-text search query. Searches across all fields marked as searchable in the schema. Results are ranked by relevance.
+    """
+    search: String
+
+    """Maximum number of results to return"""
+    limit: Int
+
+    """Number of results to skip (for pagination)"""
+    offset: Int
+
+    """
+    Array of ordering specifications for multi-field sorting. Example: [{ field: "name", direction: ASC }, { field: "createdAt", direction: DESC }]
+    """
+    orderBy: [OrderByInput!]
+  ): [Task!]!
+
+  """Count Task entities matching the filter criteria"""
+  tasksCount(
+    """Filter conditions for counting Task entities"""
+    where: TaskWhereInput
+  ): Int!
+
+  """
+  Paginated Task entities using cursor-based pagination (Relay specification)
+  """
+  tasksConnection(
+    """
+    Number of items to return from the start (forward pagination). Maximum 100.
+    """
+    first: Int
+
+    """Return items after this cursor (forward pagination)"""
+    after: String
+
+    """
+    Number of items to return from the end (backward pagination). Maximum 100.
+    """
+    last: Int
+
+    """Return items before this cursor (backward pagination)"""
+    before: String
+
+    """Filter conditions for Task queries"""
+    where: TaskWhereInput
+
+    """
+    Ordering specification for sorting (at most one field for connection queries). Example: [{ field: "name", direction: ASC }]
+    """
+    orderBy: [OrderByInput!]
+  ): TaskConnection!
+
+  """Aggregate statistics for Task entities (count, min, max, sum, avg)"""
+  tasksAggregate(
+    """Filter conditions for Task aggregation"""
+    where: TaskWhereInput
+  ): TaskAggregateResult!
+
+  """Find a single Note by ID"""
+  note(
+    """The unique identifier of the Note"""
+    id: ID!
+  ): Note
+
+  """Find multiple Note entities with optional filtering and pagination"""
+  notes(
+    """Filter conditions for Note queries"""
+    where: NoteWhereInput
+
+    """
+    Full-text search query. Searches across all fields marked as searchable in the schema. Results are ranked by relevance.
+    """
+    search: String
+
+    """Maximum number of results to return"""
+    limit: Int
+
+    """Number of results to skip (for pagination)"""
+    offset: Int
+
+    """
+    Array of ordering specifications for multi-field sorting. Example: [{ field: "name", direction: ASC }, { field: "createdAt", direction: DESC }]
+    """
+    orderBy: [OrderByInput!]
+  ): [Note!]!
+
+  """Count Note entities matching the filter criteria"""
+  notesCount(
+    """Filter conditions for counting Note entities"""
+    where: NoteWhereInput
+  ): Int!
+
+  """
+  Paginated Note entities using cursor-based pagination (Relay specification)
+  """
+  notesConnection(
+    """
+    Number of items to return from the start (forward pagination). Maximum 100.
+    """
+    first: Int
+
+    """Return items after this cursor (forward pagination)"""
+    after: String
+
+    """
+    Number of items to return from the end (backward pagination). Maximum 100.
+    """
+    last: Int
+
+    """Return items before this cursor (backward pagination)"""
+    before: String
+
+    """Filter conditions for Note queries"""
+    where: NoteWhereInput
+
+    """
+    Ordering specification for sorting (at most one field for connection queries). Example: [{ field: "name", direction: ASC }]
+    """
+    orderBy: [OrderByInput!]
+  ): NoteConnection!
+
+  """Aggregate statistics for Note entities (count, min, max, sum, avg)"""
+  notesAggregate(
+    """Filter conditions for Note aggregation"""
+    where: NoteWhereInput
+  ): NoteAggregateResult!
+
+  """Find a single ProbeDoc by ID"""
+  probeDoc(
+    """The unique identifier of the ProbeDoc"""
+    id: ID!
+  ): ProbeDoc
+
+  """Find multiple ProbeDoc entities with optional filtering and pagination"""
+  probeDocs(
+    """Filter conditions for ProbeDoc queries"""
+    where: ProbeDocWhereInput
+
+    """
+    Full-text search query. Searches across all fields marked as searchable in the schema. Results are ranked by relevance.
+    """
+    search: String
+
+    """Maximum number of results to return"""
+    limit: Int
+
+    """Number of results to skip (for pagination)"""
+    offset: Int
+
+    """
+    Array of ordering specifications for multi-field sorting. Example: [{ field: "name", direction: ASC }, { field: "createdAt", direction: DESC }]
+    """
+    orderBy: [OrderByInput!]
+  ): [ProbeDoc!]!
+
+  """Count ProbeDoc entities matching the filter criteria"""
+  probeDocsCount(
+    """Filter conditions for counting ProbeDoc entities"""
+    where: ProbeDocWhereInput
+  ): Int!
+
+  """
+  Paginated ProbeDoc entities using cursor-based pagination (Relay specification)
+  """
+  probeDocsConnection(
+    """
+    Number of items to return from the start (forward pagination). Maximum 100.
+    """
+    first: Int
+
+    """Return items after this cursor (forward pagination)"""
+    after: String
+
+    """
+    Number of items to return from the end (backward pagination). Maximum 100.
+    """
+    last: Int
+
+    """Return items before this cursor (backward pagination)"""
+    before: String
+
+    """Filter conditions for ProbeDoc queries"""
+    where: ProbeDocWhereInput
+
+    """
+    Ordering specification for sorting (at most one field for connection queries). Example: [{ field: "name", direction: ASC }]
+    """
+    orderBy: [OrderByInput!]
+  ): ProbeDocConnection!
+
+  """Aggregate statistics for ProbeDoc entities (count, min, max, sum, avg)"""
+  probeDocsAggregate(
+    """Filter conditions for ProbeDoc aggregation"""
+    where: ProbeDocWhereInput
+  ): ProbeDocAggregateResult!
+
+  """Search ProbeDoc entities by vector similarity"""
+  probeDocVectorSearch(
+    """Vector search parameters for ProbeDoc"""
+    input: ProbeDocVectorSearchInput!
+  ): [ProbeDocVectorSearchResult!]!
+}
+
+"""A connection to a list of Workspace items (Relay specification)"""
+type WorkspaceConnection {
+  """List of edges containing cursors and nodes"""
+  edges: [WorkspaceEdge!]!
+
+  """Information for pagination"""
+  pageInfo: PageInfo!
+
+  """Total count of items in the connection (may be expensive to compute)"""
+  totalCount: Int
+}
+
+"""An edge in the Workspace connection"""
+type WorkspaceEdge {
+  """Opaque cursor for this edge, used for pagination"""
+  cursor: String!
+
+  """The Workspace at this edge"""
+  node: Workspace!
+}
+
+"""Information about pagination in a connection (Relay specification)"""
+type PageInfo {
+  """Whether there are more items after the last edge"""
+  hasNextPage: Boolean!
+
+  """Whether there are more items before the first edge"""
+  hasPreviousPage: Boolean!
+
+  """Cursor of the first edge in this page (null if no edges)"""
+  startCursor: String
+
+  """Cursor of the last edge in this page (null if no edges)"""
+  endCursor: String
+}
+
+"""Aggregate result for Workspace entities"""
+type WorkspaceAggregateResult {
+  """Total count of matching entities"""
+  count: Int!
+
+  """Minimum values for numeric and datetime fields"""
+  _min: WorkspaceMinAggregate
+
+  """Maximum values for numeric and datetime fields"""
+  _max: WorkspaceMaxAggregate
+}
+
+"""Minimum values for Workspace fields"""
+type WorkspaceMinAggregate {
+  """Earliest creation timestamp"""
+  createdAt: String
+
+  """Earliest update timestamp"""
+  updatedAt: String
+}
+
+"""Maximum values for Workspace fields"""
+type WorkspaceMaxAggregate {
+  """Latest creation timestamp"""
+  createdAt: String
+
+  """Latest update timestamp"""
+  updatedAt: String
+}
+
+"""A connection to a list of Task items (Relay specification)"""
+type TaskConnection {
+  """List of edges containing cursors and nodes"""
+  edges: [TaskEdge!]!
+
+  """Information for pagination"""
+  pageInfo: PageInfo!
+
+  """Total count of items in the connection (may be expensive to compute)"""
+  totalCount: Int
+}
+
+"""An edge in the Task connection"""
+type TaskEdge {
+  """Opaque cursor for this edge, used for pagination"""
+  cursor: String!
+
+  """The Task at this edge"""
+  node: Task!
+}
+
+"""Aggregate result for Task entities"""
+type TaskAggregateResult {
+  """Total count of matching entities"""
+  count: Int!
+
+  """Minimum values for numeric and datetime fields"""
+  _min: TaskMinAggregate
+
+  """Maximum values for numeric and datetime fields"""
+  _max: TaskMaxAggregate
+}
+
+"""Minimum values for Task fields"""
+type TaskMinAggregate {
+  """Minimum (earliest) value of dueAt"""
+  dueAt: String
+
+  """Earliest creation timestamp"""
+  createdAt: String
+
+  """Earliest update timestamp"""
+  updatedAt: String
+}
+
+"""Maximum values for Task fields"""
+type TaskMaxAggregate {
+  """Maximum (latest) value of dueAt"""
+  dueAt: String
+
+  """Latest creation timestamp"""
+  createdAt: String
+
+  """Latest update timestamp"""
+  updatedAt: String
+}
+
+"""A connection to a list of Note items (Relay specification)"""
+type NoteConnection {
+  """List of edges containing cursors and nodes"""
+  edges: [NoteEdge!]!
+
+  """Information for pagination"""
+  pageInfo: PageInfo!
+
+  """Total count of items in the connection (may be expensive to compute)"""
+  totalCount: Int
+}
+
+"""An edge in the Note connection"""
+type NoteEdge {
+  """Opaque cursor for this edge, used for pagination"""
+  cursor: String!
+
+  """The Note at this edge"""
+  node: Note!
+}
+
+"""Aggregate result for Note entities"""
+type NoteAggregateResult {
+  """Total count of matching entities"""
+  count: Int!
+
+  """Minimum values for numeric and datetime fields"""
+  _min: NoteMinAggregate
+
+  """Maximum values for numeric and datetime fields"""
+  _max: NoteMaxAggregate
+}
+
+"""Minimum values for Note fields"""
+type NoteMinAggregate {
+  """Earliest creation timestamp"""
+  createdAt: String
+
+  """Earliest update timestamp"""
+  updatedAt: String
+}
+
+"""Maximum values for Note fields"""
+type NoteMaxAggregate {
+  """Latest creation timestamp"""
+  createdAt: String
+
+  """Latest update timestamp"""
+  updatedAt: String
+}
+
+"""Filter input type for ProbeDoc queries"""
+input ProbeDocWhereInput {
+  """Filter by label"""
+  label: StringFilterInput
+
+  """Filter by category"""
+  category: StringFilterInput
+
+  """Filter by rank"""
+  rank: NumberFilterInput
+
+  """Filter by embedding"""
+  embedding: [Float!]
+
+  """Filter by entity ID"""
+  id: IDFilterInput
+
+  """Filter by creation timestamp (ISO 8601 string)"""
+  createdAt: StringFilterInput
+
+  """Filter by last update timestamp (ISO 8601 string)"""
+  updatedAt: StringFilterInput
+
+  """Logical AND of multiple conditions"""
+  AND: [ProbeDocWhereInput!]
+
+  """Logical OR of multiple conditions"""
+  OR: [ProbeDocWhereInput!]
+
+  """Logical NOT - negates the condition"""
+  NOT: ProbeDocWhereInput
+}
+
+"""Filter operators for numeric fields"""
+input NumberFilterInput {
+  """Exact match"""
+  equals: Float
+
+  """Not equal to"""
+  not: Float
+
+  """Greater than"""
+  gt: Float
+
+  """Greater than or equal"""
+  gte: Float
+
+  """Less than"""
+  lt: Float
+
+  """Less than or equal"""
+  lte: Float
+
+  """Matches any value in list"""
+  in: [Float!]
+
+  """Does not match any value in list"""
+  notIn: [Float!]
+
+  """Is null check (true = is null, false = is not null)"""
+  isNull: Boolean
+}
+
+"""A connection to a list of ProbeDoc items (Relay specification)"""
+type ProbeDocConnection {
+  """List of edges containing cursors and nodes"""
+  edges: [ProbeDocEdge!]!
+
+  """Information for pagination"""
+  pageInfo: PageInfo!
+
+  """Total count of items in the connection (may be expensive to compute)"""
+  totalCount: Int
+}
+
+"""An edge in the ProbeDoc connection"""
+type ProbeDocEdge {
+  """Opaque cursor for this edge, used for pagination"""
+  cursor: String!
+
+  """The ProbeDoc at this edge"""
+  node: ProbeDoc!
+}
+
+"""Aggregate result for ProbeDoc entities"""
+type ProbeDocAggregateResult {
+  """Total count of matching entities"""
+  count: Int!
+
+  """Minimum values for numeric and datetime fields"""
+  _min: ProbeDocMinAggregate
+
+  """Maximum values for numeric and datetime fields"""
+  _max: ProbeDocMaxAggregate
+
+  """Sum of numeric fields"""
+  _sum: ProbeDocSumAggregate
+
+  """Average of numeric fields"""
+  _avg: ProbeDocAvgAggregate
+}
+
+"""Minimum values for ProbeDoc fields"""
+type ProbeDocMinAggregate {
+  """Minimum value of rank"""
+  rank: Float
+
+  """Earliest creation timestamp"""
+  createdAt: String
+
+  """Earliest update timestamp"""
+  updatedAt: String
+}
+
+"""Maximum values for ProbeDoc fields"""
+type ProbeDocMaxAggregate {
+  """Maximum value of rank"""
+  rank: Float
+
+  """Latest creation timestamp"""
+  createdAt: String
+
+  """Latest update timestamp"""
+  updatedAt: String
+}
+
+"""Sum of numeric fields for ProbeDoc"""
+type ProbeDocSumAggregate {
+  """Sum of rank values"""
+  rank: Float
+}
+
+"""Average of numeric fields for ProbeDoc"""
+type ProbeDocAvgAggregate {
+  """Average of rank values"""
+  rank: Float
+}
+
+"""Vector search result for ProbeDoc with similarity score"""
+type ProbeDocVectorSearchResult {
+  """The matched ProbeDoc entity"""
+  data: ProbeDoc!
+
+  """Cosine similarity score (0 to 1, higher = more similar)"""
+  score: Float!
+}
+
+"""Input for ProbeDoc vector similarity search"""
+input ProbeDocVectorSearchInput {
+  """Name of the VECTOR field to search on"""
+  field: String!
+
+  """Query vector for similarity comparison"""
+  vector: [Float!]!
+
+  """Maximum number of results to return (default: 10, max: 100)"""
+  topK: Int
+
+  """
+  Optional WHERE filters applied after similarity ranking (same DSL as query endpoint)
+  """
+  where: JSON
+
+  """Optional field selection to include in results"""
+  select: [String!]
+}
+
+"""Arbitrary JSON value"""
+scalar JSON
+
+"""Root mutation type for all entity and relationship mutations"""
+type Mutation {
+  """Create a new Workspace"""
+  createWorkspace(
+    """Input data for creating a Workspace"""
+    input: CreateWorkspaceInput!
+  ): Workspace!
+
+  """Update an existing Workspace"""
+  updateWorkspace(
+    """The unique identifier of the Workspace to update"""
+    id: ID!
+
+    """Input data for updating the Workspace"""
+    input: UpdateWorkspaceInput!
+  ): Workspace!
+
+  """Delete an existing Workspace"""
+  deleteWorkspace(
+    """The unique identifier of the Workspace to delete"""
+    id: ID!
+  ): ID!
+
+  """Create a new Task"""
+  createTask(
+    """Input data for creating a Task"""
+    input: CreateTaskInput!
+  ): Task!
+
+  """Update an existing Task"""
+  updateTask(
+    """The unique identifier of the Task to update"""
+    id: ID!
+
+    """Input data for updating the Task"""
+    input: UpdateTaskInput!
+  ): Task!
+
+  """Delete an existing Task"""
+  deleteTask(
+    """The unique identifier of the Task to delete"""
+    id: ID!
+  ): ID!
+
+  """Create a new Note"""
+  createNote(
+    """Input data for creating a Note"""
+    input: CreateNoteInput!
+  ): Note!
+
+  """Update an existing Note"""
+  updateNote(
+    """The unique identifier of the Note to update"""
+    id: ID!
+
+    """Input data for updating the Note"""
+    input: UpdateNoteInput!
+  ): Note!
+
+  """Delete an existing Note"""
+  deleteNote(
+    """The unique identifier of the Note to delete"""
+    id: ID!
+  ): ID!
+
+  """Create a new ProbeDoc"""
+  createProbeDoc(
+    """Input data for creating a ProbeDoc"""
+    input: CreateProbeDocInput!
+  ): ProbeDoc!
+
+  """Update an existing ProbeDoc"""
+  updateProbeDoc(
+    """The unique identifier of the ProbeDoc to update"""
+    id: ID!
+
+    """Input data for updating the ProbeDoc"""
+    input: UpdateProbeDocInput!
+  ): ProbeDoc!
+
+  """Delete an existing ProbeDoc"""
+  deleteProbeDoc(
+    """The unique identifier of the ProbeDoc to delete"""
+    id: ID!
+  ): ID!
+
+  """Create a HAS_TASK relationship from Workspace to Task"""
+  addWorkspaceHasTask(
+    """The ID of the source Workspace"""
+    sourceId: ID!
+
+    """The ID of the target Task"""
+    targetId: ID!
+  ): RelationshipResult!
+
+  """Create a HAS_NOTE relationship from Workspace to Note"""
+  addWorkspaceHasNote(
+    """The ID of the source Workspace"""
+    sourceId: ID!
+
+    """The ID of the target Note"""
+    targetId: ID!
+  ): RelationshipResult!
+
+  """Delete a HAS_TASK relationship by relationship ID"""
+  deleteWorkspaceTasksHasTaskRelationshipById(
+    """The ID of the HAS_TASK relationship to delete"""
+    id: ID!
+  ): DeleteRelationshipResult!
+
+  """Delete a HAS_NOTE relationship by relationship ID"""
+  deleteWorkspaceNotesHasNoteRelationshipById(
+    """The ID of the HAS_NOTE relationship to delete"""
+    id: ID!
+  ): DeleteRelationshipResult!
+
+  """Create multiple Workspace entities in a single transaction"""
+  batchCreateWorkspace(
+    """Array of Workspace data to create (max 1000 items)"""
+    input: [CreateWorkspaceInput!]!
+  ): BatchWorkspaceCreateResult!
+
+  """Update multiple Workspace entities in a single transaction"""
+  batchUpdateWorkspace(
+    """Array of {id, data} objects to update (max 1000 items)"""
+    input: [BatchUpdateWorkspaceInput!]!
+  ): BatchWorkspaceUpdateResult!
+
+  """Delete multiple Workspace entities in a single transaction"""
+  batchDeleteWorkspace(
+    """Array of IDs to delete (max 1000 items)"""
+    ids: [ID!]!
+  ): BatchWorkspaceDeleteResult!
+
+  """Create multiple Task entities in a single transaction"""
+  batchCreateTask(
+    """Array of Task data to create (max 1000 items)"""
+    input: [CreateTaskInput!]!
+  ): BatchTaskCreateResult!
+
+  """Update multiple Task entities in a single transaction"""
+  batchUpdateTask(
+    """Array of {id, data} objects to update (max 1000 items)"""
+    input: [BatchUpdateTaskInput!]!
+  ): BatchTaskUpdateResult!
+
+  """Delete multiple Task entities in a single transaction"""
+  batchDeleteTask(
+    """Array of IDs to delete (max 1000 items)"""
+    ids: [ID!]!
+  ): BatchTaskDeleteResult!
+
+  """Create multiple Note entities in a single transaction"""
+  batchCreateNote(
+    """Array of Note data to create (max 1000 items)"""
+    input: [CreateNoteInput!]!
+  ): BatchNoteCreateResult!
+
+  """Update multiple Note entities in a single transaction"""
+  batchUpdateNote(
+    """Array of {id, data} objects to update (max 1000 items)"""
+    input: [BatchUpdateNoteInput!]!
+  ): BatchNoteUpdateResult!
+
+  """Delete multiple Note entities in a single transaction"""
+  batchDeleteNote(
+    """Array of IDs to delete (max 1000 items)"""
+    ids: [ID!]!
+  ): BatchNoteDeleteResult!
+
+  """Create multiple ProbeDoc entities in a single transaction"""
+  batchCreateProbeDoc(
+    """Array of ProbeDoc data to create (max 1000 items)"""
+    input: [CreateProbeDocInput!]!
+  ): BatchProbeDocCreateResult!
+
+  """Update multiple ProbeDoc entities in a single transaction"""
+  batchUpdateProbeDoc(
+    """Array of {id, data} objects to update (max 1000 items)"""
+    input: [BatchUpdateProbeDocInput!]!
+  ): BatchProbeDocUpdateResult!
+
+  """Delete multiple ProbeDoc entities in a single transaction"""
+  batchDeleteProbeDoc(
+    """Array of IDs to delete (max 1000 items)"""
+    ids: [ID!]!
+  ): BatchProbeDocDeleteResult!
+}
+
+"""Input type for creating a new Workspace"""
+input CreateWorkspaceInput {
+  """Workspace name"""
+  name: String!
+
+  """Lifecycle status"""
+  status: WorkspaceStatus_Enum!
+
+  """Long description"""
+  caption: String
+}
+
+"""Input type for updating an existing Workspace"""
+input UpdateWorkspaceInput {
+  """Workspace name"""
+  name: String
+
+  """Lifecycle status"""
+  status: WorkspaceStatus_Enum
+
+  """Long description"""
+  caption: String
+}
+
+"""Input type for creating a new Task"""
+input CreateTaskInput {
+  """Task title"""
+  title: String!
+
+  """Completion flag"""
+  done: Boolean!
+
+  """Priority"""
+  priority: TaskPriority_Enum!
+
+  """Due date"""
+  dueAt: String
+
+  """Optional reviewer note (v1.1)"""
+  reviewNote: String
+}
+
+"""Input type for updating an existing Task"""
+input UpdateTaskInput {
+  """Task title"""
+  title: String
+
+  """Completion flag"""
+  done: Boolean
+
+  """Priority"""
+  priority: TaskPriority_Enum
+
+  """Due date"""
+  dueAt: String
+
+  """Optional reviewer note (v1.1)"""
+  reviewNote: String
+}
+
+"""Input type for creating a new Note"""
+input CreateNoteInput {
+  """Note content"""
+  body: String!
+
+  """Free-form tags"""
+  tags: [String!]
+
+  """Pinned flag"""
+  pinned: Boolean
+}
+
+"""Input type for updating an existing Note"""
+input UpdateNoteInput {
+  """Note content"""
+  body: String
+
+  """Free-form tags"""
+  tags: [String!]
+
+  """Pinned flag"""
+  pinned: Boolean
+}
+
+"""Input type for creating a new ProbeDoc"""
+input CreateProbeDocInput {
+  """Doc label"""
+  label: String!
+
+  """Category"""
+  category: String
+
+  """Rank"""
+  rank: Float
+
+  """8-dimensional vector"""
+  embedding: [Float!]!
+}
+
+"""Input type for updating an existing ProbeDoc"""
+input UpdateProbeDocInput {
+  """Doc label"""
+  label: String
+
+  """Category"""
+  category: String
+
+  """Rank"""
+  rank: Float
+
+  """8-dimensional vector"""
+  embedding: [Float!]
+}
+
+"""Result of a relationship creation"""
+type RelationshipResult {
+  """The ID of the created relationship"""
+  id: ID!
+
+  """The relationship type name"""
+  type: String!
+
+  """The ID of the source node"""
+  sourceId: ID!
+
+  """The ID of the target node"""
+  targetId: ID!
+
+  """User-defined relationship properties"""
+  properties: JSON!
+
+  """The tenant that owns the relationship"""
+  tenantId: String!
+
+  """ISO 8601 timestamp when the relationship was created"""
+  createdAt: String!
+
+  """ISO 8601 timestamp when the relationship was last updated"""
+  updatedAt: String!
+}
+
+"""Result of a relationship deletion"""
+type DeleteRelationshipResult {
+  """The ID of the deleted relationship edge, if available"""
+  id: ID
+
+  """The ID of the source node"""
+  from: ID!
+
+  """The ID of the target node"""
+  to: ID!
+}
+
+"""Result of batch create operation for Workspace"""
+type BatchWorkspaceCreateResult {
+  """Successfully created entities"""
+  successful: [Workspace!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully created items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Details of a failed item in a batch operation"""
+type BatchOperationFailure {
+  """Index of the failed item in the input array"""
+  index: Int!
+
+  """Error details"""
+  error: BatchOperationError!
+}
+
+"""Error details for a failed batch item"""
+type BatchOperationError {
+  """Error code"""
+  code: String!
+
+  """Error message"""
+  message: String!
+
+  """Field that caused the error (if applicable)"""
+  field: String
+}
+
+"""Statistics for a batch operation"""
+type BatchOperationStats {
+  """Total processing time in milliseconds"""
+  processingTimeMs: Int!
+
+  """Processing rate (items per second)"""
+  itemsPerSecond: Int
+}
+
+"""Result of batch update operation for Workspace"""
+type BatchWorkspaceUpdateResult {
+  """Successfully updated entities"""
+  successful: [Workspace!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully updated items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Input type for updating a single Workspace in a batch"""
+input BatchUpdateWorkspaceInput {
+  """The unique identifier of the entity to update"""
+  id: ID!
+
+  """The update data"""
+  data: UpdateWorkspaceInput!
+}
+
+"""Result of batch delete operation for Workspace"""
+type BatchWorkspaceDeleteResult {
+  """Successfully deleted entity IDs"""
+  successful: [ID!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully deleted items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Result of batch create operation for Task"""
+type BatchTaskCreateResult {
+  """Successfully created entities"""
+  successful: [Task!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully created items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Result of batch update operation for Task"""
+type BatchTaskUpdateResult {
+  """Successfully updated entities"""
+  successful: [Task!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully updated items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Input type for updating a single Task in a batch"""
+input BatchUpdateTaskInput {
+  """The unique identifier of the entity to update"""
+  id: ID!
+
+  """The update data"""
+  data: UpdateTaskInput!
+}
+
+"""Result of batch delete operation for Task"""
+type BatchTaskDeleteResult {
+  """Successfully deleted entity IDs"""
+  successful: [ID!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully deleted items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Result of batch create operation for Note"""
+type BatchNoteCreateResult {
+  """Successfully created entities"""
+  successful: [Note!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully created items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Result of batch update operation for Note"""
+type BatchNoteUpdateResult {
+  """Successfully updated entities"""
+  successful: [Note!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully updated items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Input type for updating a single Note in a batch"""
+input BatchUpdateNoteInput {
+  """The unique identifier of the entity to update"""
+  id: ID!
+
+  """The update data"""
+  data: UpdateNoteInput!
+}
+
+"""Result of batch delete operation for Note"""
+type BatchNoteDeleteResult {
+  """Successfully deleted entity IDs"""
+  successful: [ID!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully deleted items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Result of batch create operation for ProbeDoc"""
+type BatchProbeDocCreateResult {
+  """Successfully created entities"""
+  successful: [ProbeDoc!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully created items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Result of batch update operation for ProbeDoc"""
+type BatchProbeDocUpdateResult {
+  """Successfully updated entities"""
+  successful: [ProbeDoc!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully updated items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Input type for updating a single ProbeDoc in a batch"""
+input BatchUpdateProbeDocInput {
+  """The unique identifier of the entity to update"""
+  id: ID!
+
+  """The update data"""
+  data: UpdateProbeDocInput!
+}
+
+"""Result of batch delete operation for ProbeDoc"""
+type BatchProbeDocDeleteResult {
+  """Successfully deleted entity IDs"""
+  successful: [ID!]!
+
+  """Failed items with error details"""
+  failed: [BatchOperationFailure!]!
+
+  """Total number of items in the batch"""
+  totalCount: Int!
+
+  """Number of successfully deleted items"""
+  successCount: Int!
+
+  """Number of failed items"""
+  failureCount: Int!
+
+  """Operation statistics"""
+  stats: BatchOperationStats!
+}
+
+"""Root subscription type for real-time entity events"""
+type Subscription {
+  """Emitted when a new Workspace is created"""
+  workspaceCreated: Workspace!
+
+  """Emitted when a Workspace is updated"""
+  workspaceUpdated(
+    """Filter to only receive updates for a specific Workspace"""
+    id: ID
+  ): Workspace!
+
+  """Emitted when a Workspace is deleted"""
+  workspaceDeleted(
+    """Filter to only receive deletes for a specific Workspace"""
+    id: ID
+  ): ID!
+
+  """Emitted when a new Task is created"""
+  taskCreated: Task!
+
+  """Emitted when a Task is updated"""
+  taskUpdated(
+    """Filter to only receive updates for a specific Task"""
+    id: ID
+  ): Task!
+
+  """Emitted when a Task is deleted"""
+  taskDeleted(
+    """Filter to only receive deletes for a specific Task"""
+    id: ID
+  ): ID!
+
+  """Emitted when a new Note is created"""
+  noteCreated: Note!
+
+  """Emitted when a Note is updated"""
+  noteUpdated(
+    """Filter to only receive updates for a specific Note"""
+    id: ID
+  ): Note!
+
+  """Emitted when a Note is deleted"""
+  noteDeleted(
+    """Filter to only receive deletes for a specific Note"""
+    id: ID
+  ): ID!
+
+  """Emitted when a new ProbeDoc is created"""
+  probeDocCreated: ProbeDoc!
+
+  """Emitted when a ProbeDoc is updated"""
+  probeDocUpdated(
+    """Filter to only receive updates for a specific ProbeDoc"""
+    id: ID
+  ): ProbeDoc!
+
+  """Emitted when a ProbeDoc is deleted"""
+  probeDocDeleted(
+    """Filter to only receive deletes for a specific ProbeDoc"""
+    id: ID
+  ): ID!
+}

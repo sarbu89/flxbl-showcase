@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-19T12:01:51.280Z",
+  "rows": [
+    {
+      "id": "F01",
+      "label": "alpha PATCH rel by targetId (same as B attempt, check 422 cause)",
+      "status": 200,
+      "brief": "200 {\"id\":\"rel_140f3846-f52e-484c-ad55-23faf218a250\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161878_s8erxh62i\",\"properties\":{},\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:52:42.107Z\",\"updatedAt\":\"2026-12-19T12:01:51.170Z\"}",
+      "detail": "{\"id\":\"rel_140f3846-f52e-484c-ad55-23faf218a250\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161878_s8erxh62i\",\"properties\":{},\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"createdAt\":\"2026-12-19T11:52:42.107Z\",\"updatedAt\":\"2026-12-19T12:01:51.170Z\"}"
+    },
+    {
+      "id": "F02",
+      "label": "alpha DELETE rel by targetId? (skip destructive; inspect error with bogus relId via B?)",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:51.214Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_0000000000000_bogus\",\"method\":\"DELETE\",\"error\":\"NodeNotFoundError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Node 'node_0000000000000_bogus' of type 'unknown…",
+      "detail": "{\"statusCode\":404,\"timestamp\":\"2026-12-19T12:01:51.214Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_0000000000000_bogus\",\"method\":\"DELETE\",\"error\":\"NodeNotFoundError\",\"code\":\"DATA_PLANE_ERROR\",\"message\":\"Node 'node_0000000000000_bogus' of type 'unknown' not found for tena"
+    },
+    {
+      "id": "F03",
+      "label": "B PATCH rel by targetId with no body",
+      "status": 500,
+      "brief": "500 {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-12-19T12:01:51.225Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"PATCH\",\"requestId\":\"46d3deea-2287-492e-a4e9-…",
+      "detail": "{\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred\",\"timestamp\":\"2026-12-19T12:01:51.225Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"PATCH\",\"requestId\":\"46d3deea-2287-492e-a4e9-3e7d57196058\"}"
+    },
+    {
+      "id": "F04",
+      "label": "B DELETE rel by targetId correct target",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:51.232Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"DELETE\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Source node 'node_1797681161836_s7nxfbj6…",
+      "detail": "{\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:51.232Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161878_s8erxh62i\",\"method\":\"DELETE\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Source node 'node_1797681161836_s7nxfbj66' of type 'Workspac"
+    },
+    {
+      "id": "F05",
+      "label": "alpha batch update nonexistent id (failure shape)",
+      "status": 200,
+      "brief": "200 {\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":3,\"validationTimeMs\":0,\"databaseTimeMs\":3}}",
+      "detail": "{\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":3,\"validationTimeMs\":0,\"databaseTimeMs\":3}}"
+    },
+    {
+      "id": "F06",
+      "label": "alpha batch delete nonexistent id (failure shape)",
+      "status": 200,
+      "brief": "200 {\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":2,\"validationTimeMs\":0,\"databaseTimeMs\":2}}",
+      "detail": "{\"successful\":[],\"failed\":[],\"totalCount\":1,\"successCount\":0,\"failureCount\":1,\"stats\":{\"batchesProcessed\":1,\"processingTimeMs\":2,\"validationTimeMs\":0,\"databaseTimeMs\":2}}"
+    },
+    {
+      "id": "F07",
+      "label": "alpha batch update invalid data (failure shape)",
+      "status": 422,
+      "brief": "422 {\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:51.260Z\",\"path\":\"/api/v1/dynamic/Task/batch\",\"method\":\"PATCH\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed at index 0: Invalid enum value 'nonsense'. Expected one of: low, medium, high\",\"requestId\":\"77f1b8ea-92…",
+      "detail": "{\"statusCode\":422,\"timestamp\":\"2026-12-19T12:01:51.260Z\",\"path\":\"/api/v1/dynamic/Task/batch\",\"method\":\"PATCH\",\"error\":\"SchemaValidationError\",\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed at index 0: Invalid enum value 'nonsense'. Expected one of: low, medium, high\",\"requestId\":\"77f1b8ea-92e2-4bf2-a3c5-222aabc"
+    },
+    {
+      "id": "F08",
+      "label": "B migration status alpha id -> ?",
+      "status": 200,
+      "brief": "200 null",
+      "detail": "null"
+    },
+    {
+      "id": "F09",
+      "label": "B migration status random id -> ?",
+      "status": 200,
+      "brief": "200 null",
+      "detail": "null"
+    },
+    {
+      "id": "F10",
+      "label": "B API key GET /tenants/me",
+      "status": 401,
+      "brief": "401 {\"statusCode\":401,\"error\":\"HTTP Exception\",\"message\":\"Unauthorized\",\"timestamp\":\"2026-12-19T12:01:51.280Z\",\"path\":\"/api/v1/tenants/me\",\"method\":\"GET\",\"requestId\":\"48fa4032-36d5-4721-983b-0fe01b6b9191\"}",
+      "detail": "{\"statusCode\":401,\"error\":\"HTTP Exception\",\"message\":\"Unauthorized\",\"timestamp\":\"2026-12-19T12:01:51.280Z\",\"path\":\"/api/v1/tenants/me\",\"method\":\"GET\",\"requestId\":\"48fa4032-36d5-4721-983b-0fe01b6b9191\"}"
+    }
+  ]
+}

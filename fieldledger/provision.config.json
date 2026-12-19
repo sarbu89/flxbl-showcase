@@ -1,0 +1,26 @@
+{
+  "project": "fieldledger",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": [
+    "*"
+  ],
+  "tenants": [
+    {
+      "key": "apex",
+      "label": "Apex Facilities",
+      "tenantName": "Apex Facilities",
+      "email": "fieldledger.apex@example.com",
+      "fullName": "Dana Whitfield"
+    },
+    {
+      "key": "harbor",
+      "label": "Harbor Mechanical",
+      "tenantName": "Harbor Mechanical",
+      "email": "fieldledger.harbor@example.com",
+      "fullName": "Luis Ortega"
+    }
+  ]
+}

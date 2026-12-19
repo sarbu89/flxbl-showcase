@@ -1,0 +1,11 @@
+{
+  "project": "probe",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": ["*"],
+  "tenants": [
+    {"key":"alpha","label":"Probe Alpha","tenantName":"Probe Alpha Labs","email":"showcase.probe.alpha@example.com","fullName":"Ada Alpha"}
+  ]
+}

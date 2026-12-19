@@ -1,0 +1,16 @@
+
+Running 4 tests using 1 worker
+
+(node:67872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:67872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/stockroom.spec.ts:150:1 › Cedar happy path — v2 product, stock moves, supplier, PO with ORDERS lines, partial + full receipts, ledger (14.0s)
+  ✓  2 tests/stockroom.spec.ts:311:1 › product directory — search, category, low-stock filter, cursor pagination and CSV export (3.3s)
+  ✓  3 tests/stockroom.spec.ts:394:1 › a failed stock update rolls back the pending movement — the non-transactional seam is explicit (1.4s)
+cleanup PO PO-E2E-MXUEC3RP: HTTP 204
+cleanup product E2E-MXUEC3RP-SKU: HTTP 204
+cleanup product E2E-MXUEC3RP-B: HTTP 204
+cleanup supplier E2E-MXUEC3RP Supply: HTTP 204
+  ✓  4 tests/stockroom.spec.ts:450:1 › workspace switch + cross-tenant isolation — Volt cannot see or fetch Cedar records (3.0s)
+EXIT=143

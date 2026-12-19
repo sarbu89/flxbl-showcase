@@ -1,0 +1,101 @@
+{
+  "name": "FieldLedger Field Service",
+  "version": "1.0.0",
+  "description": "Field service operations ledger: service sites, installed assets, work orders, technicians and inspections.",
+  "entities": [
+    {
+      "name": "Site",
+      "description": "A customer facility serviced by the field team.",
+      "fields": [
+        { "name": "name", "type": "STRING", "required": true, "description": "Site display name", "searchable": true },
+        { "name": "address", "type": "STRING", "required": true, "description": "Street address" },
+        { "name": "city", "type": "STRING", "required": true, "description": "City" },
+        { "name": "contactName", "type": "STRING", "required": true, "description": "On-site contact" },
+        { "name": "contactPhone", "type": "STRING", "required": true, "description": "On-site contact phone" },
+        { "name": "siteType", "type": "ENUM", "required": true, "enumValues": ["office", "retail", "industrial", "residential"], "description": "Facility type" },
+        { "name": "serviceTier", "type": "ENUM", "required": true, "enumValues": ["standard", "priority", "vip"], "description": "Contracted service tier" }
+      ]
+    },
+    {
+      "name": "Asset",
+      "description": "A piece of installed equipment at a site.",
+      "fields": [
+        { "name": "name", "type": "STRING", "required": true, "description": "Asset display name", "searchable": true },
+        { "name": "category", "type": "ENUM", "required": true, "enumValues": ["HVAC", "electrical", "plumbing", "fire_safety", "other"], "description": "Equipment category" },
+        { "name": "serialNumber", "type": "STRING", "required": true, "description": "Manufacturer serial number", "searchable": true },
+        { "name": "installedAt", "type": "DATETIME", "required": true, "description": "Installation date" },
+        { "name": "warrantyUntil", "type": "DATETIME", "required": true, "description": "Warranty expiry date" },
+        { "name": "condition", "type": "ENUM", "required": true, "enumValues": ["good", "fair", "poor", "critical"], "description": "Current condition" },
+        { "name": "notes", "type": "TEXT", "required": false, "description": "Service notes and access instructions" }
+      ]
+    },
+    {
+      "name": "WorkOrder",
+      "description": "A maintenance or repair job raised against an asset.",
+      "fields": [
+        { "name": "title", "type": "STRING", "required": true, "description": "Work order title", "searchable": true },
+        { "name": "description", "type": "TEXT", "required": true, "description": "Scope of work", "searchable": true },
+        { "name": "priority", "type": "ENUM", "required": true, "enumValues": ["low", "medium", "high", "urgent"], "description": "Priority" },
+        { "name": "status", "type": "ENUM", "required": true, "enumValues": ["open", "scheduled", "in_progress", "on_hold", "completed"], "description": "Workflow status" },
+        { "name": "dueAt", "type": "DATETIME", "required": true, "description": "Due date" },
+        { "name": "estimatedHours", "type": "FLOAT", "required": true, "description": "Estimated labour hours" },
+        { "name": "completedAt", "type": "DATETIME", "required": false, "description": "Completion timestamp" }
+      ]
+    },
+    {
+      "name": "Technician",
+      "description": "A field technician available for assignment.",
+      "fields": [
+        { "name": "name", "type": "STRING", "required": true, "description": "Technician full name", "searchable": true },
+        { "name": "role", "type": "ENUM", "required": true, "enumValues": ["technician", "lead", "contractor"], "description": "Role on the team" },
+        { "name": "phone", "type": "STRING", "required": true, "description": "Mobile phone" },
+        { "name": "email", "type": "STRING", "required": true, "description": "Work email" },
+        { "name": "active", "type": "BOOLEAN", "required": true, "description": "Available for new assignments" }
+      ]
+    },
+    {
+      "name": "Inspection",
+      "description": "A recorded inspection of work performed on a work order.",
+      "fields": [
+        { "name": "summary", "type": "STRING", "required": true, "description": "Short inspection summary", "searchable": true },
+        { "name": "passed", "type": "BOOLEAN", "required": true, "description": "Pass/fail result" },
+        { "name": "findings", "type": "TEXT", "required": false, "description": "Detailed findings and follow-ups" },
+        { "name": "inspectedAt", "type": "DATETIME", "required": true, "description": "When the inspection took place" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "HAS_ASSET",
+      "sourceEntityName": "Site",
+      "targetEntityName": "Asset",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Assets installed at a site"
+    },
+    {
+      "name": "HAS_WORKORDER",
+      "sourceEntityName": "Asset",
+      "targetEntityName": "WorkOrder",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Work orders raised against an asset"
+    },
+    {
+      "name": "ASSIGNED_TO",
+      "sourceEntityName": "WorkOrder",
+      "targetEntityName": "Technician",
+      "cardinality": "MANY_TO_MANY",
+      "description": "Technician assigned to a work order with shift and planned hours",
+      "fields": [
+        { "name": "shift", "type": "ENUM", "required": true, "enumValues": ["day", "night", "on_call"], "description": "Assigned shift" },
+        { "name": "plannedHours", "type": "FLOAT", "required": true, "description": "Hours planned for this assignment" }
+      ]
+    },
+    {
+      "name": "HAS_INSPECTION",
+      "sourceEntityName": "WorkOrder",
+      "targetEntityName": "Inspection",
+      "cardinality": "ONE_TO_MANY",
+      "description": "Inspections logged on a work order"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-19T16:45:46.451Z",
+  "cedar": {
+    "tenantName": "Cedar & Co. Hardware",
+    "productSku": "CF-1001",
+    "productId": "node_1797681336376_m6yyph0jx",
+    "poReference": "PO-2026-0147",
+    "poId": "node_1797681337637_dlzpd6sie"
+  },
+  "volt": {
+    "tenantName": "Volt Supply",
+    "tenantId": "b4f7ef60-ed46-4e70-aad6-88db0e3a0d9f"
+  },
+  "checks": {
+    "voltUiSearchForCedarSku": "empty state (no rows)",
+    "voltGetCedarProduct": 404,
+    "voltGetCedarPurchaseOrder": 404,
+    "voltListWhereSkuCedar": 0,
+    "voltGraphqlProductById": null
+  },
+  "result": "PASS — tenant B cannot see or fetch tenant A records"
+}

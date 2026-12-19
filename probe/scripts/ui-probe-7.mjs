@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import pw from '/Users/marko/Developer/flxbl-monolith/node_modules/playwright/index.js'; const { chromium } = pw;
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, storageState: '/tmp/flxbl-probe/out/ui-auth-state.json' });
+const page = await ctx.newPage();
+const seen = [];
+page.on('response', async r => { if (r.url().includes('/api/v1/')) seen.push({ status: r.status(), method: r.request().method(), url: r.url().replace(/\?.*$/, '') }); });
+await page.goto('http://localhost:5173/', { waitUntil: 'domcontentloaded', timeout: 20000 });
+await page.waitForTimeout(4000);
+const text = await page.evaluate(() => document.body.innerText.replace(/\s+/g,' '));
+const idx = text.indexOf('Identity:');
+console.log('dashboard identity section:', text.slice(Math.max(0, idx-50), idx+350));
+await page.screenshot({ path: '/tmp/flxbl-probe/out/ui-dashboard-after.png', fullPage: false });
+console.log('API calls:', JSON.stringify(seen.slice(0,25)));
+fs.writeFileSync('/tmp/flxbl-probe/out/ui-dashboard-after.json', JSON.stringify({ identitySection: text.slice(Math.max(0, idx-50), idx+350), apiCalls: seen }, null, 2));
+process.exit(0);

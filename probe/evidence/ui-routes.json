@@ -1,0 +1,198 @@
+[
+  {
+    "route": "/schemas",
+    "url": "/schemas",
+    "heading": "Schemas",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas Manage your application's data models Import Schema Create Schema SCHEMA INVENTORY 4 schema versions across 1 model Showcase Capability Probe ACTIVE Data Explorer API Hub 4 versions Entities 5 Relationships 2 v1.3.0 ACTIVE 5 entities • 2 relationships View/Edit v1.2.0 SUPERSEDED 4 entities • 2 relationships View/Edit v1.1.0 SUPERSEDED 4 entities • 2 relationships View/Edit v1.0.0 SUPERSEDED 3 entities • 2 relationships View/Edit",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Import Schema",
+      "Create Schema",
+      "Data Explorer",
+      "API Hub",
+      "View/Edit",
+      "View/Edit",
+      "View/Edit",
+      "View/Edit"
+    ],
+    "inputs": [],
+    "errors": []
+  },
+  {
+    "route": "/data",
+    "url": "/data",
+    "heading": "Data Explorer",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Schemas / Data Explorer Data Explorer Showcase Capability Probe · v1.3.0 Schema Editor ENTITIES Workspace Task Note ProbeDoc Member Select an entity Choose an entity from the sidebar to view and manage its records.",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Entities",
+      "Schema Editor"
+    ],
+    "inputs": [],
+    "errors": []
+  },
+  {
+    "route": "/api-keys",
+    "url": "/api-keys",
+    "heading": "API Keys",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing API Keys Manage programmatic access to your data Create API Key PROGRAMMATIC ACCESS 13 keys configured Name Prefix Scopes Created Expires Last Used Actions probe-qa-wsCreate2 schemapod_cbf4cf48... 2 SCOPES Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-wsCreate schemapod_c7c3850d... 2 SCOPES Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-expired EXPIRED schemapod_2f01cd35... 1 SCOPE Dec 19, 2026 Dec 19, 2026 Never probe-qa-taskCreateOnly schemapod_9bcc85ca... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 12:55 PM probe-qa-wsRead schemapod_fd7fa817... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 12:56 PM probe-qa-entityReadWild schemapod_5b962237... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-relCreate schemapod_2f63cada... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-relRead schemapod_f3ce8c1e... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 12:55 PM probe-qa-taskAll schemapod_f3b32eba... 1 SCOPE Dec 19, 2026 Never Never probe-qa-taskReadCreate schemapod_f0a55da7... 2 SCOPES Dec 19, 2026 Never Dec 19, 2026, 12:55 PM probe-qa-taskRead schemapod_9911aa93... 1 SCOPE Dec 19, 2026 Never Dec 19, 2026, 01:02 PM probe-qa-empty schemapod_6699b011... 0 SCOPES Dec 19, 2026 Never Dec 19, ",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Create API Key"
+    ],
+    "inputs": [],
+    "errors": []
+  },
+  {
+    "route": "/webhooks",
+    "url": "/webhooks",
+    "heading": "Webhooks",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Webhooks Manage real-time event notifications WEBHOOK INVENTORY Delivery endpoints for schema events No webhooks yet Create your first webhook to receive real-time notifications when your data changes Create Webhook",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Create Webhook"
+    ],
+    "inputs": [],
+    "errors": []
+  },
+  {
+    "route": "/audit-log",
+    "url": "/audit-log",
+    "heading": "Audit Log",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Audit Log View entity lifecycle events AUDIT GUIDE Entity Audit Trail Track create, update, and delete operations from the last 14 days. Audit logs rotate automatically so this view stays focused on recent operational history. FILTERS Narrow the lifecycle stream by entity or action AUDIT TRAIL Recent entity lifecycle events from the last 14 days Timestamp Entity Action Entity ID Schema Version 12/19/2026, 1:03:03 PM Member UPDATED node_1797681... 1.3.0 12/19/2026, 1:03:03 PM Member CREATED node_1797681... 1.3.0 12/19/2026, 1:01:43 PM Task DELETED node_1797681... 1.2.0 12/19/2026, 1:01:43 PM Task CREATED node_1797681... 1.2.0 12/19/2026, 1:01:01 PM ProbeDoc CREATED node_1797681... 1.2.0 12/19/2026, 1:01:01 PM ProbeDoc CREATED node_1797681... 1.2.0 12/19/2026, 1:01:00 PM ProbeDoc CREATED node_1797681... 1.2.0 12/19/2026, 1:01:00 PM ProbeDoc CREATED node_1797681... 1.2.0 12/19/2026, 1:00:31 PM ProbeDoc CREATED node_1797681... 1.1.0 12/19/2026, 1:00:31 PM Task UPDATED node_1797681... 1.1.0 12/19/2026, 12:59:41 PM Task DELETED node_1797681... 1.0.0 12/19/2026, 12:59:41 PM Task DELETED node_1797681... 1.0.0 12/19/2026, 12:59:41 PM Task CREATED node_1797681... 1.0.0 12/19/2026, 12:59:41 PM Task UPDATED nod",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "1",
+      "2"
+    ],
+    "inputs": [
+      {
+        "ph": "Filter by entity",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "",
+        "type": "hidden",
+        "label": ""
+      },
+      {
+        "ph": "Filter by action",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "",
+        "type": "hidden",
+        "label": ""
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/users",
+    "url": "/users",
+    "heading": "Users & Roles",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Users & Roles Manage team members and their access Add ACCESS GUIDE User Management Manage team members and service accounts for your tenant. Users can be assigned roles to control their access to your data. Human users sign in with email and password, ideal for team members Service accounts authenticate via API keys only, perfect for integrations and automation Assign roles to users to grant specific permissions on your entities USER INVENTORY 4 accounts with tenant access Email Type Joined Actions showcase.probe.norole@example.com USER Dec 19, 2026 showcase.probe.editor@example.com USER Dec 19, 2026 showcase.probe.viewer@example.com USER Dec 19, 2026 showcase.probe.alpha@example.com USER Dec 19, 2026 ",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Add"
+    ],
+    "inputs": [],
+    "errors": []
+  },
+  {
+    "route": "/roles",
+    "url": "/roles",
+    "heading": "Roles",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Roles Manage roles and permissions Create Role PERMISSIONS GUIDE Role-Based Access Control Roles define what actions users can perform on your data. Each role contains a set of permissions that grant access to specific entities and operations. Permissions follow the format: entity:EntityName:action (e.g., entity:Product:read) Available actions are: read, create, update, and delete Assign roles to users to control their access level ROLE INVENTORY 3 roles configured Name Permissions Created Actions QAEditor 6 PERMISSIONS Dec 19, 2026 QAViewer 2 PERMISSIONS Dec 19, 2026 Admin 8 PERMISSIONS Dec 19, 2026 ",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Create Role"
+    ],
+    "inputs": [],
+    "errors": []
+  },
+  {
+    "route": "/profile",
+    "url": "/profile",
+    "heading": "Profile Settings",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Profile Settings Manage your personal and organization information PROFILE DETAILS Personal and organization information Personal Information Email Email cannot be changed Full Name Role in Company Organization Information Company Name This affects all users in your organization Industry Save Changes PREFERENCES Workspace guidance defaults Show Page Guides Display helpful guides at the top of feature pages explaining how to use each section. DANGER ZONE Permanent account controls Permanent Deletion Deleting your account will permanently remove all data including schemas, data nodes, users, roles, API keys, and webhooks. This action cannot be undone. Delete Account",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Save Changes",
+      "Delete Account"
+    ],
+    "inputs": [
+      {
+        "ph": "",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "John Doe",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "Software Engineer",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "Acme Corporation",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "Select your industry",
+        "type": "text",
+        "label": ""
+      },
+      {
+        "ph": "",
+        "type": "hidden",
+        "label": ""
+      },
+      {
+        "ph": "",
+        "type": "checkbox",
+        "label": "Toggle page guides visibility"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/settings",
+    "url": "/settings",
+    "heading": "Settings",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Settings Manage your account, project, and advanced tenancy settings. TENANCY Manage your tenant name, members, and invitations. Tenant name The display name for your project and tenant. Save MEMBERS Invite People with access to your tenant Email Type Joined Actions showcase.probe.norole@example.com USER Dec 19, 2026 showcase.probe.editor@example.com USER Dec 19, 2026 showcase.probe.viewer@example.com USER Dec 19, 2026 showcase.probe.alpha@example.com USER Dec 19, 2026 ",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Save",
+      "Invite"
+    ],
+    "inputs": [
+      {
+        "ph": "Acme Corporation",
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/billing",
+    "url": "/billing",
+    "heading": "Billing",
+    "text": "Skip to main content SCHEMAPOD BETA S showcase.probe.alpha@example.com Dashboard Schemas Data Explorer Webhooks API Keys Audit Log Users & Roles Users Roles Profile Settings Billing Billing Manage your plan, upgrade through Paddle checkout, and monitor usage against your quota. CURRENT PLAN Your tenant's quota plan and lifecycle status Trial TRIALING $0 Trial started Dec 19, 2026 · auto-pause Dec 26, 2026 USAGE & QUOTAS Project usage against your plan cap and live API analytics Projects 4 of 1 used API requests 13 Tracking since Dec 19, 2026 · 13.5 ms avg response PLANS Managed cloud pricing. Self-hosted is free and open-core. Trial CURRENT PLAN $0 Free to start. One project, auto-paused after one week of inactivity. 1 project 1 workspace Auto-pause after 1 week Hobby $10/mo For a single project that never sleeps. Email support. 1 project No auto-pause Email support Upgrade Pro $25/mo Multiple projects, teams, and webhooks. 5 projects Teams Webhooks Priority support Upgrade Scale From $99/mo SSO, audit logs, and an SLA for production workloads. 25+ projects SSO Audit logs SLA Upgrade Self-hosted — Free Free, open-core platform on your own infrastructure. Unlimited projects, all platform features, no checkout.",
+    "buttons": [
+      "S showcase.probe.alpha@example.com",
+      "Upgrade",
+      "Upgrade",
+      "Upgrade"
+    ],
+    "inputs": [],
+    "errors": []
+  }
+]

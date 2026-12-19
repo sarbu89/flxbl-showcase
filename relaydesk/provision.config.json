@@ -1,0 +1,26 @@
+{
+  "project": "relaydesk",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": [
+    "*"
+  ],
+  "tenants": [
+    {
+      "key": "northwind",
+      "label": "Northwind Digital",
+      "tenantName": "Northwind Digital",
+      "email": "relaydesk.northwind@example.com",
+      "fullName": "Maya Chen"
+    },
+    {
+      "key": "bluepeak",
+      "label": "Bluepeak Studio",
+      "tenantName": "Bluepeak Studio",
+      "email": "relaydesk.bluepeak@example.com",
+      "fullName": "Jonas Berg"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import pw from '/Users/marko/Developer/flxbl-monolith/node_modules/playwright/index.js'; const { chromium } = pw;
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, storageState: '/tmp/flxbl-probe/out/ui-auth-state.json' });
+const page = await ctx.newPage();
+await page.goto('http://localhost:5173/', { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(1500);
+const links = await page.evaluate(() => [...document.querySelectorAll('a')].map(a => ({ text: a.innerText.trim().replace(/\s+/g,' '), href: a.getAttribute('href') })));
+console.log(JSON.stringify(links, null, 1));
+await browser.close();

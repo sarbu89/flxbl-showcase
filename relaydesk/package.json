@@ -1,0 +1,28 @@
+{
+  "name": "relaydesk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "RelayDesk — client feedback & product roadmap, powered by FLXBL",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "seed": "node seed.mjs",
+    "test:e2e": "playwright test",
+    "generate": "flxbl generate --output src/flxbl/_generated && node scripts/postgenerate.mjs",
+    "postgenerate": "node scripts/postgenerate.mjs"
+  },
+  "dependencies": {
+    "@flxbl-dev/client": "^0.6.0",
+    "svelte": "^5.20.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "@sveltejs/vite-plugin-svelte": "^6.0.0",
+    "svelte-check": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

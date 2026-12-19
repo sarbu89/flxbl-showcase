@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-19T12:02:35.848Z",
+  "rows": [
+    {
+      "id": "P01",
+      "label": "create key entity:Workspace:read+create",
+      "status": 201,
+      "brief": "201 {\"apiKey\":{\"id\":\"7db50a95-b8c4-4dec-9be0-8906f786dc56\",\"name\":\"probe-qa-wsCreate2\",\"prefix\":\"schemapod_cbf4cf48\",\"scopes\":[\"entity:Workspace:read\",\"entity:Workspace:create\"],\"createdAt\":\"2026-12-19T12:02:35.452Z\",\"expiresAt\":null,\"lastUsedAt\":null},\"plaintextKey\":\"schemapod_<REDACTED_KEY>…",
+      "detail": {
+        "status": 201,
+        "scopes": [
+          "entity:Workspace:read",
+          "entity:Workspace:create"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "label": "GraphQL addWorkspaceHasTask with entity:Workspace:create key (NO relationship scope)",
+      "status": 200,
+      "brief": "200 {\"data\":{\"addWorkspaceHasTask\":{\"id\":\"rel_36ffb6e0-0b2a-4788-a41c-44b89fe617da\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161949_qq9p833ec\"}}}",
+      "detail": "{\"data\":{\"addWorkspaceHasTask\":{\"id\":\"rel_36ffb6e0-0b2a-4788-a41c-44b89fe617da\",\"type\":\"HAS_TASK\",\"sourceId\":\"node_1797681161836_s7nxfbj66\",\"targetId\":\"node_1797681161949_qq9p833ec\"}}}"
+    },
+    {
+      "id": "P03",
+      "label": "REST POST rel create with same entity:Workspace:create key",
+      "status": 403,
+      "brief": "403 {\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_TASK relationships.\",\"timestamp\":\"2026-12-19T12:02:35.649Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"requestId\":\"4804e771-22dd-49d3-970b-cd15e702e9…",
+      "detail": "{\"statusCode\":403,\"error\":\"Forbidden\",\"message\":\"You do not have permission to create HAS_TASK relationships.\",\"timestamp\":\"2026-12-19T12:02:35.649Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK\",\"method\":\"POST\",\"requestId\":\"4804e771-22dd-49d3-970b-cd15e702e9"
+    },
+    {
+      "id": "P04",
+      "label": "GraphQL addWorkspaceHasTask with relationship:HAS_TASK:create key only",
+      "status": 200,
+      "brief": "200 {\"data\":null,\"errors\":[{\"message\":\"You do not have permission to perform this action\",\"locations\":[{\"line\":1,\"column\":12}],\"path\":[\"addWorkspaceHasTask\"],\"extensions\":{\"code\":\"FORBIDDEN\",\"errorId\":\"cdd63cbc-8e0e-45bb-b30f-4f930565d215\",\"originalError\":{\"name\":\"GraphQLError\",\"message\":\"You do not hav…",
+      "detail": "{\"data\":null,\"errors\":[{\"message\":\"You do not have permission to perform this action\",\"locations\":[{\"line\":1,\"column\":12}],\"path\":[\"addWorkspaceHasTask\"],\"extensions\":{\"code\":\"FORBIDDEN\",\"errorId\":\"cdd63cbc-8e0e-45bb-b30f-4f930565d215\",\"originalError\":{\"name\":\"GraphQLError\",\"message\":\"You do not have permission to perform this action\"},\"stack\":\"GraphQLError: You do not have permission to perform t"
+    },
+    {
+      "id": "P05",
+      "label": "cleanup rel target p833ec via admin",
+      "status": 204,
+      "brief": "204 ",
+      "detail": {
+        "status": 204
+      }
+    },
+    {
+      "id": "P06",
+      "label": "cleanup rel target f6c6og via admin",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:02:35.844Z\",\"path\":\"/api/v1/dynamic/Workspace/node_1797681161836_s7nxfbj66/relationships/HAS_TASK/node_1797681161926_gjjf6c6og\",\"method\":\"DELETE\",\"error\":\"Not Found\",\"message\":\"Relationship 'node_1797681161836_s7nxfbj66-HAS_TASK-node_1797681161926_gjjf6c6…",
+      "detail": {
+        "status": 404
+      }
+    }
+  ],
+  "wsCreateId": "7db50a95-b8c4-4dec-9be0-8906f786dc56"
+}

@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-12-19T12:34:01.584Z",
+  "path": "v1.0.0 -> v1.1.0 (additive, non-breaking)",
+  "diff": {
+    "added": [
+      {
+        "entity": "Product",
+        "field": "binCode",
+        "type": "STRING",
+        "required": false,
+        "searchable": true,
+        "adds": "v2 shelf/bin location"
+      },
+      {
+        "entity": "Product",
+        "field": "abcClass",
+        "type": "ENUM",
+        "required": false,
+        "enumValues": [
+          "A",
+          "B",
+          "C"
+        ],
+        "adds": "v2 ABC velocity class"
+      }
+    ],
+    "removed": [],
+    "breakingChanges": []
+  },
+  "tenants": {
+    "cedar": {
+      "fromVersion": "1.1.0",
+      "toVersion": "1.1.0",
+      "status": "PENDING",
+      "migrationId": "dd859137-55a1-4c53-9fdd-337516a3360d",
+      "schemaId": "5bc97d25-a17b-4d1a-8b3b-9e53f5c59dc1"
+    },
+    "volt": {
+      "diffVersion": "1.1.0",
+      "status": "PENDING",
+      "migrationId": "221076ad-162e-45df-9132-a935dd36f774",
+      "schemaId": "c6c38d68-8258-408c-9446-16776208c69b"
+    }
+  },
+  "verification": {
+    "command": "flxbl schema migrate --file schema.v2.json --yes --json; flxbl schema migration-status <id> --json",
+    "cli": "@flxbl-dev/cli@0.9.0",
+    "result": "both migrations COMPLETED; client regenerated at schemaVersion 1.1.0; seed backfilled 23/23 Products per tenant with binCode + abcClass"
+  }
+}

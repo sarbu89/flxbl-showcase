@@ -1,0 +1,597 @@
+{
+  "generatedAt": "2026-12-19T16:50:56.258Z",
+  "instance": "http://localhost:3001",
+  "projects": [
+    {
+      "project": "relaydesk",
+      "schemaName": "RelayDesk",
+      "expectedVersion": "1.1.0",
+      "entities": [
+        "Client",
+        "Project",
+        "Feedback",
+        "Comment"
+      ],
+      "tenants": [
+        {
+          "key": "northwind",
+          "label": "Northwind Digital",
+          "tenantId": "89244b20-7c68-4e50-abad-a43acebf7dac",
+          "email": "relaydesk.northwind@example.com",
+          "meStatus": 200,
+          "meTenantId": "89244b20-7c68-4e50-abad-a43acebf7dac",
+          "meTenantName": "Northwind Digital",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "6ca528a8-d613-478d-9fcf-568bfd74f422",
+          "activeSchemaName": "RelayDesk",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Client": 5,
+            "Project": 8,
+            "Feedback": 24,
+            "Comment": 25
+          },
+          "_first": {
+            "entity": "Client",
+            "id": "16d4ace6-0625-49c5-b7c7-41630bad4cf0"
+          }
+        },
+        {
+          "key": "bluepeak",
+          "label": "Bluepeak Studio",
+          "tenantId": "f26b4069-428a-4365-9e74-89cc6d5737a4",
+          "email": "relaydesk.bluepeak@example.com",
+          "meStatus": 200,
+          "meTenantId": "f26b4069-428a-4365-9e74-89cc6d5737a4",
+          "meTenantName": "Bluepeak Studio",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "739f54db-5642-44b9-913c-f950cf449ae1",
+          "activeSchemaName": "RelayDesk",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Client": 5,
+            "Project": 9,
+            "Feedback": 27,
+            "Comment": 19
+          },
+          "_first": {
+            "entity": "Client",
+            "id": "node_1797681232444_y6ohlrq71"
+          }
+        }
+      ],
+      "isolation": [
+        {
+          "entity": "Client",
+          "recordIdPrefix": "16d4ace6-062…",
+          "owner": "northwind",
+          "prober": "bluepeak",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Project",
+          "recordIdPrefix": "82415cac-a27…",
+          "owner": "northwind",
+          "prober": "bluepeak",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Feedback",
+          "recordIdPrefix": "87130b7b-1d3…",
+          "owner": "northwind",
+          "prober": "bluepeak",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Client",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "bluepeak",
+          "prober": "northwind",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Project",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "bluepeak",
+          "prober": "northwind",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Feedback",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "bluepeak",
+          "prober": "northwind",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "project": "fieldledger",
+      "schemaName": "FieldLedger Field Service",
+      "expectedVersion": "1.1.0",
+      "entities": [
+        "Site",
+        "Asset",
+        "WorkOrder",
+        "Technician",
+        "Inspection"
+      ],
+      "tenants": [
+        {
+          "key": "apex",
+          "label": "Apex Facilities",
+          "tenantId": "05d5a0da-7bad-464d-a04a-c8085c6108fb",
+          "email": "fieldledger.apex@example.com",
+          "meStatus": 200,
+          "meTenantId": "05d5a0da-7bad-464d-a04a-c8085c6108fb",
+          "meTenantName": "Apex Facilities",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "26771596-4e60-456f-9115-06a6890ec56a",
+          "activeSchemaName": "FieldLedger Field Service",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Site": 6,
+            "Asset": 15,
+            "WorkOrder": 24,
+            "Technician": 6,
+            "Inspection": 13
+          },
+          "_first": {
+            "entity": "Site",
+            "id": "node_1797681970932_umjrxk64n"
+          }
+        },
+        {
+          "key": "harbor",
+          "label": "Harbor Mechanical",
+          "tenantId": "b9ce3749-7fb5-450a-b9c2-0c68c93272f9",
+          "email": "fieldledger.harbor@example.com",
+          "meStatus": 200,
+          "meTenantId": "b9ce3749-7fb5-450a-b9c2-0c68c93272f9",
+          "meTenantName": "Harbor Mechanical",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "4b11cfd2-b025-41fb-a35b-b57d61ea02b8",
+          "activeSchemaName": "FieldLedger Field Service",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Site": 6,
+            "Asset": 15,
+            "WorkOrder": 17,
+            "Technician": 5,
+            "Inspection": 7
+          },
+          "_first": {
+            "entity": "Site",
+            "id": "node_1797681974208_6jbwvv9pk"
+          }
+        }
+      ],
+      "isolation": [
+        {
+          "entity": "Site",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "apex",
+          "prober": "harbor",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Asset",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "apex",
+          "prober": "harbor",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "WorkOrder",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "apex",
+          "prober": "harbor",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Site",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "harbor",
+          "prober": "apex",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Asset",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "harbor",
+          "prober": "apex",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "WorkOrder",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "harbor",
+          "prober": "apex",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "project": "shiftkind",
+      "schemaName": "ShiftKind",
+      "expectedVersion": "1.1.0",
+      "entities": [
+        "Program",
+        "Shift",
+        "Volunteer",
+        "Signup"
+      ],
+      "tenants": [
+        {
+          "key": "riverside",
+          "label": "Riverside Mutual Aid",
+          "tenantId": "4de68052-7ace-4956-8f6e-1dc13216da63",
+          "email": "shiftkind.riverside@example.com",
+          "meStatus": 200,
+          "meTenantId": "4de68052-7ace-4956-8f6e-1dc13216da63",
+          "meTenantName": "Riverside Mutual Aid",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "3174549d-639d-4c79-bb6c-ccf2a98a7fc7",
+          "activeSchemaName": "ShiftKind",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Program": 13,
+            "Shift": 46,
+            "Volunteer": 24,
+            "Signup": 116
+          },
+          "_first": {
+            "entity": "Program",
+            "id": "node_1797681979700_9i6grrweq"
+          }
+        },
+        {
+          "key": "brightpaths",
+          "label": "BrightPaths Foundation",
+          "tenantId": "6c28bd7f-977a-48c3-aee9-fd7d32106fca",
+          "email": "shiftkind.brightpaths@example.com",
+          "meStatus": 200,
+          "meTenantId": "6c28bd7f-977a-48c3-aee9-fd7d32106fca",
+          "meTenantName": "BrightPaths Foundation",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "443203d8-8a1c-499d-977e-7e55d20bdd7e",
+          "activeSchemaName": "ShiftKind",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Program": 4,
+            "Shift": 17,
+            "Volunteer": 14,
+            "Signup": 94
+          },
+          "_first": {
+            "entity": "Program",
+            "id": "node_1797682218912_42i401vrk"
+          }
+        }
+      ],
+      "isolation": [
+        {
+          "entity": "Program",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "riverside",
+          "prober": "brightpaths",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Shift",
+          "recordIdPrefix": "node_1797682…",
+          "owner": "riverside",
+          "prober": "brightpaths",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Volunteer",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "riverside",
+          "prober": "brightpaths",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Program",
+          "recordIdPrefix": "node_1797682…",
+          "owner": "brightpaths",
+          "prober": "riverside",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Shift",
+          "recordIdPrefix": "node_1797682…",
+          "owner": "brightpaths",
+          "prober": "riverside",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Volunteer",
+          "recordIdPrefix": "node_1797682…",
+          "owner": "brightpaths",
+          "prober": "riverside",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "project": "hireloop",
+      "schemaName": "HireLoop ATS",
+      "expectedVersion": "1.1.0",
+      "entities": [
+        "Client",
+        "Job",
+        "Candidate",
+        "Application",
+        "Interview"
+      ],
+      "tenants": [
+        {
+          "key": "talentbridge",
+          "label": "TalentBridge Search",
+          "tenantId": "188be65b-f3eb-4215-ad66-9cf0e69ca4e0",
+          "email": "hireloop.talentbridge@example.com",
+          "meStatus": 200,
+          "meTenantId": "188be65b-f3eb-4215-ad66-9cf0e69ca4e0",
+          "meTenantName": "TalentBridge Search",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "d2a8d19a-294d-43c9-9792-b327c8dab49b",
+          "activeSchemaName": "HireLoop ATS",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Client": 6,
+            "Job": 13,
+            "Candidate": 37,
+            "Application": 48,
+            "Interview": 36
+          },
+          "_first": {
+            "entity": "Client",
+            "id": "node_1797681414847_9v5fgmlbe"
+          }
+        },
+        {
+          "key": "northstar",
+          "label": "Northstar People",
+          "tenantId": "8684164d-7d29-4420-9264-b4a4646b4fcf",
+          "email": "hireloop.northstar@example.com",
+          "meStatus": 200,
+          "meTenantId": "8684164d-7d29-4420-9264-b4a4646b4fcf",
+          "meTenantName": "Northstar People",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "c4186eae-0a6c-455c-82a0-dd873e9d9b67",
+          "activeSchemaName": "HireLoop ATS",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Client": 6,
+            "Job": 17,
+            "Candidate": 25,
+            "Application": 43,
+            "Interview": 32
+          },
+          "_first": {
+            "entity": "Client",
+            "id": "node_1797681614248_4593qprw5"
+          }
+        }
+      ],
+      "isolation": [
+        {
+          "entity": "Client",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "talentbridge",
+          "prober": "northstar",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Job",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "talentbridge",
+          "prober": "northstar",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Candidate",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "talentbridge",
+          "prober": "northstar",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Client",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "northstar",
+          "prober": "talentbridge",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Job",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "northstar",
+          "prober": "talentbridge",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Candidate",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "northstar",
+          "prober": "talentbridge",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "project": "stockroom",
+      "schemaName": "Stockroom",
+      "expectedVersion": "1.1.0",
+      "entities": [
+        "Supplier",
+        "Product",
+        "PurchaseOrder",
+        "Movement"
+      ],
+      "tenants": [
+        {
+          "key": "cedar",
+          "label": "Cedar & Co. Hardware",
+          "tenantId": "bda7d1c6-1266-4d73-b877-88f3d46ffa28",
+          "email": "stockroom.cedar@example.com",
+          "meStatus": 200,
+          "meTenantId": "bda7d1c6-1266-4d73-b877-88f3d46ffa28",
+          "meTenantName": "Cedar & Co. Hardware",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "5bc97d25-a17b-4d1a-8b3b-9e53f5c59dc1",
+          "activeSchemaName": "Stockroom",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Supplier": 7,
+            "Product": 25,
+            "PurchaseOrder": 8,
+            "Movement": 37
+          },
+          "_first": {
+            "entity": "Supplier",
+            "id": "node_1797681336326_cc7xc5ow1"
+          }
+        },
+        {
+          "key": "volt",
+          "label": "Volt Supply",
+          "tenantId": "b4f7ef60-ed46-4e70-aad6-88db0e3a0d9f",
+          "email": "stockroom.volt@example.com",
+          "meStatus": 200,
+          "meTenantId": "b4f7ef60-ed46-4e70-aad6-88db0e3a0d9f",
+          "meTenantName": "Volt Supply",
+          "tokenTenantMatch": true,
+          "activeSchemaId": "c6c38d68-8258-408c-9446-16776208c69b",
+          "activeSchemaName": "Stockroom",
+          "activeSchemaVersion": "1.1.0",
+          "activeSchemaStatus": "ACTIVE",
+          "counts": {
+            "Supplier": 6,
+            "Product": 23,
+            "PurchaseOrder": 7,
+            "Movement": 28
+          },
+          "_first": {
+            "entity": "Supplier",
+            "id": "node_1797681339325_01naesnx7"
+          }
+        }
+      ],
+      "isolation": [
+        {
+          "entity": "Supplier",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "cedar",
+          "prober": "volt",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Product",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "cedar",
+          "prober": "volt",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "PurchaseOrder",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "cedar",
+          "prober": "volt",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Supplier",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "volt",
+          "prober": "cedar",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "Product",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "volt",
+          "prober": "cedar",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        },
+        {
+          "entity": "PurchaseOrder",
+          "recordIdPrefix": "node_1797681…",
+          "owner": "volt",
+          "prober": "cedar",
+          "status": 404,
+          "expected": 404,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

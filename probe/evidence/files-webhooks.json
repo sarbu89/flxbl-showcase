@@ -1,0 +1,238 @@
+{
+  "at": "2026-12-19T12:02:23.366Z",
+  "rows": [
+    {
+      "id": "W01",
+      "label": "POST /files/upload-url",
+      "status": 200,
+      "brief": "200 {\"fileId\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"uploadUrl\":\"http://localhost:9000/flxbl-files/eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=minioadmin%2F20261219%2Fus-ea…",
+      "detail": {
+        "keys": [
+          "fileId",
+          "uploadUrl",
+          "expiresAt"
+        ],
+        "fileId": "68d5a6ab-03b0-4470-ad1b-bc2389cefef0",
+        "hasUrl": true
+      }
+    },
+    {
+      "id": "W02",
+      "label": "PUT presigned upload URL",
+      "status": 200,
+      "brief": "200 PUT 200",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "W03",
+      "label": "POST /files/:id/confirm",
+      "status": 200,
+      "brief": "200 {\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:02:23.195Z\"…",
+      "detail": "{\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:02:23.195Z\""
+    },
+    {
+      "id": "W04",
+      "label": "GET /files/:id/download-url",
+      "status": 200,
+      "brief": "200 {\"url\":\"http://localhost:9000/flxbl-files/eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=minioadmin%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T120223Z&X…",
+      "detail": "{\"url\":\"http://localhost:9000/flxbl-files/eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=minioadmin%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T120223Z&X"
+    },
+    {
+      "id": "W05",
+      "label": "GET presigned download URL",
+      "status": 200,
+      "brief": "200 download 200 body=qa probe file payload",
+      "detail": {
+        "status": 200,
+        "body": "qa probe file payload"
+      }
+    },
+    {
+      "id": "W06",
+      "label": "GET /files/:id metadata",
+      "status": 200,
+      "brief": "200 {\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:02:23.195Z\"…",
+      "detail": "{\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:02:23.195Z\""
+    },
+    {
+      "id": "W07",
+      "label": "GET /files list",
+      "status": 200,
+      "brief": "200 {\"files\":[{\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:0…",
+      "detail": "{\"files\":[{\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-46"
+    },
+    {
+      "id": "W08",
+      "label": "viewer GET file metadata (tenant member)",
+      "status": 200,
+      "brief": "200 {\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:02:23.195Z\"…",
+      "detail": "{\"id\":\"68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"fileName\":\"qa-probe.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":21,\"storageKey\":\"eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt\",\"createdAt\":\"2026-12-19T12:02:23.195Z\""
+    },
+    {
+      "id": "W09",
+      "label": "viewer GET file download-url",
+      "status": 200,
+      "brief": "200 {\"url\":\"http://localhost:9000/flxbl-files/eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=minioadmin%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T120223Z&X…",
+      "detail": "{\"url\":\"http://localhost:9000/flxbl-files/eedf88fc-88db-463b-b19e-e424da8b1e55/4fce446d-b971-4c3f-82d7-b3a6f7a94080/qa-probe.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&"
+    },
+    {
+      "id": "W10",
+      "label": "DELETE /files/:id",
+      "status": 204,
+      "brief": "204 ",
+      "detail": ""
+    },
+    {
+      "id": "W11",
+      "label": "GET deleted file -> 404?",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"File '68d5a6ab-03b0-4470-ad1b-bc2389cefef0' not found for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55'\",\"timestamp\":\"2026-12-19T12:02:23.297Z\",\"path\":\"/api/v1/files/68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"method\":\"GET\",\"requestId\":\"59f07660-8ca5-44e6-…",
+      "detail": "{\"statusCode\":404,\"error\":\"Not Found\",\"message\":\"File '68d5a6ab-03b0-4470-ad1b-bc2389cefef0' not found for tenant 'eedf88fc-88db-463b-b19e-e424da8b1e55'\",\"timestamp\":\"2026-12-19T12:02:23.297Z\",\"path\":\"/api/v1/files/68d5a6ab-03b0-4470-ad1b-bc2389cefef0\",\"method\":\"GET\",\"requestId\":\"59f07660-8ca5-44e6-"
+    },
+    {
+      "id": "W12",
+      "label": "admin POST webhook local target http://127.0.0.1:18999/hook",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"targetUrl must be an HTTPS URL with a valid public TLD\"],\"timestamp\":\"2026-12-19T12:02:23.304Z\",\"path\":\"/api/v1/webhooks\",\"method\":\"POST\",\"requestId\":\"a4d1bdd1-9ece-4bf7-9d38-f8770b407a47\"}",
+      "detail": {
+        "status": 400,
+        "message": [
+          "targetUrl must be an HTTPS URL with a valid public TLD"
+        ],
+        "hasId": false
+      }
+    },
+    {
+      "id": "W13",
+      "label": "admin POST webhook local target https://localhost:18999/hook",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"targetUrl must be an HTTPS URL with a valid public TLD\"],\"timestamp\":\"2026-12-19T12:02:23.311Z\",\"path\":\"/api/v1/webhooks\",\"method\":\"POST\",\"requestId\":\"94920171-1071-425c-ab81-fa3d61f14269\"}",
+      "detail": {
+        "status": 400,
+        "message": [
+          "targetUrl must be an HTTPS URL with a valid public TLD"
+        ],
+        "hasId": false
+      }
+    },
+    {
+      "id": "W14",
+      "label": "admin POST webhook local target http://localhost:18999/hook",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"targetUrl must be an HTTPS URL with a valid public TLD\"],\"timestamp\":\"2026-12-19T12:02:23.317Z\",\"path\":\"/api/v1/webhooks\",\"method\":\"POST\",\"requestId\":\"38131f32-c705-46de-950b-a5375207da1f\"}",
+      "detail": {
+        "status": 400,
+        "message": [
+          "targetUrl must be an HTTPS URL with a valid public TLD"
+        ],
+        "hasId": false
+      }
+    },
+    {
+      "id": "W15",
+      "label": "viewer POST webhook https public target (expect 403 for read-only role)",
+      "status": 201,
+      "brief": "201 {\"id\":\"3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"schemaName\":\"Showcase Capability Probe\",\"entityNames\":[\"Task\"],\"targetUrl\":\"https://example.com/qa-probe-webhook\",\"eventTypes\":[\"entity.created\",\"entity.updated\",\"entity.deleted\"],\"secret\":\"870c8fa048a435…",
+      "detail": {
+        "status": 201,
+        "keys": [
+          "id",
+          "tenantId",
+          "schemaName",
+          "entityNames",
+          "targetUrl",
+          "eventTypes",
+          "secret",
+          "isActive",
+          "cronExpression",
+          "timezone",
+          "createdAt",
+          "updatedAt"
+        ],
+        "id": "3578f9b0-aa9f-4959-81a7-2e82e8077a66",
+        "hasSecret": true
+      }
+    },
+    {
+      "id": "W16",
+      "label": "viewer GET webhook by id (does it expose secret?)",
+      "status": 200,
+      "brief": "200 {\"id\":\"3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"schemaName\":\"Showcase Capability Probe\",\"entityNames\":[\"Task\"],\"targetUrl\":\"https://example.com/qa-probe-webhook\",\"eventTypes\":[\"entity.created\",\"entity.updated\",\"entity.deleted\"],\"secret\":\"********\",\"isA…",
+      "detail": {
+        "status": 200,
+        "keys": [
+          "id",
+          "tenantId",
+          "schemaName",
+          "entityNames",
+          "targetUrl",
+          "eventTypes",
+          "secret",
+          "isActive",
+          "cronExpression",
+          "timezone",
+          "createdAt",
+          "updatedAt"
+        ],
+        "hasSecretKey": true
+      }
+    },
+    {
+      "id": "W17",
+      "label": "viewer GET webhooks list",
+      "status": 200,
+      "brief": "200 [{\"id\":\"3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"schemaName\":\"Showcase Capability Probe\",\"entityNames\":[\"Task\"],\"targetUrl\":\"https://example.com/qa-probe-webhook\",\"eventTypes\":[\"entity.created\",\"entity.updated\",\"entity.deleted\"],\"secret\":\"********\",\"is…",
+      "detail": {
+        "status": 200,
+        "n": 1
+      }
+    },
+    {
+      "id": "W18",
+      "label": "viewer POST rotate-secret",
+      "status": 200,
+      "brief": "200 {\"id\":\"3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"tenantId\":\"eedf88fc-88db-463b-b19e-e424da8b1e55\",\"schemaName\":\"Showcase Capability Probe\",\"entityNames\":[\"Task\"],\"targetUrl\":\"https://example.com/qa-probe-webhook\",\"eventTypes\":[\"entity.created\",\"entity.updated\",\"entity.deleted\"],\"secret\":\"37693947ef4966…",
+      "detail": {
+        "status": 200,
+        "keys": [
+          "id",
+          "tenantId",
+          "schemaName",
+          "entityNames",
+          "targetUrl",
+          "eventTypes",
+          "secret",
+          "isActive",
+          "cronExpression",
+          "timezone",
+          "createdAt",
+          "updatedAt"
+        ],
+        "hasSecretValue": true
+      }
+    },
+    {
+      "id": "W19",
+      "label": "viewer PATCH webhook",
+      "status": 400,
+      "brief": "400 {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property name should not exist\"],\"timestamp\":\"2026-12-19T12:02:23.352Z\",\"path\":\"/api/v1/webhooks/3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"method\":\"PATCH\",\"requestId\":\"5314ff36-90fc-4619-9d91-34e774fc6ff6\"}",
+      "detail": "{\"statusCode\":400,\"error\":\"Bad Request\",\"message\":[\"property name should not exist\"],\"timestamp\":\"2026-12-19T12:02:23.352Z\",\"path\":\"/api/v1/webhooks/3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"method\":\"PAT"
+    },
+    {
+      "id": "W20",
+      "label": "viewer DELETE webhook",
+      "status": 204,
+      "brief": "204 ",
+      "detail": ""
+    },
+    {
+      "id": "W21",
+      "label": "webhook gone after delete",
+      "status": 404,
+      "brief": "404 {\"statusCode\":404,\"timestamp\":\"2026-12-19T12:02:23.365Z\",\"path\":\"/api/v1/webhooks/3578f9b0-aa9f-4959-81a7-2e82e8077a66\",\"method\":\"GET\",\"error\":\"WebhookNotFoundError\",\"message\":\"Webhook 3578f9b0-aa9f-4959-81a7-2e82e8077a66 not found for tenant eedf88fc-88db-463b-b19e-e424da8b1e55\",\"requestId\":\"273ce6…",
+      "detail": {
+        "status": 404
+      }
+    }
+  ]
+}
