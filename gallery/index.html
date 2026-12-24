@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FLXBL Showcase — three working products, one schema each</title>
-  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are working multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 with existing records intact." />
+  <title>FLXBL Showcase — four working products, one schema each</title>
+  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 with records intact. Hookboard is the fourth deep dive — a webhook inbox and delivery console with real signed deliveries and a live demo on a non-Sandbox demo tenant on the shared VPS." />
   <link rel="canonical" href="https://showcase.getflxbl.com/" />
   <meta name="theme-color" content="#0b0c0e" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FLXBL Showcase" />
-  <meta property="og:title" content="FLXBL Showcase — three working products, one schema each" />
-  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom. One schema per app, two isolated workspaces each, v1.0.0 → v1.1.0 with existing records intact." />
+  <meta property="og:title" content="FLXBL Showcase — four working products, one schema each" />
+  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom with two isolated workspaces each and a v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox and delivery console on a non-Sandbox demo tenant." />
   <meta property="og:url" content="https://showcase.getflxbl.com/" />
   <meta property="og:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="FLXBL Showcase — three working products, one schema each" />
+  <meta property="og:image:alt" content="FLXBL Showcase — four working products, one schema each" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FLXBL Showcase — three working products, one schema each" />
-  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: working products built on FLXBL, with one schema each, two isolated workspaces, and a real v1.0.0 → v1.1.0 migration." />
+  <meta name="twitter:title" content="FLXBL Showcase — four working products, one schema each" />
+  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: multi-tenant FLXBL products with two isolated workspaces each and a real v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox on a shared-VPS non-Sandbox demo tenant." />
   <meta name="twitter:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
-  <meta name="twitter:image:alt" content="FLXBL Showcase — three working products, one schema each" />
+  <meta name="twitter:image:alt" content="FLXBL Showcase — four working products, one schema each" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261224b" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
   <aside class="topbar" aria-label="Showcase edition and status">
     <div class="wrap topbar__inner">
       <span class="topbar__edition">FLXBL Showcase — December 2026</span>
-      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Public gallery · live demos pending</span></span>
+      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Live demo · Hookboard · 3 source-only</span></span>
     </div>
   </aside>
 
@@ -66,17 +66,19 @@
         <div class="hero__grid">
           <div class="hero__copy">
             <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Case book · December 2026</p>
-            <h1 id="hero-title">Three products.<br /><span class="mark">One schema each.</span><br /><em>No hand-written backend.</em></h1>
+            <h1 id="hero-title">Four products.<br /><span class="mark">One schema each.</span><br /><em>No hand-written CRUD backend.</em></h1>
             <p class="lede">
               RelayDesk, FieldLedger and Stockroom are working multi-tenant products built on FLXBL.
               One schema per app, two isolated workspaces each — evolved from <strong>v1.0.0</strong> to
-              <strong>v1.1.0</strong> with existing records intact.
+              <strong>v1.1.0</strong> with existing records intact. <strong>Hookboard</strong> joins as the
+              fourth deep dive: a webhook inbox and delivery console receiving real signed deliveries,
+              live on one demo tenant on the shared VPS.
             </p>
             <div class="hero__ctas">
               <a class="btn btn--primary" href="#apps">Explore the apps <span aria-hidden="true">↓</span></a>
               <a class="btn btn--ghost" href="#schema">Read the schema story <span aria-hidden="true">→</span></a>
             </div>
-            <p class="hero__micro">3 apps · Svelte 5, React 19 &amp; vanilla TypeScript · 6 isolated workspaces · v1.0.0 → v1.1.0</p>
+            <p class="hero__micro">4 deep dives · Svelte 5, React 19 &amp; vanilla TypeScript · 11 tenants across six showcase apps (10 original + 1 live demo)</p>
           </div>
 
           <aside class="edition" aria-label="In this edition">
@@ -100,10 +102,16 @@
                   <span class="edition__body"><strong>Stockroom</strong><span>Inventory &amp; purchasing · vanilla TypeScript</span></span>
                 </a>
               </li>
+              <li>
+                <a href="#hookboard">
+                  <span class="edition__num">04</span>
+                  <span class="edition__body"><strong>Hookboard</strong><span>Webhook inbox &amp; delivery console · React 19 · live demo</span></span>
+                </a>
+              </li>
             </ol>
             <div class="edition__stat">
-              <span class="edition__statv">10 / 10</span>
-              <span>showcase workspaces were ACTIVE at schema v1.1.0 when re-verified on 24 Dec 2026.</span>
+              <span class="edition__statv">10 + 1</span>
+              <span>original workspaces at schema v1.1.0 (five apps × two) — plus the one live Hookboard demo tenant. 11 tenants, six apps, five frontend stacks on the platform gallery.</span>
             </div>
             <p class="edition__more"><a href="#archive">Build archive — three earlier demos <span aria-hidden="true">↓</span></a></p>
           </aside>
@@ -127,7 +135,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__num">01</span>The apps</p>
           <h2 id="apps-title">Built with FLXBL, <em>end to end.</em></h2>
-          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and Playwright tests — two isolated workspaces per app share the schema but never each other&rsquo;s data. Live demo links are not public yet; the source, screenshots and test evidence are.</p>
+          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and tests. The three original deep dives run two isolated workspaces each; Hookboard runs one live demo tenant. The platform gallery profiles all six showcase apps across five frontend stacks — the five earlier apps stay source-only, and Hookboard is the one live demo.</p>
         </header>
 
         <!-- ---------------------------------------------------- RELAYDESK -->
@@ -161,7 +169,7 @@
                 <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Live demo links switch on when the public demo is approved. The source and screenshots are here now.</p>
+              <p class="app__demotext" data-demo-note>Source-only for now: this app has no public live demo. The source, screenshots and audit evidence are here.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -225,7 +233,7 @@
                 <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Live demo links switch on when the public demo is approved. The source and screenshots are here now.</p>
+              <p class="app__demotext" data-demo-note>Source-only for now: this app has no public live demo. The source, screenshots and audit evidence are here.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -289,7 +297,7 @@
                 <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Live demo links switch on when the public demo is approved. The source and screenshots are here now.</p>
+              <p class="app__demotext" data-demo-note>Source-only for now: this app has no public live demo. The source, screenshots and audit evidence are here.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -321,6 +329,87 @@
             </figure>
           </div>
         </article>
+
+        <!-- ------------------------------------------------------ HOOKBOARD -->
+        <article class="app" id="hookboard" aria-labelledby="hookboard-title">
+          <header class="app__head">
+            <span class="app__num" aria-hidden="true">04</span>
+            <div class="app__heading">
+              <p class="app__kicker">Webhook inbox &amp; delivery console <span class="app__live">Live demo</span></p>
+              <h2 id="hookboard-title">Hookboard</h2>
+              <p class="app__tagline">Every event, on the board.</p>
+            </div>
+          </header>
+
+          <div class="app__body">
+            <div class="app__text">
+              <p class="app__blurb">The receiving end of FLXBL webhooks. A zero-dependency Node receiver verifies the HMAC-SHA256 webhook signature over the exact raw body before parsing, dedupes on the payload&rsquo;s <code>eventId</code>, and writes each accepted delivery into FLXBL as an <code>Event</code>. The live feed shows real <code>entity.created</code> deliveries from a small <code>Order</code> entity — press <strong>Send demo event</strong> and a signed event lands seconds later.</p>
+              <ul class="try">
+                <li><strong>Open the live demo:</strong> the feed polls every ~3 s and shows seeded events plus each new real delivery. It runs on a non-Sandbox demo tenant on the shared VPS — webhooks stay off in the Sandbox.</li>
+                <li>Press <strong>Send demo event</strong>: the server creates one fictional Order with a server-side scoped key; FLXBL emits <code>entity.created</code>, the receiver checks the HMAC over the raw bytes, and the Event appears in the feed.</li>
+                <li>Open an event for its sanitised payload, raw-body SHA-256, timestamps and <code>seenCount</code> — a redelivery increments <code>seenCount</code> instead of creating a second Event.</li>
+                <li>Run it from source: the same focused console and receiver against a local non-Sandbox dev tenant, provisioned by an operator-run seed script. Localhost targets need the dev-only <code>ALLOW_INSECURE_WEBHOOK_TARGETS=true</code> bypass.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Stack</dt><dd>React 19 · Vite 7 · zero-dependency Node 24 receiver/BFF</dd></div>
+                <div><dt>Entities</dt><dd>2 — Order, Event</dd></div>
+                <div><dt>Relationships</dt><dd>0 — a flat event ledger, deduped on <code>Event.eventId</code></dd></div>
+                <div><dt>Schema</dt><dd><code>Hookboard</code> v1.0.0 — single-schema demo, no migration claim</dd></div>
+                <div><dt>Live tenant</dt><dd>one persistent non-Sandbox demo tenant on the shared VPS · not Dedicated-instance verified</dd></div>
+                <div><dt>Webhook contract</dt><dd>HMAC-SHA256 over the exact raw body · <code>timingSafeEqual</code> · dedupe on <code>eventId</code> · at-least-once · webhooks off in Sandbox</dd></div>
+              </dl>
+              <p class="app__actions">
+                <a class="btn btn--primary demo-link" data-demo="hookboard" href="https://showcase.getflxbl.com/hookboard/" target="_blank" rel="noopener"><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending hidden>Live demo · not public yet</span>
+                <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/hookboard" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+              </p>
+              <p class="app__demotext" data-demo-note>Live demo on a non-Sandbox demo tenant on the shared VPS — not Dedicated-instance verified. Webhooks are off in Sandbox; demo data is fictional and the write is rate-limited. The live build is the feed, event detail and Send demo event — no login, delivery-history or replay console in this patch.</p>
+            </div>
+
+            <figure class="shot shot--lead reveal">
+              <div class="frame">
+                <div class="frame__bar">
+                  <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="frame__url">hookboard — live event feed / shared-VPS demo</span>
+                  <span class="frame__tag">Live demo · non-Sandbox tenant</span>
+                </div>
+                <img src="shots/hookboard-feed.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Hookboard live event feed showing seeded and newly delivered signed webhook events, with event type, source, received time and seen count." />
+              </div>
+              <figcaption>Live event feed — real signed <code>entity.created</code> deliveries written to FLXBL and polled every ~3 s. The demo runs on a non-Sandbox demo tenant on the shared VPS, not a Dedicated instance.</figcaption>
+            </figure>
+          </div>
+
+          <div class="app__more">
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">event detail — payload, raw-body hash, seenCount</span></div>
+                <img src="shots/hookboard-event.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Hookboard event detail for an entity.created delivery with event type, source, timestamps, seen count, raw-body SHA-256 and a sanitised JSON payload." />
+              </div>
+              <figcaption>Event detail — sanitised payload, raw-body SHA-256, occurred/received timestamps and <code>seenCount</code>. A redelivery increments <code>seenCount</code>; it does not create a second Event.</figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">send demo event — server-side Order create</span></div>
+                <img src="shots/hookboard-send-event.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Hookboard Send demo event control with a queued state after the server created a fictional Order using a server-side scoped key." />
+              </div>
+              <figcaption>Send demo event — the server creates one fictional Order with a server-side scoped key; a real <code>entity.created</code> delivery lands in the feed seconds later. No browser credentials.</figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">rate limit — 429 + Retry-After</span></div>
+                <img src="shots/hookboard-ratelimit.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Hookboard rate-limit state: a 429 response with Retry-After asks the visitor to wait before sending another demo event." />
+              </div>
+              <figcaption>Rate limit — per-IP and global limits answer <code>429</code> with <code>Retry-After</code>, and demo writes are capped by Order count.</figcaption>
+            </figure>
+            <figure class="shot shot--phone reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">live feed — 390 px mobile</span></div>
+                <img src="shots/hookboard-mobile.png" width="390" height="844" loading="lazy" decoding="async" alt="Hookboard live feed at a 390 pixel mobile viewport: header, non-Sandbox demo label, event cards and Send demo event stacked in one column." />
+              </div>
+              <figcaption>The live feed at 390 px — one column, no horizontal overflow, and Send demo event within thumb reach.</figcaption>
+            </figure>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -330,19 +419,19 @@
         <header class="section-head section-head--ink">
           <p class="eyebrow eyebrow--lime"><span class="eyebrow__num">02</span>Schema story</p>
           <h2 id="schema-title">Change the model. <em>Keep the data.</em></h2>
-          <p class="lede">Each app started at schema v1.0.0 and was then changed the way a real product changes: two new fields, an additive version, a queued migration per workspace, and a regenerated typed client. No tables were dropped and no records were rewritten by hand.</p>
+          <p class="lede">The five original apps — RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — each started at schema v1.0.0 and were then changed the way a real product changes: two new fields, an additive version, a queued migration per workspace, and a regenerated typed client. No tables were dropped and no records were rewritten by hand. Hookboard is the fourth deep dive but a different shape: one <code>Hookboard</code> schema at v1.0.0, no second version and no migration claim.</p>
         </header>
 
         <ol class="steps">
           <li class="step">
             <span class="step__num">1</span>
             <h3>Model at v1.0.0</h3>
-            <p>Entities, fields and typed relationships in <code>schema.json</code>. Each app keeps its starting point in <code>schema.v1.json</code>.</p>
+            <p>Entities, fields and typed relationships in <code>schema.json</code>. Each original app keeps its starting point in <code>schema.v1.json</code>.</p>
           </li>
           <li class="step">
             <span class="step__num">2</span>
             <h3>Add, don&rsquo;t break</h3>
-            <p>v1.1.0 adds two optional fields per app and removes nothing. A schema diff classifies it as a non-breaking change.</p>
+            <p>v1.1.0 adds two optional fields per original app and removes nothing. A schema diff classifies it as a non-breaking change.</p>
           </li>
           <li class="step">
             <span class="step__num">3</span>
@@ -392,6 +481,17 @@
             </ul>
             <p class="schema-card__mig"><span class="dot dot--lime" aria-hidden="true"></span>2 / 2 migrations <strong>COMPLETED</strong> · 23/23 products backfilled per store</p>
           </article>
+          <article class="schema-card schema-card--single">
+            <p class="schema-card__app">Hookboard</p>
+            <p class="schema-card__vers"><span class="ver">v1.0.0</span><span class="ver-note">single schema · no migration</span></p>
+            <p class="schema-card__label">In the one schema</p>
+            <ul class="chips">
+              <li><code>Event.eventId</code><span>STRING</span></li>
+              <li><code>Event.bodySha256</code><span>STRING</span></li>
+              <li><code>Event.seenCount</code><span>NUMBER</span></li>
+            </ul>
+            <p class="schema-card__mig"><span class="dot dot--orange" aria-hidden="true"></span><span><strong>Single-schema demo</strong> · 2 entities, 0 relationships · 1 live tenant · no v1.1 claim</span></p>
+          </article>
         </div>
 
         <div class="schema-admin">
@@ -419,9 +519,9 @@
         </div>
 
         <div class="schema-notes">
-          <p><strong>Same schema, two isolated workspaces.</strong> Every app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks in the December build audit passed.</p>
-          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 showcase workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history. Migration IDs and processed-node counts are in each app&rsquo;s README; the machine-readable checks are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>.</p>
-          <p class="schema-notes__fine">Honest detail: the migrations added the fields and preserved existing records. Values for the new fields were then filled in by each app&rsquo;s idempotent backfill script (for example, 23/23 Stockroom products got a bin and ABC class).</p>
+          <p><strong>Same schema, two isolated workspaces.</strong> Every original app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks across the five original apps in the December build audit passed. Hookboard&rsquo;s live demo runs in one tenant on a single schema, so it has no isolation pair to check.</p>
+          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 original showcase workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history; Hookboard adds one live demo tenant at v1.0.0 — 11 tenants in all. Migration IDs and processed-node counts are in each original app&rsquo;s README; the machine-readable checks for the five original apps are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>, and Hookboard&rsquo;s receiver tests and local runbook are in its <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">README</a>.</p>
+          <p class="schema-notes__fine">Honest detail: the migrations added the fields and preserved existing records. Values for the new fields were then filled in by each app&rsquo;s idempotent backfill script (for example, 23/23 Stockroom products got a bin and ABC class). Hookboard is not part of that v1.0 → v1.1 story: it is a single-schema, single-tenant webhook demo — 2 entities (<code>Order</code>, <code>Event</code>), 0 relationships, no migration and no second workspace.</p>
         </div>
       </div>
     </section>
@@ -432,7 +532,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__num">03</span>Under the hood</p>
           <h2 id="how-title">One schema in. <em>Every surface out.</em></h2>
-          <p class="lede">No hand-written endpoints live in any of the three apps. The UI calls generated REST and GraphQL from a typed client; the schema is the contract.</p>
+          <p class="lede">No hand-written CRUD endpoints live in the five original apps: the UI calls generated REST and GraphQL from a typed client, and the schema is the contract. Hookboard adds one deliberate server piece — a zero-dependency Node receiver/BFF that verifies signed webhook deliveries and keeps every secret server-side.</p>
         </header>
 
         <div class="how-grid">
@@ -454,7 +554,7 @@
           <article class="how-card">
             <span class="how-card__num">D</span>
             <h3>Workspace auth, tenant-scoped data</h3>
-            <p>Users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. Switch workspace and the other tenant&rsquo;s data takes over.</p>
+            <p>In the original apps, users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. Hookboard&rsquo;s public demo is different by design: the browser holds no credentials at all and calls a same-origin server-side BFF; the scoped API key stays on the server.</p>
           </article>
         </div>
 
@@ -481,6 +581,24 @@
 }</code></pre>
           <figcaption>The &ldquo;What the votes are saying&rdquo; panel on RelayDesk&rsquo;s overview is this query, run against the signed-in workspace. <code>targetQuarter</code> and <code>confidence</code> are the fields added in v1.1.0.</figcaption>
         </figure>
+
+        <figure class="code-panel reveal">
+          <div class="code-panel__bar">
+            <span class="mono-label">HMAC · verify the raw webhook bytes first</span>
+            <span class="code-panel__tag">excerpt from hookboard/receiver/server.mjs</span>
+          </div>
+          <pre tabindex="0" aria-label="Node.js example: verify the HMAC-SHA256 webhook signature over the raw request body before parsing"><code><span class="c-dim">// verify the exact bytes BEFORE JSON.parse — 401 on bad or missing signature</span>
+<span class="c-key">export function</span> verifySignature(raw, signatureHeader, secret) {
+  <span class="c-key">const</span> expected = Buffer.from(
+    crypto.<span class="c-key">createHmac</span>(<span class="c-str">'sha256'</span>, secret).update(raw).digest(<span class="c-str">'hex'</span>),
+    <span class="c-str">'utf8'</span>
+  );
+  <span class="c-key">const</span> provided = Buffer.from(signatureHeader.trim(), <span class="c-str">'utf8'</span>);
+  <span class="c-key">if</span> (expected.length !== provided.length) <span class="c-key">return false</span>;
+  <span class="c-key">return</span> crypto.<span class="c-key">timingSafeEqual</span>(expected, provided);
+}</code></pre>
+          <figcaption>Hookboard&rsquo;s receiver reads the request into one <code>Buffer</code>, recomputes the HMAC-SHA256 with the secret for <code>X-Webhook-Id</code>, and compares in constant time. It answers <strong>401</strong> before any <code>JSON.parse</code>, then dedupes on <code>eventId</code> and increments <code>seenCount</code> on a redelivery.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -497,7 +615,7 @@
           <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase" rel="noopener">
             <span class="receipt__label">Public repository</span>
             <span class="receipt__title">sarbu89/flxbl-showcase <span aria-hidden="true">↗</span></span>
-            <span class="receipt__desc">All three apps, the two extra apps, schemas, tests and docs.</span>
+            <span class="receipt__desc">All six showcase apps, schemas, tests and docs.</span>
           </a>
           <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/SHOWCASE-REPORT.md" rel="noopener">
             <span class="receipt__label">Build &amp; audit report</span>
@@ -507,7 +625,7 @@
           <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">
             <span class="receipt__label">Machine-readable evidence</span>
             <span class="receipt__title">docs/audit-evidence.json <span aria-hidden="true">↗</span></span>
-            <span class="receipt__desc">Per-tenant schema version, record counts and isolation checks.</span>
+            <span class="receipt__desc">5 projects, 10 tenants, 30 cross-tenant isolation checks — the five original apps.</span>
           </a>
           <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/FINDINGS-probe.md" rel="noopener">
             <span class="receipt__label">The adversarial pass</span>
@@ -523,6 +641,7 @@
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/relaydesk/schema.v2.json" rel="noopener">RelayDesk — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/fieldledger/schema.v2.json" rel="noopener">FieldLedger — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/stockroom/schema.v2.json" rel="noopener">Stockroom — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/schema/hookboard.schema.json" rel="noopener">Hookboard — hookboard.schema.json (v1.0.0, single schema) <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
           <div class="verify-card">
@@ -531,11 +650,14 @@
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/relaydesk/README.md" rel="noopener">RelayDesk README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/fieldledger/README.md" rel="noopener">FieldLedger README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/stockroom/README.md" rel="noopener">Stockroom README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">Hookboard README — receiver tests, local run, limits <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
           <div class="verify-card">
-            <p class="mono-label">Also in the repo — not part of the public demo</p>
+            <p class="mono-label">Live demo &amp; the rest of the repo</p>
             <ul class="linklist">
+              <li><a href="https://showcase.getflxbl.com/hookboard/" rel="noopener">Hookboard live demo — shared-VPS non-Sandbox demo tenant <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/receiver/server.mjs" rel="noopener">Hookboard receiver — raw-body HMAC, dedupe, feed BFF <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/tree/main/shiftkind" rel="noopener">ShiftKind — volunteer coordination · Vue 3 <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/tree/main/hireloop" rel="noopener">HireLoop — recruitment / ATS · Preact <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/LEAD-VERIFICATION.md" rel="noopener">Lead verification — builds, E2E, audit results <span aria-hidden="true">↗</span></a></li>
@@ -543,10 +665,12 @@
           </div>
         </div>
 
+        <p class="verify__note">Live-demo status: <strong>Hookboard</strong> is the only live demo — a non-Sandbox demo tenant on the shared VPS, not Dedicated-instance verified. The five earlier apps — RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — remain source-only. The audit evidence covers those five original two-tenant apps, not the Hookboard demo tenant.</p>
+
         <details class="demo-access">
           <summary>Demo accounts &amp; password</summary>
           <div class="demo-access__body">
-            <p>Each app&rsquo;s sign-in screen lists both workspaces as one-click cards. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below.</p>
+            <p>The three original apps&rsquo; local sign-in screens list both workspaces as one-click cards. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below. They are source-only on the public web — these accounts are for local runs.</p>
             <div class="table-scroll" role="region" aria-label="Demo accounts" tabindex="0">
               <table>
                 <thead><tr><th scope="col">App</th><th scope="col">Workspace</th><th scope="col">Email</th></tr></thead>
@@ -560,6 +684,7 @@
                 </tbody>
               </table>
             </div>
+            <p class="demo-access__note">Hookboard&rsquo;s live demo has no sign-in, no accounts and no browser credentials: the page calls a same-origin server-side BFF, which holds the scoped API key. The live build is the focused feed, event detail and Send demo event flow — login, delivery history, test/replay and triage are not part of this patch.</p>
             <p class="demo-access__note">All data is fictional. Demo workspaces are writable so you can try the product — please don&rsquo;t enter real or personal data.</p>
           </div>
         </details>
@@ -627,7 +752,8 @@
           <p><strong>Running them locally.</strong> All three predate the relaunch: they default to a retired API host, pin the old package scope, and BrainLinks still documents the retired MCP workflow. Point their env at your own FLXBL API, reinstall against the current packages, then follow each repo&rsquo;s README. 6 Degrees also needs a TMDB API key for seeding; BrainLinks needs Ollama and the two qwen3 models.</p>
           <p><strong>Licence note.</strong> The three archived demos ship no LICENSE file. Their READMEs say MIT, but BrainLinks&rsquo; package.json says ISC and GitHub detects no licence — so don&rsquo;t assume a licence for reuse until one is added. AMG is MIT.</p>
           <p><strong>Tooling, not a demo.</strong> <a href="https://github.com/flxbl-dev/amg" rel="noopener">AMG — Agent Memory Graph</a> is a portable CLI that adds recall / remember memory to existing repositories. It is not a showcase app, so it sits here outside the demo grid.</p>
-          <p><strong>Five current apps.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all five showcase apps — this hub&rsquo;s three plus ShiftKind and HireLoop — with screenshots, stacks and the v1.0.0 → v1.1.0 story.</p>
+          <p><strong>Six current apps.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all six showcase apps across five frontend stacks and 11 tenants — this hub&rsquo;s four deep dives (RelayDesk, FieldLedger, Stockroom and Hookboard) plus ShiftKind and HireLoop — with screenshots and stack notes. Five of the six (the original apps, 10 workspaces) followed the v1.0.0 → v1.1.0 story; Hookboard is a single-schema webhook demo on one live demo tenant. The five earlier apps stay source-only.</p>
+          <p><strong>Hookboard is the exception.</strong> Added 24 Dec 2026, it is the sixth showcase app and the only live demo: a webhook inbox and delivery console with a zero-dependency Node receiver/BFF. It is a single-schema demo — one <code>Hookboard</code> schema at v1.0.0, two entities, no migration claim and no second workspace — so it is not part of the five-app migration audit. Its receiver tests and local runbook are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">hookboard/README.md</a>.</p>
         </div>
       </div>
     </section>
@@ -660,7 +786,7 @@
     </div>
   </footer>
 
-  <script src="gallery.config.js?v=20261224b"></script>
-  <script src="gallery.js?v=20261224b"></script>
+  <script src="gallery.config.js?v=20261224c"></script>
+  <script src="gallery.js?v=20261224c"></script>
 </body>
 </html>

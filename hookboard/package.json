@@ -1,0 +1,36 @@
+{
+  "name": "hookboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hookboard — a focused live webhook inbox & delivery console showcase on FLXBL, with a zero-dependency Node 24 receiver/BFF.",
+  "scripts": {
+    "dev": "vite",
+    "dev:demo": "VITE_HOOKBOARD_DEMO_MODE=1 vite",
+    "build": "vite build",
+    "build:demo": "VITE_HOOKBOARD_DEMO_MODE=1 vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "receiver": "node --env-file-if-exists=.env.local receiver/server.mjs",
+    "seed": "node seed.mjs",
+    "test:receiver": "node --test receiver/*.test.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "capture:live": "node scripts/capture-live.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

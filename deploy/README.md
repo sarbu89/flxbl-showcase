@@ -1,28 +1,39 @@
-# Showcase deploy runbook — static hub + (owner-gated) three live apps
+# Showcase deploy runbook — static hub + live Hookboard (+ owner-gated three original apps)
 
 **Live today (24 Dec 2026):** the static hub at <https://showcase.getflxbl.com>, served by the
 main-site Caddy (`/opt/flxbl/Caddyfile.site`, mounted in `/opt/flxbl/docker-compose.site.yml`) from
 `/opt/flxbl/showcase` on the FLXBL VPS. It is the contents of `gallery/` only — see §0.
 
-**Not deployed:** the three app subpaths `/relaydesk/`, `/fieldledger/`, `/stockroom/` and the
-`/api/*` proxy. Those stay owner-gated: they need a public FLXBL API seeded with the demo tenants,
-a demo-data policy and licence confirmation. §1–§8 cover that app-hosting path — prepared and
-dry-run locally, not live.
+**Live today too — Hookboard:** <https://showcase.getflxbl.com/hookboard/>, the public-demo build of
+the Hookboard webhook inbox and delivery console, from `/opt/flxbl/showcase/hookboard/` with the
+`flxbl-hookboard-receiver` receiver/BFF behind `/hookboard/api/*` and `/hookboard/hooks/*`. It runs
+on one persistent non-Sandbox demo tenant on the shared VPS — **not Dedicated-instance verified**;
+webhooks stay off in the Sandbox. That path (receiver container, Caddy routes, secrets, demo-tenant
+provisioning) is deployed by the platform site stack: see `flxbl-monolith` `deploy/README.md`
+("Optional: persistent live Hookboard demo"). It is not part of the static hub tarball in §0 and
+not part of the app-hosting bundle in §1–§8.
+
+**Not deployed:** the three original app subpaths `/relaydesk/`, `/fieldledger/`, `/stockroom/` and
+the `/api/*` proxy. Those stay owner-gated (the five earlier showcase apps are source-only): they
+need a public FLXBL API seeded with the demo tenants, a demo-data policy and licence confirmation.
+§1–§8 cover that app-hosting path — prepared and dry-run locally, not live. ShiftKind and HireLoop
+remain repo-only.
 
 ## 0. Deploy the static hub (current production path)
 
 ### What goes where
 
-Every file in `gallery/` is copied flat into `/opt/flxbl/showcase/` (40 files, ~3.1 MB):
+Every file in `gallery/` is copied flat into `/opt/flxbl/showcase/` (45 files, ~3.9 MB):
 
 | Path under `/opt/flxbl/showcase/` | What |
 |---|---|
-| `index.html`, `styles.css`, `gallery.js`, `gallery.config.js` | the hub + runtime config — keep the git defaults (`demoBaseUrl: ''`, `demosLive: false`) while the apps are not live |
+| `index.html`, `styles.css`, `gallery.js`, `gallery.config.js` | the hub + runtime config — keep the git defaults (`demoBaseUrl: ''`, `demosLive: false`, `liveDemoUrls.hookboard` for the one live Hookboard link) |
 | `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `manifest.webmanifest` | icons + manifest |
 | `brand/` | canonical tri-node SVGs + source notes (the footer uses `brand/flxbl-mark-paper.svg`) |
 | `fonts/` | 4 self-hosted woff2 files — Instrument Serif, Inter Tight, JetBrains Mono (OFL) |
-| `shots/` | 11 app/admin screenshots + `og-cover.png` (1200×630) |
+| `shots/` | 16 screenshots — 11 original app/admin captures + 5 Hookboard live captures — + `og-cover.png` (1200×630, four-product cover) |
 | `robots.txt`, `sitemap.xml`, `serve-gallery.mjs` | crawler files + the zero-dependency local server |
+| `hookboard/` | **Not part of the `gallery/` copy** — the built public-demo Hookboard app, deployed separately to `/opt/flxbl/showcase/hookboard/` (see above and the monolith runbook) |
 
 Do **not** copy `.DS_Store`, AppleDouble `._*` files (an earlier copy left 44 of them in
 `/opt/flxbl/showcase`) or `node_modules`.
@@ -38,8 +49,11 @@ request.
 - Owner go for the public hub deploy, and **`main` fast-forwarded** to the hub commit so the public
   repo matches the deployed hub (the `Verify` links target `blob/main/...`; they already resolve on
   the old `main`, but the README and `gallery/` there are the old versions).
-- Clean `git status` on the reviewed hub commit; phase-3 hub QA green (desktop 1440 + mobile 390,
-  links, axe, metadata; see the phase-3 handoff).
+- **Hookboard live first:** `/hookboard/`, `/hookboard/api/demo/health` and `/hookboard/api/demo/feed`
+  answer 200 — the hub's one live demo button points there. If Hookboard is not live, hold the hub
+  deploy.
+- Clean `git status` on the reviewed hub commit; phase-6 hub QA green (desktop 1440 + mobile 390,
+  links, axe, metadata, `HUB_ONLY=1 bash deploy/smoke.sh`; see `phase6/w4-hub.md`).
 
 ### 0.2 Build the artifact (workstation)
 
@@ -49,7 +63,7 @@ git status --short                       # clean; hub commit checked out
 tar -C gallery --exclude='._*' --exclude='.DS_Store' --exclude='node_modules' \
   -czf /tmp/flxbl-showcase-hub.tgz .
 shasum -a 256 /tmp/flxbl-showcase-hub.tgz | tee /tmp/flxbl-showcase-hub.tgz.sha256
-tar -tzf /tmp/flxbl-showcase-hub.tgz | wc -l      # 44 entries (40 files, `.` + 3 dirs)
+tar -tzf /tmp/flxbl-showcase-hub.tgz | wc -l      # 49 entries (45 files, `.` + 3 dirs)
 ```
 
 ### 0.3 Backup the live directory, upload, verify the checksum
@@ -81,16 +95,23 @@ ls -la /opt/flxbl/showcase | head
 ```bash
 # no restart needed — Caddy serves the new files immediately
 curl -fsS https://showcase.getflxbl.com/ | grep -c 'class="archive-card"'   # 3
-curl -fsS https://showcase.getflxbl.com/ | grep -q 'Build archive'         # new copy is live
-curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/styles.css?v=20261224b
+curl -fsS https://showcase.getflxbl.com/ | grep -q 'Four products'         # new copy is live
+curl -fsS https://showcase.getflxbl.com/ | grep -c 'id="hookboard"'         # 1 Hookboard case study
+curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' 'https://showcase.getflxbl.com/styles.css?v=20261224c'
+curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/shots/hookboard-feed.png
 curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/shots/og-cover.png
+curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/hookboard/
+HUB_ONLY=1 bash deploy/smoke.sh                                            # hub + live Hookboard
 ```
 
 Then run the browser/link QA against <https://showcase.getflxbl.com/> (desktop + mobile) and spot
-check the archive + platform-gallery links from the public internet. `/shots/*` and `/fonts/*` are
-cached `immutable` for a year and are unchanged in this release; if a shot or font ever changes,
-give it a new filename. HTML/CSS/JS references carry `?v=20261224b` on `styles.css`, `gallery.js`
-and `gallery.config.js` to bust browser caches after this release.
+check the archive + platform-gallery + Hookboard links from the public internet. All existing
+in-page shots and fonts are unchanged; the only changed file under `/shots/` is `og-cover.png`,
+replaced in place with the four-product card (social-card only, not loaded by the hub HTML — a
+social crawler that cached the old card needs its normal recrawl). Five new `hookboard-*.png`
+files were added. If any other shot or font changes, give it a new filename. HTML/CSS/JS
+references carry `?v=20261224c` on `styles.css`, `gallery.js` and `gallery.config.js` to bust
+browser caches after this release.
 
 ### 0.5 Rollback (in place)
 
@@ -109,6 +130,26 @@ chown -R root:root /opt/flxbl/showcase && chmod -R a+rX /opt/flxbl/showcase
 The backup tarball holds the whole previous `showcase/` directory (path prefix `showcase/`), so
 `--strip-components=1` restores its contents in place. Rollback is another static copy; again, no
 container restart.
+
+### 0.6 What the phase-6 hub release changed (24 Dec 2026)
+
+- Hero and framing are now **“Four products.”**; **Hookboard** is the fourth case study
+  (`#hookboard`, after Stockroom) with five screenshots, an honest live-tenant note and a source
+  local-run note. The five earlier apps stay source-only.
+- **Exactly one live link:** Hookboard → <https://showcase.getflxbl.com/hookboard/>, via
+  `gallery/gallery.config.js` `liveDemoUrls.hookboard`. `demoBaseUrl` stays `''` and `demosLive`
+  stays `false`; the other three demo buttons stay pending on public hosts (local Vite previews on
+  `localhost`), and `gallery.js` derives the topbar status per slug (“Live demo · Hookboard · 3
+  source-only”).
+- **Honest counts:** 4 hub deep dives; the platform gallery's 6 apps / 5 frontend stacks / 11
+  tenants = 10 original workspaces + 1 live Hookboard demo tenant. Five original apps went
+  v1.0.0 → v1.1.0; Hookboard is a single-schema (`Hookboard` v1.0.0, 2 entities, 0 relationships)
+  demo with no migration claim. `docs/audit-evidence.json` is unchanged — 5 projects, 10 tenants,
+  30 cross-tenant checks for the five original apps.
+- Cache-buster `?v=20261224c` on `styles.css`, `gallery.js` and `gallery.config.js`; a new
+  four-product `og-cover.png`; `README.md`, this runbook and `deploy/smoke.sh` updated.
+- `HUB_ONLY=1 bash deploy/smoke.sh` checks the hub + live Hookboard in the current production
+  state; full-mode smoke keeps the owner-gated three-app bundle checks.
 
 ## 1. What gets served (app-hosting bundle — not live)
 
@@ -132,6 +173,11 @@ setup, no app env config and no API keys in the browser**. The apps are built wi
 Stockroom's "Showcase hub" link resolves to `/` in a production build and `:5180` in dev.
 
 ShiftKind (Vue 3) and HireLoop (Preact) stay **repo-only** — not part of this public demo.
+
+**Hookboard is separate and already live** (see §0): built public-demo app at `/hookboard/` plus
+the receiver/BFF behind `/hookboard/api/*` and `/hookboard/hooks/*`. It is not part of this
+three-app bundle, has no `/api/*` proxy on the host (the browser only calls same-origin
+`/hookboard/api/demo/*`), and does not appear in §1–§8.
 
 ## 2. Owner-gated prerequisites for the app subpaths (not done)
 
@@ -186,21 +232,27 @@ FieldLedger `dist/assets/index-BU14gu4r.js`, Stockroom `dist/assets/index-BMNdtu
 ## 4. Configure the gallery for "live" links
 
 `gallery/gallery.config.js` is the single switch. Defaults in git: `demoBaseUrl: ''`,
-`demosLive: false` → on localhost the buttons say "Open local demo" and point at the Vite dev
-servers (`:5181/:5182/:5185`); on any other host without a live URL the cards say
-"Live demo · not public yet" and link to the source — never a dead demo link.
+`demosLive: false`, plus **`liveDemoUrls.hookboard: 'https://showcase.getflxbl.com/hookboard/'`**.
+That explicit URL is the one live button on every host: **Hookboard only**. On localhost the other
+three buttons say "Open local demo" and point at the Vite dev servers (`:5181/:5182/:5185`); on
+any other host without `demoBaseUrl` they say "Live demo · not public yet" and link to the source —
+never a dead demo link. `gallery.js` resolves per slug — `liveDemoUrls[slug]`, then `demosLive` +
+`demoBaseUrl`, then the localhost fallback — and sets the topbar status accordingly ("Live demo ·
+Hookboard · 3 source-only", or "3 local previews" on localhost).
 
-For a public deploy the owner runs, on the server (after DNS is live):
+`configure-gallery.mjs --live` is the **owner-gated full app-hosting bundle** path (§1–§8) and is
+not used in the phase-6 state — it sets `demosLive: true`, which makes the three original apps
+resolve to `<demoBaseUrl>/<slug>/`:
 
 ```bash
 node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live
 node deploy/configure-gallery.mjs --reset   # back to local-only / pending defaults
 ```
 
-That rewrites `gallery/gallery.config.js` so the three demo buttons become
-`https://showcase.getflxbl.com/<slug>/` with the label **Open live demo**. Verified in a local
-Caddy dry-run: `state: live`, status "Live demos · three apps", all three links resolved and
-signed in (see §6).
+With `--live`, the three original demo buttons become `https://showcase.getflxbl.com/<slug>/` with
+the label **Open live demo** and the status text becomes "Live demos · N apps". Verified in the
+phase-3 local Caddy dry-run (`state: live`, all three links resolved and signed in; see §6). Do
+not run it for the current release: only Hookboard is live.
 
 ## 5. Caddy + compose
 
@@ -209,7 +261,7 @@ cp deploy/.env.example deploy/.env        # gitignored; edit SHOWCASE_DOMAIN / A
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env config
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
 docker logs -f flxbl-showcase-caddy       # ACME issuance; expect "certificate obtained successfully"
-BASE_URL=https://showcase.getflxbl.com bash deploy/smoke.sh
+BASE_URL=https://showcase.getflxbl.com bash deploy/smoke.sh   # full bundle only: after all three app subpaths are live
 ```
 
 `deploy/docker-compose.yml` runs `caddy:2-alpine` only, mounts `deploy/Caddyfile`,
@@ -264,6 +316,14 @@ Run against the running local stack (existing backend `:3001`, no restarts/reset
    shiftkind `vue-tsc` 0). See `docs/relaunch-2026-12-24.md`.
 6. **After the dry-run the gallery config was reset to local defaults** and the test container removed.
 
+7. **Phase-6 hub QA (24 Dec 2026, pre-deploy — see `phase6/w4-hub.md`):** the updated hub
+   ("Four products.", four case studies, five Hookboard screenshots, one live Hookboard link) was
+   served locally and checked at 1440×900 and 390×844: no horizontal overflow, all in-page images
+   load, all internal anchors resolve, external links resolve (known redirects noted), 0 console
+   errors, axe-core 0 violations, one `h1`; `HUB_ONLY=1` smoke passed against a local stub for the
+   Hookboard endpoints, and `deploy/smoke.sh`/`bash -n` are clean. `demosLive` is still `false`;
+   only `data-demo="hookboard"` resolves to a live URL.
+
 Not verified (cannot be, before owner approval): real DNS/ACME issuance, the actual public API
 upstream (`api.getflxbl.com`) and its seeded demo tenants, shared-VPS capacity/bandwidth, or
 behaviour of a daily reset job. Smoke checks only that `/api` answers; **after go-live, sign in to
@@ -293,9 +353,15 @@ owned by this compose file.
 - **Rate limits**: the platform's per-IP login throttle and per-tenant request throttle still apply
   through the proxy; Caddy forwards the real client IP. Nothing extra is added here.
 - **No CDN/caching layer**: Caddy gzips; static files are served as-is. Fine for a launch showcase.
-- **5 apps in repo, 3 in the app-hosting bundle**: ShiftKind + HireLoop links in the gallery point
-  at their repo folders and are labelled "not part of the public demo".
+- **6 apps in repo, 3 in the app-hosting bundle**: ShiftKind + HireLoop links in the gallery point
+  at their repo folders and are labelled "not part of the public demo". **Hookboard is the sixth
+  app and the only live demo** (see §0); the five earlier apps stay source-only.
+- **Hookboard live demo is shared-VPS, not Dedicated**: it runs on one persistent non-Sandbox demo
+  tenant; webhooks stay off in the Sandbox and there is no `/api/*` proxy on the showcase host.
+  Rate limits are in-memory, dedupe is query-then-create and the receiver is demo-grade — not a
+  production-ready receiver. See `hookboard/README.md` and the monolith deploy runbook.
 - **Screenshots**: gallery images were captured 24 Dec 2026 from the running local stack with demo
-  tenants only (see `docs/relaunch-2026-12-24.md` for the privacy scan). If you reseed or restyle
-  the apps, recapture and review.
+  tenants only (see `docs/relaunch-2026-12-24.md` for the privacy scan); the five
+  `hookboard-*.png` screenshots are captures of the live public demo (fictional data only, no
+  secrets/tokens). If you reseed or restyle the apps, recapture and review.
 - `deploy/site/` may contain stale builds; `build-apps.sh` always wipes and rebuilds the three dirs.

@@ -1,38 +1,59 @@
 # FLXBL Showcase
 
-**Five real products built on FLXBL — and one public hub for them.**
+**Six real showcase apps built on FLXBL — and one public hub for them.**
 
 The public hub is **[showcase.getflxbl.com](https://showcase.getflxbl.com/)**, built from the static
-gallery in [`gallery/`](gallery/): a full case book on RelayDesk, FieldLedger and Stockroom, plus a
-build archive for three earlier FLXBL org demos. The marketing **platform gallery** at
-[getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all five showcase apps — including
-ShiftKind and HireLoop — with screenshots and stack notes.
+gallery in [`gallery/`](gallery/): four deep-dive case studies — RelayDesk, FieldLedger, Stockroom
+and **Hookboard** — plus a build archive for three earlier FLXBL org demos. The marketing
+**platform gallery** at [getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all six
+showcase apps — this hub's four plus ShiftKind and HireLoop — across **five frontend stacks** and
+**11 tenants**.
 
-> **Live-demo status (24 Dec 2026).** The hub itself is public. The apps' live demo subpaths
-> (`/relaydesk/`, `/fieldledger/`, `/stockroom/`) and their demo workspaces are **not public yet**:
-> they need a public FLXBL API seeded with the demo tenants (owner-gated; see
-> [`deploy/README.md`](deploy/README.md)). Until then, the source, screenshots and audit evidence
-> here are the tour.
+> **Live-demo status (24 Dec 2026).** The hub is public, and **Hookboard is live** at
+> [showcase.getflxbl.com/hookboard/](https://showcase.getflxbl.com/hookboard/): a webhook inbox
+> and delivery console on a non-Sandbox demo tenant on the shared VPS — **not Dedicated-instance
+> verified**, and webhooks stay off in the Sandbox. The live build is the event feed, event
+> detail and a rate-limited **Send demo event** button; it holds no browser credentials. The five
+> earlier apps stay **source-only**: `/relaydesk/`, `/fieldledger/` and `/stockroom/` are not public
+> yet (see [`deploy/README.md`](deploy/README.md)), and ShiftKind and HireLoop are repo-only.
 
 | App | What it is | Frontend | Workspaces | Schema |
 |---|---|---|---|---|
 | **RelayDesk** | Agency client feedback & roadmap | Svelte 5 + Vite | Northwind Digital · Bluepeak Studio | `RelayDesk` · 4 entities · 3 relationships |
 | **FieldLedger** | Field service & equipment maintenance | React 19 + Vite | Apex Facilities · Harbor Mechanical | `FieldLedger Field Service` · 5 entities · 4 relationships |
 | **Stockroom** | Inventory & purchasing | Vanilla TypeScript + Vite | Cedar & Co. Hardware · Volt Supply | `Stockroom` · 4 entities · 4 relationships |
+| **Hookboard** | Webhook inbox & delivery console | React 19 + Vite · zero-dependency Node 24 receiver/BFF | 1 live demo tenant (shared VPS) | `Hookboard` · 2 entities · 0 relationships · single schema v1.0.0 |
+| **ShiftKind** | Volunteer & program coordination | Vue 3 + Vite | Riverside Mutual Aid · BrightPaths Foundation | `ShiftKind` · 4 entities · 3 relationships |
+| **HireLoop** | Recruitment / applicant tracking (ATS) | Preact + Vite | TalentBridge Search · Northstar People | `HireLoop ATS` · 5 entities · 4 relationships |
 
-Each app has its own schema, seed, generated typed client, Playwright specs, README and migration
-evidence. Users sign in to a workspace with email + password; the browser holds only the workspace
-JWT, never an API key.
+RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — the **five original apps** — each run
+two isolated workspaces and have their own schema, seed, generated typed client, README and
+migration evidence. **Hookboard** is the sixth app and the only live demo: one persistent
+non-Sandbox demo tenant, one `Hookboard` schema, and a small Node receiver/BFF that receives real
+FLXBL webhook deliveries.
+
+**Counts, honestly:** the hub deep-dives **4** apps (RelayDesk, FieldLedger, Stockroom,
+Hookboard); the platform gallery profiles **6** apps across **5 frontend stacks** and **11
+tenants** — **10 original workspaces (5 apps × 2) + 1 live Hookboard demo tenant**. The five
+stacks are Svelte 5, React 19, Vue 3, Preact and vanilla TypeScript; React 19 is used twice, for
+FieldLedger and Hookboard.
+
+Users sign in to a workspace with email + password in the original apps; the browser holds only the
+workspace JWT, never an API key. Hookboard's public demo is different by design: it holds no browser
+credentials and calls a same-origin server-side BFF, where the scoped API key lives.
 
 ## Schema story — change the model, keep the data
 
-Every app started at `v1.0.0`, then added two optional fields and shipped a regenerated client:
+The **five original apps** started at `v1.0.0`, then added two optional fields — a
+`v1.0.0 → v1.1.0` additive change — and shipped a regenerated client:
 
 | App | Added in v1.1.0 | Migrations |
 |---|---|---|
 | RelayDesk | `Feedback.targetQuarter` (STRING), `Feedback.confidence` (ENUM) | 2 / 2 `COMPLETED` — 24 + 27 nodes processed |
 | FieldLedger | `WorkOrder.slaHours` (NUMBER), `WorkOrder.safetyRisk` (ENUM) | 2 / 2 `COMPLETED` — 18/18 + 17/17 nodes |
 | Stockroom | `Product.binCode` (STRING), `Product.abcClass` (ENUM) | 2 / 2 `COMPLETED` — 23/23 products backfilled per store |
+| ShiftKind | `Shift.transportNeeded` (BOOLEAN), `Volunteer.emergencyContact` (STRING) | 2 / 2 `COMPLETED` — 34/34 nodes per tenant |
+| HireLoop | `Job.equityBand` (STRING), `Candidate.visaSponsorship` (BOOLEAN) | 2 / 2 `COMPLETED` — 40/42 nodes per tenant |
 
 The loop: model at v1.0.0 → add fields (non-breaking diff) → `flxbl schema migrate --yes` per
 workspace → poll `migration-status` to `COMPLETED` → `flxbl generate` → ship the new fields. Existing
@@ -40,11 +61,71 @@ records were preserved; the new field values were backfilled afterwards by each 
 backfill script. The admin keeps v1.0.0 as `SUPERSEDED` and v1.1.0 as `ACTIVE`.
 
 Per-app READMEs have migration IDs, processed-node counts and schema tables:
-[RelayDesk](relaydesk/README.md) · [FieldLedger](fieldledger/README.md) · [Stockroom](stockroom/README.md).
+[RelayDesk](relaydesk/README.md) · [FieldLedger](fieldledger/README.md) ·
+[Stockroom](stockroom/README.md) · [ShiftKind](shiftkind/README.md) · [HireLoop](hireloop/README.md).
 
-**Re-verified 24 Dec 2026:** all 10 showcase workspaces (5 apps × 2) are ACTIVE at `v1.1.0`; all 30
-cross-tenant record-id checks in the December build audit returned 404. Machine-readable evidence:
-[`docs/audit-evidence.json`](docs/audit-evidence.json).
+**Re-verified 24 Dec 2026:** all 10 original showcase workspaces (5 apps × 2) are ACTIVE at
+`v1.1.0`; all 30 cross-tenant record-id checks across the five original apps in the December build
+audit returned 404. Machine-readable evidence:
+[`docs/audit-evidence.json`](docs/audit-evidence.json) — 5 projects, 10 tenants, 30 isolation checks.
+
+**Hookboard is a single-schema demo, not a sixth migration story.** It ships one `Hookboard` schema
+at `v1.0.0` — 2 entities (`Order`, `Event`), 0 relationships — on its one live demo tenant. There is
+no v1.0 → v1.1 migration for Hookboard, no second workspace and no isolation pair, so it is **not**
+part of `docs/audit-evidence.json` or the 30 cross-tenant checks. The 11 tenants are the 10 original
+workspaces plus that one live demo tenant.
+
+## Hookboard — live webhook inbox & delivery console
+
+Hookboard is the receiving end of FLXBL webhooks: a React 19 + Vite + TypeScript console and a
+zero-dependency Node 24 receiver/BFF (`node:http` + `node:crypto`), in one [`hookboard/`](hookboard/)
+folder. Open **[showcase.getflxbl.com/hookboard/](https://showcase.getflxbl.com/hookboard/)** for the
+live demo — a non-Sandbox demo tenant on the shared VPS, **not Dedicated-instance verified**;
+webhooks stay off in Sandbox plans.
+
+What the live demo proves, end to end:
+
+- **Real signed deliveries.** Seed events come from real `Order` creates; **Send demo event** makes
+  the server create one fictional Order with a server-side scoped key, FLXBL emits
+  `entity.created`, and the signed delivery lands in the feed seconds later.
+- **HMAC over the exact raw body.** The receiver reads the request into one `Buffer`, recomputes
+  HMAC-SHA256 with the secret for `X-Webhook-Id` and `X-Webhook-Signature`, and compares with a
+  length check + `timingSafeEqual` **before** any `JSON.parse`. Bad, missing or unknown signatures
+  get `401`; an oversize body gets `413`.
+- **Dedupe / `seenCount`.** A redelivery with an existing `eventId` increments `seenCount` instead
+  of creating a second `Event`. Query-then-create is not atomic — this is a demo-grade receiver.
+- **Event ledger in FLXBL.** Accepted deliveries are `Event` records with `eventId`, `eventType`,
+  `entityName`, `entityId`, `occurredAt`, `receivedAt`, `bodySha256`, `payload`, `source` and
+  `seenCount`; the live feed polls newest ≤ 50 sanitised events every ~3 s, and event detail shows
+  the sanitised payload, raw-body SHA-256, timestamps and `seenCount`.
+- **Rate-limited Send demo event.** Per-IP and global limits answer `429` + `Retry-After`; demo
+  writes are also capped by Order count. No request body is trusted.
+- **No browser credentials.** The page calls only same-origin `/hookboard/api/demo/*`; there is no
+  login, no `/api` control-plane proxy and no JWT, API key or token in HTML, JS, storage or the feed.
+  All secrets stay server-side in `/run/secrets`.
+
+**Honest limits:** the live surface is the feed, event detail and Send demo event. Login/admin
+console, webhook create/test/replay/rotate UI, delivery-history/attempt rows, triage/Incident and a
+v1.1 migration are **not** part of this focused patch. Rate limits are in-memory (they reset on a
+receiver restart); dedupe is query-then-create; no delivery-history admin API is exposed. It is not
+a production-ready receiver. Webhooks require a non-Sandbox plan and strict SSRF stays on.
+
+**Source, locally:** the same focused console and receiver run against a local non-Sandbox dev
+tenant; an operator-run seed script creates the webhook via the admin API and stores the signing
+secret server-side (gitignored `.secrets/`), then seeds Orders through real deliveries. A localhost
+target needs the dev-only `ALLOW_INSECURE_WEBHOOK_TARGETS=true` bypass on the local backend —
+production keeps strict SSRF. Setup, env, tests and limits are in
+[`hookboard/README.md`](hookboard/README.md); schema in
+[`hookboard/schema/hookboard.schema.json`](hookboard/schema/hookboard.schema.json); the receiver in
+[`hookboard/receiver/server.mjs`](hookboard/receiver/server.mjs).
+
+Evidence (this build): **21/21** receiver unit/integration tests (`node --test
+receiver/*.test.mjs` — raw-body HMAC 401/200, parse-after-verify, dedupe/seenCount, 413, rate-limit
+429, no secret leak), typecheck, demo + local builds and a **33/33** local browser smoke
+(1440 + 390, no overflow, no console errors, no `/api` calls, no credentials in storage/HTML/JS).
+See [`hookboard/README.md`](hookboard/README.md) for the full table and limits. Hookboard is a
+single-schema, single-tenant live demo and is **not** in `docs/audit-evidence.json`; that file
+covers the five original two-tenant local apps.
 
 ## Build archive — earlier demos
 
@@ -70,13 +151,17 @@ BrainLinks passes 61/61 unit tests and builds with a dummy API key. 6 Degrees an
 production builds need a seeded FLXBL workspace (Kickass lint also has 24 pre-existing errors),
 and none of the three was exercised end to end against a live workspace.
 
-## Also in the repo
+## The hub vs. the platform gallery
 
-Two more complete apps from the same build, featured in the platform gallery but not in this hub's
-three case studies or the public demo deploy:
-
-- **ShiftKind** — volunteer & program coordination · Vue 3 · [`shiftkind/`](shiftkind/README.md)
-- **HireLoop** — recruitment / applicant tracking · Preact · [`hireloop/`](hireloop/README.md)
+- **This hub** deep-dives **four** apps: RelayDesk, FieldLedger, Stockroom and Hookboard. It also
+  carries the three-demo build archive above.
+- **The platform gallery** at [getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all
+  **six** apps: this hub's four plus **ShiftKind** (volunteer & program coordination · Vue 3 ·
+  [`shiftkind/`](shiftkind/README.md)) and **HireLoop** (recruitment / applicant tracking · Preact ·
+  [`hireloop/`](hireloop/README.md)). Those two are in the repo and the gallery, but they have no
+  case study here.
+- **Status:** the five earlier apps (RelayDesk, FieldLedger, Stockroom, ShiftKind, HireLoop) are
+  source-only today. Hookboard is the **only** live demo and the only app with a live button.
 
 ## Run it locally
 
@@ -87,16 +172,19 @@ node gallery/serve-gallery.mjs                    # http://localhost:5180
 ```
 
 The hub is plain static HTML/CSS/JS with self-hosted fonts — no build step, no dependencies, no
-network calls. On `localhost` the demo buttons fall back to the Vite dev ports; on any other host
-they stay hidden until `gallery/gallery.config.js` is configured for a live deployment (`node
-deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live`).
+network calls. The defaults in `gallery/gallery.config.js` keep `demosLive: false` and give
+Hookboard its explicit live URL (`liveDemoUrls.hookboard`), so its button always points at
+<https://showcase.getflxbl.com/hookboard/>. On `localhost` the other three demo buttons fall back to
+the Vite dev ports; on any other host without `demoBaseUrl` they stay hidden without a dead link.
+`deploy/configure-gallery.mjs --live` is for the owner-gated full app-hosting bundle (all three
+subpaths) and is **not** used for the phase-6 state.
 
 ### The apps
 
-Each app is a Vite frontend that calls `/api/v1/...` on its own origin; the dev server proxies
-`/api` to `http://localhost:3001` (see `<app>/vite.config.ts`). FLXBL is a managed platform — the
-apps were built against the internal FLXBL dev stack (API `:3001`, admin `:5173`, MailDev `:1080`),
-which is not public. To run them against an instance you can access:
+Each original app is a Vite frontend that calls `/api/v1/...` on its own origin; the dev server
+proxies `/api` to `http://localhost:3001` (see `<app>/vite.config.ts`). FLXBL is a managed platform
+— the apps were built against the internal FLXBL dev stack (API `:3001`, admin `:5173`, MailDev
+`:1080`), which is not public. To run them against an instance you can access:
 
 1. Request a sandbox invite at <https://getflxbl.com/> (invite-only beta).
 2. Point the app's Vite `/api` proxy at your FLXBL API.
@@ -110,12 +198,21 @@ which is not public. To run them against an instance you can access:
 # run from the repo root, after the tenants are provisioned
 cd relaydesk   && npm install && npm run dev      # http://localhost:5181
 cd fieldledger && npm install && npm run dev      # http://localhost:5182
+cd shiftkind   && npm install && npm run dev      # http://localhost:5183
+cd hireloop    && npm install && npm run dev      # http://localhost:5184
 cd stockroom   && npm install && npm run dev      # http://localhost:5185
 ```
 
 Once a workspace is provisioned its sign-in screen lists both accounts as one-click cards; the
 demo password is `DemoPass2026!`. All data is fictional; the workspaces are writable, so don't
 enter real data.
+
+**Hookboard locally** is different: it needs a non-Sandbox local dev tenant (the local dev default
+is a non-Sandbox plan) and the dev-only `ALLOW_INSECURE_WEBHOOK_TARGETS=true` bypass on the local
+backend, because the receiver runs on localhost. It is a focused feed + event detail + Send demo
+event console, not a login/admin app. Full steps — receiver on `:5196`, demo app on `:5186`,
+operator-run seed/webhook setup and the receiver test command — are in
+[`hookboard/README.md`](hookboard/README.md).
 
 Each app can also be type-checked and built on its own (re-verified 24 Dec 2026):
 
@@ -133,20 +230,27 @@ the internal dev stack and are not exposed publicly.
 
 ## Tooling and stack
 
-- **FLXBL** — schema-first, graph-native backend: Dynamic REST, GraphQL, typed SDK, admin UI.
+- **FLXBL** — schema-first, graph-native backend: Dynamic REST, GraphQL, typed SDK, admin UI,
+  signed webhooks (HMAC-SHA256 over the raw body, delivered at-least-once with retries).
 - **`@sarbu89/client@0.7.0`** — zero-dependency TypeScript SDK (`TypedFlxblClient` wraps every entity
-  and relationship helper); generated client lives in each app's `src/flxbl/_generated/`.
+  and relationship helper); generated client lives in each original app's `src/flxbl/_generated/`.
 - **`@sarbu89/cli@0.10.0`** — provisioning, codegen, schema diff / migrate / status.
-- **Frontends** — Svelte 5 (RelayDesk), React 19 (FieldLedger), Vue 3 (ShiftKind), Preact (HireLoop),
-  vanilla TypeScript (Stockroom), all on Vite 7 with self-hosted fonts.
-- **Tests** — Playwright specs under each app's `tests/`; the 19 Dec build ran 17/17 green
-  ([`docs/LEAD-VERIFICATION.md`](docs/LEAD-VERIFICATION.md)).
+- **Frontends** — Svelte 5 (RelayDesk), React 19 (FieldLedger + Hookboard), Vue 3 (ShiftKind),
+  Preact (HireLoop), vanilla TypeScript (Stockroom), all on Vite 7 with self-hosted fonts. That is
+  **five** frontend stacks across six apps — React 19 is used twice.
+- **Hookboard receiver** — zero-dependency Node 24 (`node:http`, `node:crypto`) with raw-body HMAC
+  verification, `timingSafeEqual`, dedupe/`seenCount` and the same-origin demo BFF.
+- **Tests** — Playwright specs under each original app's `tests/`; the 19 Dec build ran 17/17 green
+  ([`docs/LEAD-VERIFICATION.md`](docs/LEAD-VERIFICATION.md)). Hookboard adds a Node receiver test
+  suite (`node --test receiver/*.test.mjs`, **21/21**), typecheck/build and a **33/33** local
+  browser smoke — see [`hookboard/README.md`](hookboard/README.md).
 
 The December 2026 relaunch moved all apps off the old `@flxbl-dev/*` scope to `@sarbu89/*`, adapted
 to the 0.7.0 client (`edges` optional, `count` instead of `totalCount`, fetch binding fixed upstream),
 canonicalised links to `getflxbl.com` / `app.getflxbl.com` / `api.getflxbl.com`
 (`showcase.getflxbl.com` for the hub) and added the gallery + deploy path. Details in
-[`docs/relaunch-2026-12-24.md`](docs/relaunch-2026-12-24.md).
+[`docs/relaunch-2026-12-24.md`](docs/relaunch-2026-12-24.md). Hookboard and its live demo were added
+in the phase-6 patch on 24 Dec 2026.
 
 ## Deploy
 
@@ -158,15 +262,22 @@ robots/sitemap and the local `serve-gallery.mjs`) go to `/opt/flxbl/showcase`, w
 (`a+rX`). Exact commands, rollback and post-deploy checks are in
 [`deploy/README.md`](deploy/README.md) §0.
 
-**Not deployed yet (owner-gated):** the three app subpaths `/relaydesk/`, `/fieldledger/`,
-`/stockroom/` and the same-origin `/api/*` proxy. They need a public FLXBL API seeded with the demo
-tenants, a demo-data/reset policy and licence confirmation — see [`deploy/README.md`](deploy/README.md)
-§2. The same runbook also covers the Caddy + compose bundle for hosting the three apps on one
-origin (`build-apps.sh`, `configure-gallery.mjs`, `smoke.sh`), should that be approved later.
+**Hookboard live (24 Dec 2026):** the public-demo build is at
+<https://showcase.getflxbl.com/hookboard/>, served from `/opt/flxbl/showcase/hookboard/`; its
+receiver/BFF runs as `flxbl-hookboard-receiver` on the VPS internal network. The Caddy
+routing, receiver container, secrets and demo-tenant provisioning live in the platform deploy
+runbook (`flxbl-monolith`'s `deploy/Caddyfile.site`, `deploy/docker-compose.site.yml` and
+`deploy/README.md`), not in this repo's `deploy/` bundle.
+
+**Not deployed yet (owner-gated):** the three original app subpaths `/relaydesk/`,
+`/fieldledger/`, `/stockroom/` and the same-origin `/api/*` proxy. They need a public FLXBL API
+seeded with the demo tenants, a demo-data/reset policy and licence confirmation — see
+[`deploy/README.md`](deploy/README.md) §2. The same runbook also covers the Caddy + compose bundle
+for hosting those three apps on one origin (`build-apps.sh`, `configure-gallery.mjs`, `smoke.sh`),
+should that be approved later. ShiftKind and HireLoop remain repo-only.
 
 **Push order:** fast-forward `main` to the relaunch commit before (or together with) deploying the
-gallery, so the public repo matches the live hub. (The "Verify" links already resolve on the old
-`main`; what changes on `main` is the README and `gallery/`.)
+gallery, so the public repo matches the live hub.
 
 ## Repository map
 
@@ -174,12 +285,13 @@ gallery, so the public repo matches the live hub. (The "Verify" links already re
 README.md                     ← you are here
 gallery/                      ← public hub (static, self-contained, no build step)
   index.html styles.css gallery.js gallery.config.js
-  shots/                      ← screenshots captured 24 Dec 2026 (1440×1000) + og-cover.png
+  shots/                      ← 16 screenshots (11 for the three original deep dives + 5 Hookboard live captures) + og-cover.png
   fonts/                      ← self-hosted Instrument Serif, Inter Tight, JetBrains Mono (OFL)
   serve-gallery.mjs           ← zero-dependency local server (:5180)
+hookboard/                    ← live Hookboard: React 19 demo console + zero-dependency Node 24 receiver/BFF
 deploy/                       ← static-hub deploy steps + owner-gated app-hosting bundle
-relaydesk/ fieldledger/ stockroom/   ← the three featured apps
-shiftkind/ hireloop/          ← two more apps in the repo (platform gallery, not in the hub)
+relaydesk/ fieldledger/ stockroom/   ← three original deep-dive apps
+shiftkind/ hireloop/          ← two more apps in the repo (platform gallery, not hub deep dives)
 _shared/                      ← provisioning, token seeding, portfolio audit
 docs/                         ← build + audit records (historical, Dec 2026) and relaunch notes
 LICENSE                       ← MIT (code in this repository; demo data is fictional)
@@ -194,6 +306,11 @@ LICENSE                       ← MIT (code in this repository; demo data is fic
 - [`docs/LEAD-VERIFICATION.md`](docs/LEAD-VERIFICATION.md) — build / E2E / audit evidence.
 - [`docs/relaunch-2026-12-24.md`](docs/relaunch-2026-12-24.md) — 24 Dec 2026 relaunch: scope
   migration, gallery, fresh screenshots, privacy scan, deploy dry-run.
+- [`docs/audit-evidence.json`](docs/audit-evidence.json) — per-tenant schema version, record counts
+  and cross-tenant isolation checks for the **five original** two-tenant apps (5 projects, 10
+  tenants, 30 checks). Hookboard is a single-schema, single-tenant live demo and is not in it.
+- [`hookboard/README.md`](hookboard/README.md) — Hookboard's receiver contract, schema, tests,
+  local runbook and honest limits.
 
 The audit found real issues — kept in the repo on purpose, as the build record. If you are
 evaluating FLXBL, read the report and ask what the hardening sprint has closed; this repo is a

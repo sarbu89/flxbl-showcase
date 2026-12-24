@@ -4,20 +4,28 @@
  * Read by gallery.js before it wires up the "open demo" links. Edit this file
  * (or run `node deploy/configure-gallery.mjs`) at deploy time.
  *
- *   demoBaseUrl   Public base URL where the built apps are hosted, each at
+ *   liveDemoUrls  Explicit per-app live demo URLs. Only Hookboard is live today:
+ *                 the public-demo build at /hookboard/. The other apps stay
+ *                 source-only until their public demo is approved, so this is
+ *                 the only live switch and `demosLive` stays false.
+ *   demoBaseUrl   Public base URL where ALL built apps are hosted, each at
  *                 `<demoBaseUrl>/<slug>/` — e.g. "https://showcase.getflxbl.com".
- *                 Leave empty until the owner approves public demo hosting.
+ *                 Leave empty: only Hookboard has an explicit live URL.
  *                 In deploy: `node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live`
- *   demosLive     True only when the demo URLs are actually deployed and reachable.
+ *   demosLive     True only when every `<demoBaseUrl>/<slug>/` URL is actually
+ *                 deployed and reachable. Stays false for the phase-6 release.
  *   localDemoUrls Fallback when the gallery is opened from localhost and no
- *                 public base URL is configured (the Vite dev servers).
+ *                 explicit/live URL exists (the Vite dev servers).
  *
- * No live URL configured anywhere? The cards stay honest ("Live demo · launching
- * soon") and link to the public source — the page never renders a dead demo link.
+ * No live URL for an app? Its card stays honest ("Live demo · not public yet")
+ * and links to the public source — the page never renders a dead demo link.
  */
 window.FLXBL_GALLERY_CONFIG = {
   demoBaseUrl: '',
   demosLive: false,
+  liveDemoUrls: {
+    hookboard: 'https://showcase.getflxbl.com/hookboard/',
+  },
   localDemoUrls: {
     relaydesk: 'http://localhost:5181/',
     fieldledger: 'http://localhost:5182/',

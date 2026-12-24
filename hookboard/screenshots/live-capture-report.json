@@ -1,0 +1,240 @@
+{
+  "capturedAt": "2026-12-24T22:39:22.929Z",
+  "base": "https://showcase.getflxbl.com/hookboard/",
+  "screenshots": [
+    {
+      "file": "hookboard-feed.png",
+      "viewport": "1440x1000",
+      "at": "top: hero + send card + honest label + newest row"
+    },
+    {
+      "file": "hookboard-event.png",
+      "viewport": "1440x1000",
+      "at": "board: feed rows + selected event detail (sanitised payload)"
+    },
+    {
+      "file": "hookboard-send-event.png",
+      "viewport": "1440x1000",
+      "at": "top: Send demo event delivered + new entity.created at top of feed"
+    },
+    {
+      "file": "hookboard-ratelimit.png",
+      "viewport": "1440x1000",
+      "at": "top: 429 rate-limited state with Retry-After countdown"
+    },
+    {
+      "file": "hookboard-mobile.png",
+      "viewport": "390x844",
+      "at": "mobile: honest label + feed rows"
+    }
+  ],
+  "checks": [
+    {
+      "name": "live /hookboard/ returns 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "page is the demo build (data-mode=demo)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "honest live label: non-Sandbox shared-VPS demo, not Dedicated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sandbox webhooks-off wording",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no local setup panel in the live build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no login/password inputs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "health pill is Live",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seeded feed is rendered (>= 5 events)",
+      "ok": true,
+      "detail": "23 rows"
+    },
+    {
+      "name": "feed includes real entity.created + seeded variety",
+      "ok": true,
+      "detail": "entity.created | entity.created | entity.created"
+    },
+    {
+      "name": "feed screenshot 1440×1000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "event detail shows sanitised payload + 64-hex body SHA-256 + HMAC note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "event detail shows occurredAt / receivedAt / seenCount",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detail payload contains a fictional Order reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Send demo event returned 202 and a new entity.created Event appeared after real delivery",
+      "ok": true,
+      "detail": "rows 23 → 24"
+    },
+    {
+      "name": "new Event is selected and the delivery state is shown",
+      "ok": true,
+      "detail": "Delivered — ORD-261224-B7E9 arrived as a signed event (7ee211ac-5d6…09be)."
+    },
+    {
+      "name": "delivered reference appears in the new event row",
+      "ok": true,
+      "detail": "ORD-261224-B7E9"
+    },
+    {
+      "name": "rate limit hit: 429 + Retry-After rendered in the UI",
+      "ok": true,
+      "detail": "429 · Rate limited. You are sending demo events too quickly. Try again in 4s. Retry-After: 3s"
+    },
+    {
+      "name": "button shows the cooldown countdown",
+      "ok": true,
+      "detail": "RATE LIMITED — RETRY IN 4S"
+    },
+    {
+      "name": "all browser requests are same-origin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero /api control-plane calls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all requests stay under /hookboard/ public surface",
+      "ok": true,
+      "detail": "/hookboard/ /hookboard/assets/index-rl2cgjQ5.js /hookboard/assets/index-Djzq9VON.css /hookboard/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2 /hookboard/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2 /hookboard/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2 /hookboard/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2 /hookboard/api/demo/feed /hookboard/api/demo/health /hookboard/api/demo/event"
+    },
+    {
+      "name": "no Authorization / Cookie header sent by the browser",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localStorage / sessionStorage / cookies empty",
+      "ok": true,
+      "detail": "{\"ls\":0,\"ss\":0,\"cookies\":\"\"}"
+    },
+    {
+      "name": "page HTML has no JWT / API key shapes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JS bundle has no JWT / API key / HOOKBOARD_API_KEY= assignment",
+      "ok": true,
+      "detail": "1 script(s), 247 KiB"
+    },
+    {
+      "name": "no horizontal overflow at 1440",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "no console errors before the intentional 429",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exactly one expected 429 resource console log recorded during the deliberate burst",
+      "ok": true,
+      "detail": "expected=1 burst=1"
+    },
+    {
+      "name": "no other console errors (only the expected burst 429 resource log is allowed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390 loads 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 390",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile shows the honest live label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile feed rows visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors (mobile)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors (mobile)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "send": {
+    "delivered": true,
+    "reference": "ORD-261224-B7E9",
+    "newEventId": "7ee211ac-5d6f-4581-8156-ff76074509be",
+    "rowsBefore": 23,
+    "rowsAfter": 24
+  },
+  "rateLimit": {
+    "status": 429,
+    "text": "429 · Rate limited. You are sending demo events too quickly. Try again in 4s. Retry-After: 3s",
+    "button": "RATE LIMITED — RETRY IN 4S"
+  },
+  "console": {
+    "raw": [
+      "Failed to load resource: the server responded with a status of 429 ()"
+    ],
+    "beforeBurst": 0,
+    "burst": 1,
+    "expected429": 1,
+    "unexpected": 0
+  },
+  "feed": {
+    "initialRows": 23,
+    "finalRows": 25
+  },
+  "passed": 36,
+  "total": 36
+}

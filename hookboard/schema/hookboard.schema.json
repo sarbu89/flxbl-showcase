@@ -1,0 +1,107 @@
+{
+  "name": "Hookboard",
+  "version": "1.0.0",
+  "description": "Single-schema webhook inbox demo: fictional orders whose lifecycle emits signed FLXBL webhook deliveries, received and verified by the Hookboard receiver into an Event ledger.",
+  "entities": [
+    {
+      "name": "Order",
+      "description": "A fictional source order. Creating one emits entity.created; stage changes emit entity.updated; deletes emit entity.deleted.",
+      "fields": [
+        {
+          "name": "reference",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Human-readable order reference, e.g. ORD-1224-7F3A"
+        },
+        {
+          "name": "customer",
+          "type": "STRING",
+          "required": true,
+          "description": "Fictional customer name"
+        },
+        {
+          "name": "amount",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Order amount in currency units"
+        },
+        {
+          "name": "stage",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": ["draft", "confirmed", "fulfilled", "cancelled"],
+          "description": "Current order stage"
+        }
+      ]
+    },
+    {
+      "name": "Event",
+      "description": "A webhook delivery accepted by the Hookboard receiver only after raw-body HMAC verification. eventId is the dedupe key; seenCount increments on redelivery.",
+      "fields": [
+        {
+          "name": "eventId",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Idempotency key from the signed payload (also sent as X-Event-Id)"
+        },
+        {
+          "name": "eventType",
+          "type": "STRING",
+          "required": true,
+          "description": "e.g. entity.created, entity.updated, entity.deleted, webhook.test"
+        },
+        {
+          "name": "entityName",
+          "type": "STRING",
+          "required": true,
+          "description": "Entity that changed (Order), or '' for test events"
+        },
+        {
+          "name": "entityId",
+          "type": "STRING",
+          "required": false,
+          "description": "Record id the event refers to"
+        },
+        {
+          "name": "occurredAt",
+          "type": "DATETIME",
+          "required": true,
+          "description": "Payload timestamp: when FLXBL emitted the event"
+        },
+        {
+          "name": "receivedAt",
+          "type": "DATETIME",
+          "required": true,
+          "description": "When the receiver accepted the delivery"
+        },
+        {
+          "name": "bodySha256",
+          "type": "STRING",
+          "required": true,
+          "description": "SHA-256 of the exact raw request body bytes that were verified"
+        },
+        {
+          "name": "payload",
+          "type": "JSON",
+          "required": true,
+          "description": "Sanitised event payload (documented fields only; no headers or secrets)"
+        },
+        {
+          "name": "source",
+          "type": "ENUM",
+          "required": true,
+          "enumValues": ["event", "test", "replay"],
+          "description": "How the event reached the receiver"
+        },
+        {
+          "name": "seenCount",
+          "type": "NUMBER",
+          "required": true,
+          "description": "Verified deliveries observed for this eventId (1 = first)"
+        }
+      ]
+    }
+  ]
+}

@@ -60,7 +60,14 @@ they work without the font installed.
 | `flxbl-site/src/assets/brand/` | all 8 SVGs (marks + lockups + app icon) + `flxbl-wordmark.path.txt` |
 | `flxbl-showcase/gallery/` | `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` |
 | `flxbl-showcase/gallery/brand/` | all 8 SVGs (header uses `favicon.svg`; footer uses `brand/flxbl-mark-paper.svg`) |
-| `flxbl-showcase/gallery/shots/og-cover.png` | `dist/og/flxbl-showcase-og-1200x630.png` |
+| `flxbl-showcase/gallery/shots/og-cover.png` | `dist/og/flxbl-showcase-og-1200x630.png` — see the phase-6 note below: re-rendered on 24 Dec 2026 as the four-product cover |
+
+**Phase-6 OG cover note (24 Dec 2026):** `gallery/shots/og-cover.png` is the one file here that is
+no longer byte-identical to the phase-2 brand dist. It was re-rendered from the same 1200×630
+social-card template with the four-product copy — “Four working products. One schema each.” ·
+RelayDesk · FieldLedger · Stockroom · Hookboard — by `phase6/qa/hub/make-og-cover.mjs`, because the
+hub's hero is now “Four products.” and the old three-product card no longer matched. Every other
+synced brand asset above still matches the canonical tri-node kit.
 
 Hand-synced declarations (not overwritten by the generator): landing
 `public/manifest.webmanifest` and `src/components/Seo.astro` icon links; showcase

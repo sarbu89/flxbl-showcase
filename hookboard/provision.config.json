@@ -1,0 +1,23 @@
+{
+  "project": "hookboard",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema/hookboard.schema.json",
+  "apiKeyScopes": [
+    "entity:Order:read",
+    "entity:Order:create",
+    "entity:Event:read",
+    "entity:Event:create",
+    "entity:Event:update"
+  ],
+  "tenants": [
+    {
+      "key": "demo",
+      "label": "Hookboard Demo",
+      "tenantName": "Hookboard Demo",
+      "email": "hookboard.demo@example.com",
+      "fullName": "Hookboard Demo"
+    }
+  ]
+}
