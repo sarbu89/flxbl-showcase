@@ -1,13 +1,18 @@
 # FLXBL Showcase
 
-**Three working products built on FLXBL — one schema each, two isolated workspaces apiece, and a
-real additive migration from schema v1.0.0 to v1.1.0.** Real UIs on real generated APIs: no mocked
-records, no hard-coded statistics, no hand-written endpoints.
+**Five real products built on FLXBL — and one public hub for them.**
 
-The public front door is the **gallery** in [`gallery/`](gallery/) — locally at
-<http://localhost:5180/>. The canonical public URL is `https://showcase.getflxbl.com/` once the
-owner approves demo hosting (see [`deploy/README.md`](deploy/README.md)); **nothing is deployed or
-pushed from this repo without approval.**
+The public hub is **[showcase.getflxbl.com](https://showcase.getflxbl.com/)**, built from the static
+gallery in [`gallery/`](gallery/): a full case book on RelayDesk, FieldLedger and Stockroom, plus a
+build archive for three earlier FLXBL org demos. The marketing **platform gallery** at
+[getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all five showcase apps — including
+ShiftKind and HireLoop — with screenshots and stack notes.
+
+> **Live-demo status (24 Dec 2026).** The hub itself is public. The apps' live demo subpaths
+> (`/relaydesk/`, `/fieldledger/`, `/stockroom/`) and their demo workspaces are **not public yet**:
+> they need a public FLXBL API seeded with the demo tenants (owner-gated; see
+> [`deploy/README.md`](deploy/README.md)). Until then, the source, screenshots and audit evidence
+> here are the tour.
 
 | App | What it is | Frontend | Workspaces | Schema |
 |---|---|---|---|---|
@@ -41,37 +46,81 @@ Per-app READMEs have migration IDs, processed-node counts and schema tables:
 cross-tenant record-id checks in the December build audit returned 404. Machine-readable evidence:
 [`docs/audit-evidence.json`](docs/audit-evidence.json).
 
+## Build archive — earlier demos
+
+Three earlier demos from the `flxbl-dev` GitHub org explored other shapes on the same graph core.
+They are **not** part of the current showcase and none is a working live demo today — the hub links
+only their source, with no dead demo buttons.
+
+| Repo | What it is | Live status (24 Dec 2026) | Licence |
+|---|---|---|---|
+| [6 Degrees of Kevin Bacon](https://github.com/flxbl-dev/6-degrees-of-bacon) | Movie-discovery graph demo — bi-directional BFS over FLXBL GraphQL + REST · Next.js 16 | **Stale deployment.** The old Vercel URL serves a cached home page; its data route returns 500 and film pages return 404 | No `LICENSE` file; README says MIT |
+| [Kickass CMS](https://github.com/flxbl-dev/kickass-cms) | Content management with an admin desk (content, pages, authors, categories, media) and a public blog · Next.js 16 + pnpm | **Deployment offline.** The old Vercel URL returns 404 | No `LICENSE` file; README says MIT |
+| [BrainLinks](https://github.com/flxbl-dev/brainlinks) | AI knowledge base — Ollama embeddings + concept extraction over a vector/graph FLXBL backend · Next.js 16 | **No live deployment found.** Needs local Ollama (`qwen3-embedding:8b`, `qwen3:8b`) plus a FLXBL tenant | No `LICENSE` file; README says MIT, `package.json` says ISC |
+| [AMG](https://github.com/flxbl-dev/amg) | **Tooling, not a demo** — Agent Memory Graph CLI for existing repositories | Published CLI (`@flxbl-dev/amg@0.1.3`); not a showcase app | MIT (`LICENSE`) |
+
+All three demos predate the 24 Dec 2026 relaunch: they default to a retired API host, pin the old
+package scope, and BrainLinks still documents the retired MCP workflow. To try one, point its env
+at your own FLXBL API, reinstall against the current packages, and follow that repo's README (6
+Degrees also needs a TMDB API key for seeding; BrainLinks needs Ollama and the two qwen3 models).
+The hub's build archive carries the same status and licence notes.
+
+**What was checked (24 Dec 2026):** all three typecheck. Kickass CMS passes 224/224 unit tests;
+BrainLinks passes 61/61 unit tests and builds with a dummy API key. 6 Degrees and Kickass CMS
+production builds need a seeded FLXBL workspace (Kickass lint also has 24 pre-existing errors),
+and none of the three was exercised end to end against a live workspace.
+
 ## Also in the repo
 
-Two more complete apps from the same build, not part of the public demo deploy:
+Two more complete apps from the same build, featured in the platform gallery but not in this hub's
+three case studies or the public demo deploy:
 
 - **ShiftKind** — volunteer & program coordination · Vue 3 · [`shiftkind/`](shiftkind/README.md)
 - **HireLoop** — recruitment / applicant tracking · Preact · [`hireloop/`](hireloop/README.md)
 
 ## Run it locally
 
-You need the FLXBL stack running (API on `:3001`, admin UI on `:5173`, Postgres/Neo4j/Redis data
-services) with the demo tenants provisioned. Use Node 24. The dev ports are fixed
-(`strictPort`) and each app's Vite server proxies `/api` to `http://localhost:3001`.
+### The hub
 
 ```bash
-# 1. Start the three featured apps (each has its own lockfile + node_modules)
-cd relaydesk   && npm install && npm run dev      # http://localhost:5181
-cd fieldledger && npm install && npm run dev      # http://localhost:5182
-cd stockroom   && npm install && npm run dev      # http://localhost:5185
-
-# 2. Serve the gallery / hub
 node gallery/serve-gallery.mjs                    # http://localhost:5180
 ```
 
-Open <http://localhost:5180/>, pick an app and use its one-click demo workspace card. Demo password
-for every workspace account: `DemoPass2026!` (also listed on each sign-in screen). All data is
-fictional; the workspaces are writable, so don't enter real data.
+The hub is plain static HTML/CSS/JS with self-hosted fonts — no build step, no dependencies, no
+network calls. On `localhost` the demo buttons fall back to the Vite dev ports; on any other host
+they stay hidden until `gallery/gallery.config.js` is configured for a live deployment (`node
+deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live`).
 
-Each app can also be built and type-checked on its own:
+### The apps
+
+Each app is a Vite frontend that calls `/api/v1/...` on its own origin; the dev server proxies
+`/api` to `http://localhost:3001` (see `<app>/vite.config.ts`). FLXBL is a managed platform — the
+apps were built against the internal FLXBL dev stack (API `:3001`, admin `:5173`, MailDev `:1080`),
+which is not public. To run them against an instance you can access:
+
+1. Request a sandbox invite at <https://getflxbl.com/> (invite-only beta).
+2. Point the app's Vite `/api` proxy at your FLXBL API.
+3. Provision the two demo tenants from `<app>/schema.json` with `_shared/provision.mjs` — set
+   `instanceUrl` in `<app>/provision.config.json`; the helper polls `maildevUrl` for activation
+   codes, so on a hosted instance use the code from the inbox instead
+   ([`_shared/README.md`](_shared/README.md)).
+4. Seed the app with its `seed.mjs`, then run the dev server.
 
 ```bash
-cd relaydesk   && npm run typecheck && npm run build     # svelte-check
+# run from the repo root, after the tenants are provisioned
+cd relaydesk   && npm install && npm run dev      # http://localhost:5181
+cd fieldledger && npm install && npm run dev      # http://localhost:5182
+cd stockroom   && npm install && npm run dev      # http://localhost:5185
+```
+
+Once a workspace is provisioned its sign-in screen lists both accounts as one-click cards; the
+demo password is `DemoPass2026!`. All data is fictional; the workspaces are writable, so don't
+enter real data.
+
+Each app can also be type-checked and built on its own (re-verified 24 Dec 2026):
+
+```bash
+cd relaydesk   && npm run typecheck && npm run build     # svelte-check: 0 errors, 0 warnings
 cd fieldledger && npm run typecheck && npm run build     # tsc --noEmit
 cd stockroom   && npm run typecheck && npm run build     # tsc --noEmit
 cd shiftkind   && npm run typecheck && npm run build     # vue-tsc --noEmit
@@ -79,8 +128,8 @@ cd hireloop    && npm run typecheck && npm run build     # tsc --noEmit
 ```
 
 Seeding a fresh instance: `_shared/provision.mjs` + each app's `provision.config.json` and `seed.mjs`
-(see [`_shared/README.md`](_shared/README.md)); the existing demo tenants on the local stack were
-already provisioned and migrated.
+(see [`_shared/README.md`](_shared/README.md)); the demo tenants used for the screenshots live on
+the internal dev stack and are not exposed publicly.
 
 ## Tooling and stack
 
@@ -96,45 +145,44 @@ already provisioned and migrated.
 The December 2026 relaunch moved all apps off the old `@flxbl-dev/*` scope to `@sarbu89/*`, adapted
 to the 0.7.0 client (`edges` optional, `count` instead of `totalCount`, fetch binding fixed upstream),
 canonicalised links to `getflxbl.com` / `app.getflxbl.com` / `api.getflxbl.com`
-(`showcase.getflxbl.com` for demos) and added the gallery + deploy path. Details in
+(`showcase.getflxbl.com` for the hub) and added the gallery + deploy path. Details in
 [`docs/relaunch-2026-12-24.md`](docs/relaunch-2026-12-24.md).
 
-## Deploy (owner-gated)
+## Deploy
 
-The deploy bundle lives in [`deploy/`](deploy/README.md): one Caddy container serving the gallery at
-`/`, the three built apps at `/relaydesk/`, `/fieldledger/`, `/stockroom/`, and a same-origin
-`/api/*` proxy to the FLXBL API (`FLXBL_API_UPSTREAM`, default `https://api.getflxbl.com`).
+**Live today:** the static hub is served at <https://showcase.getflxbl.com> from
+`/opt/flxbl/showcase` on the FLXBL VPS (Caddy `Caddyfile.site` + the `showcase` mount in
+`docker-compose.site.yml`). A hub update is a static copy — no container rebuild and no restart:
+the contents of [`gallery/`](gallery/) (HTML, CSS, JS, config, icons, brand marks, fonts, shots,
+robots/sitemap and the local `serve-gallery.mjs`) go to `/opt/flxbl/showcase`, world-readable
+(`a+rX`). Exact commands, rollback and post-deploy checks are in
+[`deploy/README.md`](deploy/README.md) §0.
 
-```bash
-bash deploy/build-apps.sh --install
-node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live
-cp deploy/.env.example deploy/.env      # edit, then:
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
-BASE_URL=https://showcase.getflxbl.com bash deploy/smoke.sh
-```
+**Not deployed yet (owner-gated):** the three app subpaths `/relaydesk/`, `/fieldledger/`,
+`/stockroom/` and the same-origin `/api/*` proxy. They need a public FLXBL API seeded with the demo
+tenants, a demo-data/reset policy and licence confirmation — see [`deploy/README.md`](deploy/README.md)
+§2. The same runbook also covers the Caddy + compose bundle for hosting the three apps on one
+origin (`build-apps.sh`, `configure-gallery.mjs`, `smoke.sh`), should that be approved later.
 
-**Owner-gated before any public deploy:** DNS for `showcase.getflxbl.com`; a public API upstream
-seeded with the demo tenants (the current ten tenants live on the local dev stack — never expose
-that stack or its audit data); approval to host; demo-data/reset policy; confirmation of the MIT
-licence for the showcase code. The full checklist, risks and the locally verified dry-run (Caddy
-on `:5191`, 13/13 smoke checks, Playwright sign-in through the proxy) are in
-[`deploy/README.md`](deploy/README.md).
+**Push order:** fast-forward `main` to the relaunch commit before (or together with) deploying the
+gallery, so the public repo matches the live hub. (The "Verify" links already resolve on the old
+`main`; what changes on `main` is the README and `gallery/`.)
 
 ## Repository map
 
 ```
-README.md                     ← you are here (showcase front page)
-gallery/                      ← public gallery / hub (static, self-contained, no build step)
+README.md                     ← you are here
+gallery/                      ← public hub (static, self-contained, no build step)
   index.html styles.css gallery.js gallery.config.js
-  shots/                      ← screenshots captured 24 Dec 2026 (1440×1000)
-  fonts/                      ← self-hosted Instrument Serif, Inter Tight, JetBrains Mono
+  shots/                      ← screenshots captured 24 Dec 2026 (1440×1000) + og-cover.png
+  fonts/                      ← self-hosted Instrument Serif, Inter Tight, JetBrains Mono (OFL)
   serve-gallery.mjs           ← zero-dependency local server (:5180)
-deploy/                       ← owner-gated deploy bundle: Caddyfile, compose, build/smoke/configure
+deploy/                       ← static-hub deploy steps + owner-gated app-hosting bundle
 relaydesk/ fieldledger/ stockroom/   ← the three featured apps
-shiftkind/ hireloop/          ← two more apps in the repo (not in the public demo)
+shiftkind/ hireloop/          ← two more apps in the repo (platform gallery, not in the hub)
 _shared/                      ← provisioning, token seeding, portfolio audit
 docs/                         ← build + audit records (historical, Dec 2026) and relaunch notes
-LICENSE                       ← MIT (code in this repo; demo data is fictional)
+LICENSE                       ← MIT (code in this repository; demo data is fictional)
 ```
 
 ## Docs & the build audit
@@ -154,5 +202,7 @@ showcase, not a customer logo wall.
 ## License
 
 Code in this repository is MIT — see [`LICENSE`](LICENSE). Demo data is fictional. FLXBL itself
-(server source) is private; the CLI and TypeScript SDK are MIT on npm. Questions:
-`hello@getflxbl.com` or <https://getflxbl.com>.
+(server source) is private; the CLI and TypeScript SDK are MIT on npm. The earlier `flxbl-dev`
+demos listed in the build archive are separate repositories and are **not** covered by this
+licence — only AMG ships a `LICENSE` file. Questions: `hello@getflxbl.com` or
+<https://getflxbl.com>.

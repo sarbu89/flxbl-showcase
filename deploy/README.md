@@ -1,10 +1,116 @@
-# Showcase deploy runbook — gallery + three live apps
+# Showcase deploy runbook — static hub + (owner-gated) three live apps
 
-**Status: prepared and dry-run locally; public deploy is owner-gated. Nothing in this directory
-has been pushed, deployed or published.** DNS, the public API upstream with seeded demo tenants,
-and the go-ahead to host are owner decisions (see §7).
+**Live today (24 Dec 2026):** the static hub at <https://showcase.getflxbl.com>, served by the
+main-site Caddy (`/opt/flxbl/Caddyfile.site`, mounted in `/opt/flxbl/docker-compose.site.yml`) from
+`/opt/flxbl/showcase` on the FLXBL VPS. It is the contents of `gallery/` only — see §0.
 
-## 1. What gets served
+**Not deployed:** the three app subpaths `/relaydesk/`, `/fieldledger/`, `/stockroom/` and the
+`/api/*` proxy. Those stay owner-gated: they need a public FLXBL API seeded with the demo tenants,
+a demo-data policy and licence confirmation. §1–§8 cover that app-hosting path — prepared and
+dry-run locally, not live.
+
+## 0. Deploy the static hub (current production path)
+
+### What goes where
+
+Every file in `gallery/` is copied flat into `/opt/flxbl/showcase/` (40 files, ~3.1 MB):
+
+| Path under `/opt/flxbl/showcase/` | What |
+|---|---|
+| `index.html`, `styles.css`, `gallery.js`, `gallery.config.js` | the hub + runtime config — keep the git defaults (`demoBaseUrl: ''`, `demosLive: false`) while the apps are not live |
+| `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `manifest.webmanifest` | icons + manifest |
+| `brand/` | canonical tri-node SVGs + source notes (the footer uses `brand/flxbl-mark-paper.svg`) |
+| `fonts/` | 4 self-hosted woff2 files — Instrument Serif, Inter Tight, JetBrains Mono (OFL) |
+| `shots/` | 11 app/admin screenshots + `og-cover.png` (1200×630) |
+| `robots.txt`, `sitemap.xml`, `serve-gallery.mjs` | crawler files + the zero-dependency local server |
+
+Do **not** copy `.DS_Store`, AppleDouble `._*` files (an earlier copy left 44 of them in
+`/opt/flxbl/showcase`) or `node_modules`.
+
+The Caddy mount is a bind mount of the host directory (`./showcase:/srv/showcase:ro` in
+`docker-compose.site.yml`). Update it **in place** — clear the directory's contents and copy the
+new tree into it. Do not `mv` a new directory over it: the container would keep serving the old
+inode. No Caddy reload or container restart is needed — `file_server` reads the directory on every
+request.
+
+### 0.1 Preconditions
+
+- Owner go for the public hub deploy, and **`main` fast-forwarded** to the hub commit so the public
+  repo matches the deployed hub (the `Verify` links target `blob/main/...`; they already resolve on
+  the old `main`, but the README and `gallery/` there are the old versions).
+- Clean `git status` on the reviewed hub commit; phase-3 hub QA green (desktop 1440 + mobile 390,
+  links, axe, metadata; see the phase-3 handoff).
+
+### 0.2 Build the artifact (workstation)
+
+```bash
+cd ~/Developer/flxbl-showcase
+git status --short                       # clean; hub commit checked out
+tar -C gallery --exclude='._*' --exclude='.DS_Store' --exclude='node_modules' \
+  -czf /tmp/flxbl-showcase-hub.tgz .
+shasum -a 256 /tmp/flxbl-showcase-hub.tgz | tee /tmp/flxbl-showcase-hub.tgz.sha256
+tar -tzf /tmp/flxbl-showcase-hub.tgz | wc -l      # 44 entries (40 files, `.` + 3 dirs)
+```
+
+### 0.3 Backup the live directory, upload, verify the checksum
+
+```bash
+ssh root@<vps> 'tar -C /opt/flxbl -czf /root/flxbl-showcase-backup-$(date +%Y%m%d-%H%M%S).tgz showcase \
+  && ls -la /root/flxbl-showcase-backup-*.tgz | tail -1'
+scp /tmp/flxbl-showcase-hub.tgz root@<vps>:/tmp/flxbl-showcase-hub.tgz
+ssh root@<vps> 'sha256sum /tmp/flxbl-showcase-hub.tgz'   # must equal the local sha256
+```
+
+### 0.4 Replace in place, fix modes, verify
+
+```bash
+ssh root@<vps> '
+set -euo pipefail
+STAGE=$(mktemp -d /opt/flxbl/showcase.stage.XXXXXX)
+tar -xzf /tmp/flxbl-showcase-hub.tgz -C "$STAGE"
+find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+cp -a "$STAGE"/. /opt/flxbl/showcase/
+rm -rf "$STAGE"
+find /opt/flxbl/showcase \( -name "._*" -o -name ".DS_Store" \) -delete
+chown -R root:root /opt/flxbl/showcase
+chmod -R a+rX /opt/flxbl/showcase
+ls -la /opt/flxbl/showcase | head
+'
+```
+
+```bash
+# no restart needed — Caddy serves the new files immediately
+curl -fsS https://showcase.getflxbl.com/ | grep -c 'class="archive-card"'   # 3
+curl -fsS https://showcase.getflxbl.com/ | grep -q 'Build archive'         # new copy is live
+curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/styles.css?v=20261224b
+curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/shots/og-cover.png
+```
+
+Then run the browser/link QA against <https://showcase.getflxbl.com/> (desktop + mobile) and spot
+check the archive + platform-gallery links from the public internet. `/shots/*` and `/fonts/*` are
+cached `immutable` for a year and are unchanged in this release; if a shot or font ever changes,
+give it a new filename. HTML/CSS/JS references carry `?v=20261224b` on `styles.css`, `gallery.js`
+and `gallery.config.js` to bust browser caches after this release.
+
+### 0.5 Rollback (in place)
+
+```bash
+ssh root@<vps> '
+set -euo pipefail
+STAGE=$(mktemp -d /opt/flxbl/showcase.rollback.XXXXXX)
+tar -xzf /root/flxbl-showcase-backup-<timestamp>.tgz -C "$STAGE" --strip-components=1
+find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+cp -a "$STAGE"/. /opt/flxbl/showcase/
+rm -rf "$STAGE"
+chown -R root:root /opt/flxbl/showcase && chmod -R a+rX /opt/flxbl/showcase
+'
+```
+
+The backup tarball holds the whole previous `showcase/` directory (path prefix `showcase/`), so
+`--strip-components=1` restores its contents in place. Rollback is another static copy; again, no
+container restart.
+
+## 1. What gets served (app-hosting bundle — not live)
 
 One host, `https://showcase.getflxbl.com` (canonical plan; the landing site expects this shape via
 `PUBLIC_SHOWCASE_DEMO_BASE_URL=https://showcase.getflxbl.com`):
@@ -27,10 +133,11 @@ Stockroom's "Showcase hub" link resolves to `/` in a production build and `:5180
 
 ShiftKind (Vue 3) and HireLoop (Preact) stay **repo-only** — not part of this public demo.
 
-## 2. Owner-gated prerequisites (not done)
+## 2. Owner-gated prerequisites for the app subpaths (not done)
 
-1. **DNS**: create `showcase.getflxbl.com` A/AAAA → the VPS running this compose file. Caddy needs
-   ports 80/443 reachable for ACME HTTP-01. No wildcard record is needed with subpaths.
+1. **DNS/TLS — done for the static hub.** `showcase.getflxbl.com` A/AAAA points at the VPS; the
+   main-site Caddy has a valid certificate and serves `/opt/flxbl/showcase` (see §0). The app
+   subpaths below would use the same host; no wildcard record is needed with subpaths.
 2. **A public FLXBL API that contains the demo tenants.** This is the real dependency: static
    hosting alone is not enough. The apps need their existing tenants on the instance behind
    `FLXBL_API_UPSTREAM` (canonical plan: `https://api.getflxbl.com`):
@@ -81,7 +188,7 @@ FieldLedger `dist/assets/index-BU14gu4r.js`, Stockroom `dist/assets/index-BMNdtu
 `gallery/gallery.config.js` is the single switch. Defaults in git: `demoBaseUrl: ''`,
 `demosLive: false` → on localhost the buttons say "Open local demo" and point at the Vite dev
 servers (`:5181/:5182/:5185`); on any other host without a live URL the cards say
-"Live demo · launching soon" and link to the source — never a dead demo link.
+"Live demo · not public yet" and link to the source — never a dead demo link.
 
 For a public deploy the owner runs, on the server (after DNS is live):
 
@@ -162,7 +269,7 @@ upstream (`api.getflxbl.com`) and its seeded demo tenants, shared-VPS capacity/b
 behaviour of a daily reset job. Smoke checks only that `/api` answers; **after go-live, sign in to
 each app once through the public URL** (the demo cards exercise the full dynamic API).
 
-## 7. Update / rollback
+## 7. Update / rollback (app-hosting path only — the static hub is §0)
 
 ```bash
 git pull
@@ -186,8 +293,8 @@ owned by this compose file.
 - **Rate limits**: the platform's per-IP login throttle and per-tenant request throttle still apply
   through the proxy; Caddy forwards the real client IP. Nothing extra is added here.
 - **No CDN/caching layer**: Caddy gzips; static files are served as-is. Fine for a launch showcase.
-- **5 apps in repo, 3 deployed**: ShiftKind + HireLoop links in the gallery point at their repo
-  folders and are labelled "not part of the public demo".
+- **5 apps in repo, 3 in the app-hosting bundle**: ShiftKind + HireLoop links in the gallery point
+  at their repo folders and are labelled "not part of the public demo".
 - **Screenshots**: gallery images were captured 24 Dec 2026 from the running local stack with demo
   tenants only (see `docs/relaunch-2026-12-24.md` for the privacy scan). If you reseed or restyle
   the apps, recapture and review.

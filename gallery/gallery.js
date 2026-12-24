@@ -4,7 +4,7 @@
  * 1. Resolves the three "open demo" links from gallery.config.js:
  *      - demoBaseUrl set  -> <demoBaseUrl>/<slug>/          ("Open live demo")
  *      - opened on localhost, no base -> local Vite servers ("Open local demo")
- *      - otherwise        -> no link is shown; the card keeps its "launching soon"
+ *      - otherwise        -> no link is shown; the card keeps its "not public yet"
  *                              state and the source link. Never a dead link.
  * 2. Reveals sections on scroll (skipped with prefers-reduced-motion / no IO).
  */
@@ -31,7 +31,11 @@
   var statusEl = document.querySelector('[data-demo-status]');
   if (statusEl) {
     statusEl.textContent =
-      state === 'live' ? 'Live demos · three apps' : state === 'local' ? 'Local preview · public hosting pending' : 'Public demo hosting pending';
+      state === 'live'
+        ? 'Live demos · three apps'
+        : state === 'local'
+          ? 'Local preview · live demos pending'
+          : 'Public gallery · live demos pending';
   }
 
   var links = document.querySelectorAll('[data-demo]');
@@ -54,12 +58,12 @@
         note.textContent =
           state === 'live'
             ? 'Opens in a new tab. Fictional demo data; the workspaces are writable — please don’t enter real data.'
-            : 'Running on the local FLXBL stack (backend :3001). Public demo hosting is owner-gated; the source is public now.';
+            : 'Running on the local FLXBL stack (API on :3001). Live demos are not public yet; the source and screenshots are.';
       }
     } else {
       link.hidden = true;
       if (pending) pending.hidden = false;
-      if (note) note.textContent = 'Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.';
+      if (note) note.textContent = 'Live demo links switch on when the public demo is approved. The source and screenshots are here now.';
     }
   });
 

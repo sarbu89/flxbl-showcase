@@ -9,7 +9,7 @@
  * "<demo-base-url>/<slug>/" (relaydesk → /relaydesk/, fieldledger → /fieldledger/,
  * stockroom → /stockroom/) — exactly the layout deploy/Caddyfile serves.
  * Without a demo base URL the gallery never renders a dead demo link: on localhost
- * it points at the Vite dev servers, anywhere else it shows "live demo · launching soon".
+ * it points at the Vite dev servers, anywhere else it shows "Live demo · not public yet".
  */
 import fs from 'node:fs';
 import path from 'node:path';

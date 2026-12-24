@@ -28,18 +28,18 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261224b" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="topbar">
+  <aside class="topbar" aria-label="Showcase edition and status">
     <div class="wrap topbar__inner">
       <span class="topbar__edition">FLXBL Showcase — December 2026</span>
-      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Public demo hosting pending</span></span>
+      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Public gallery · live demos pending</span></span>
     </div>
-  </div>
+  </aside>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
@@ -53,6 +53,7 @@
         <a href="#schema">Schema story</a>
         <a href="#how">Under the hood</a>
         <a href="#verify">Verify</a>
+        <a href="#archive">Build archive</a>
       </nav>
       <a class="header-cta" href="https://getflxbl.com" rel="noopener">getflxbl.com <span aria-hidden="true">↗</span></a>
     </div>
@@ -104,6 +105,7 @@
               <span class="edition__statv">10 / 10</span>
               <span>showcase workspaces were ACTIVE at schema v1.1.0 when re-verified on 24 Dec 2026.</span>
             </div>
+            <p class="edition__more"><a href="#archive">Build archive — three earlier demos <span aria-hidden="true">↓</span></a></p>
           </aside>
         </div>
 
@@ -125,7 +127,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__num">01</span>The apps</p>
           <h2 id="apps-title">Built with FLXBL, <em>end to end.</em></h2>
-          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and Playwright tests. Start with a one-click demo workspace — two tenants per app share the schema but never see each other&rsquo;s data.</p>
+          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and Playwright tests — two isolated workspaces per app share the schema but never each other&rsquo;s data. Live demo links are not public yet; the source, screenshots and test evidence are.</p>
         </header>
 
         <!-- ---------------------------------------------------- RELAYDESK -->
@@ -156,10 +158,10 @@
               </dl>
               <p class="app__actions">
                 <a class="btn btn--primary demo-link" data-demo="relaydesk" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
-                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · launching soon</span>
+                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.</p>
+              <p class="app__demotext" data-demo-note>Live demo links switch on when the public demo is approved. The source and screenshots are here now.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -220,10 +222,10 @@
               </dl>
               <p class="app__actions">
                 <a class="btn btn--primary demo-link" data-demo="fieldledger" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
-                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · launching soon</span>
+                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.</p>
+              <p class="app__demotext" data-demo-note>Live demo links switch on when the public demo is approved. The source and screenshots are here now.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -284,10 +286,10 @@
               </dl>
               <p class="app__actions">
                 <a class="btn btn--primary demo-link" data-demo="stockroom" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
-                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · launching soon</span>
+                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.</p>
+              <p class="app__demotext" data-demo-note>Live demo links switch on when the public demo is approved. The source and screenshots are here now.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -461,7 +463,7 @@
             <span class="mono-label">GraphQL · RelayDesk overview insight</span>
             <span class="code-panel__tag">real query from relaydesk/src/routes/Overview.svelte</span>
           </div>
-          <pre><code><span class="c-dim">query</span> RelayDeskOverviewInsight {
+          <pre tabindex="0" aria-label="GraphQL example: RelayDesk overview insight"><code><span class="c-dim">query</span> RelayDeskOverviewInsight {
   openAggregate: <span class="c-key">feedbacksAggregate</span>(
     where: { OR: [{ status: new }, { status: triage }, { status: planned }, { status: in_progress }] }
   ) {
@@ -565,6 +567,70 @@
         <p class="verify__note">The 19 Dec 2026 build audit and its findings are kept in the repo under <code>/docs</code> as a historical record. The short version: real apps, real schema evolution, one public repo — and a list of things the audit found, most of which the relaunch hardening sprint addresses. If you are evaluating FLXBL, read the report; nothing here is a customer logo wall.</p>
       </div>
     </section>
+
+    <!-- ========================================================== ARCHIVE -->
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__num">05</span>Build archive</p>
+          <h2 id="archive-title">Earlier builds, <em>kept honest.</em></h2>
+          <p class="lede">Three earlier demos from the FLXBL org explored other shapes on the same graph core — a movie graph, a content desk and an AI knowledge base. Their source is public and worth a read, but none is a working live demo today, and all three predate the 24 Dec 2026 relaunch.</p>
+        </header>
+
+        <div class="archive-grid">
+          <article class="archive-card" aria-labelledby="archive-bacon-title">
+            <p class="archive-card__kicker">Movie graph · shortest path</p>
+            <h3 id="archive-bacon-title">6 Degrees of Kevin Bacon</h3>
+            <p class="archive-card__blurb">A movie-discovery demo on a graph: browse films and actors, then find the shortest path between two actors through the films they share — a bi-directional breadth-first search over FLXBL GraphQL and REST.</p>
+            <dl class="spec">
+              <div><dt>Stack</dt><dd>Next.js 16 · GraphQL + REST</dd></div>
+              <div><dt>Needs</dt><dd>FLXBL tenant · TMDB API key for seeding</dd></div>
+              <div><dt>Status</dt><dd><span class="archive-status">Stale deployment</span> The old Vercel URL serves a cached home page only; its data route fails and film pages 404.</dd></div>
+            </dl>
+            <p class="app__actions">
+              <a class="btn btn--ghost" href="https://github.com/flxbl-dev/6-degrees-of-bacon" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+
+          <article class="archive-card" aria-labelledby="archive-kickass-title">
+            <p class="archive-card__kicker">Content management · admin desk</p>
+            <h3 id="archive-kickass-title">Kickass CMS</h3>
+            <p class="archive-card__blurb">A content-management system with an admin desk for content, pages, authors, categories and media — plus a public blog with posts, authors and category archives, all on FLXBL&rsquo;s graph backend.</p>
+            <dl class="spec">
+              <div><dt>Stack</dt><dd>Next.js 16 · pnpm · Tailwind v4</dd></div>
+              <div><dt>Needs</dt><dd>FLXBL tenant · API key · seed script</dd></div>
+              <div><dt>Status</dt><dd><span class="archive-status">Deployment offline</span> The old Vercel URL returns 404. Source only; no live demo.</dd></div>
+            </dl>
+            <p class="app__actions">
+              <a class="btn btn--ghost" href="https://github.com/flxbl-dev/kickass-cms" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+
+          <article class="archive-card" aria-labelledby="archive-brainlinks-title">
+            <p class="archive-card__kicker">Personal knowledge base · vector + graph</p>
+            <h3 id="archive-brainlinks-title">BrainLinks</h3>
+            <p class="archive-card__blurb">A knowledge base that turns uploaded PDFs, markdown and notes into a concept graph: Ollama embeddings and concept extraction, vector deduplication, and semantic, graph or combined search with a force-directed graph view.</p>
+            <dl class="spec">
+              <div><dt>Stack</dt><dd>Next.js 16 · Ollama · vector + graph</dd></div>
+              <div><dt>Needs</dt><dd>FLXBL tenant · local Ollama with the two qwen3 models</dd></div>
+              <div><dt>Status</dt><dd><span class="archive-status">No live deployment</span> Repo only. No live demo.</dd></div>
+            </dl>
+            <p class="app__actions">
+              <a class="btn btn--ghost" href="https://github.com/flxbl-dev/brainlinks" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+        </div>
+
+        <div class="archive-notes">
+          <p><strong>Status, checked 24 Dec 2026.</strong> 6 Degrees&rsquo; old Vercel deployment still answers from cache — the home page renders, but its data route returns 500 and film pages return 404. Kickass CMS&rsquo;s old Vercel URL returns 404. BrainLinks has no live deployment and needs local Ollama models. So there are no live-demo buttons here — only the source.</p>
+          <p><strong>What was checked.</strong> All three typecheck. Kickass CMS passes 224 unit tests; BrainLinks passes 61 unit tests and builds with a dummy API key. 6 Degrees and Kickass CMS need a seeded FLXBL workspace to build, and none was exercised end to end.</p>
+          <p><strong>Running them locally.</strong> All three predate the relaunch: they default to a retired API host, pin the old package scope, and BrainLinks still documents the retired MCP workflow. Point their env at your own FLXBL API, reinstall against the current packages, then follow each repo&rsquo;s README. 6 Degrees also needs a TMDB API key for seeding; BrainLinks needs Ollama and the two qwen3 models.</p>
+          <p><strong>Licence note.</strong> The three archived demos ship no LICENSE file. Their READMEs say MIT, but BrainLinks&rsquo; package.json says ISC and GitHub detects no licence — so don&rsquo;t assume a licence for reuse until one is added. AMG is MIT.</p>
+          <p><strong>Tooling, not a demo.</strong> <a href="https://github.com/flxbl-dev/amg" rel="noopener">AMG — Agent Memory Graph</a> is a portable CLI that adds recall / remember memory to existing repositories. It is not a showcase app, so it sits here outside the demo grid.</p>
+          <p><strong>Five current apps.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all five showcase apps — this hub&rsquo;s three plus ShiftKind and HireLoop — with screenshots, stacks and the v1.0.0 → v1.1.0 story.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -580,19 +646,21 @@
         </div>
         <nav class="site-footer__nav" aria-label="Footer">
           <a href="https://getflxbl.com" rel="noopener">getflxbl.com</a>
+          <a href="https://getflxbl.com/showcase/" rel="noopener">Platform gallery</a>
           <a href="https://getflxbl.com/docs/" rel="noopener">Docs</a>
           <a href="https://github.com/sarbu89/flxbl-showcase" rel="noopener">GitHub</a>
+          <a href="#archive">Build archive</a>
           <a href="mailto:hello@getflxbl.com">hello@getflxbl.com</a>
         </nav>
       </div>
       <div class="site-footer__bottom">
         <p>Showcase code is public. The server source is private; the CLI and TypeScript SDK are MIT on npm (<code>@sarbu89/cli</code>, <code>@sarbu89/client</code>).</p>
-        <p>Demo data is fictional · Built December 2026 · Screenshots captured 24 Dec 2026.</p>
+        <p>Demo data is fictional · Built December 2026 · Screenshots captured 24 Dec 2026 · Typefaces: Instrument Serif, Inter Tight, JetBrains Mono (SIL Open Font License).</p>
       </div>
     </div>
   </footer>
 
-  <script src="gallery.config.js"></script>
-  <script src="gallery.js"></script>
+  <script src="gallery.config.js?v=20261224b"></script>
+  <script src="gallery.js?v=20261224b"></script>
 </body>
 </html>

@@ -8,9 +8,9 @@ when the apps still used the old `@flxbl-dev/*` package scope and the hub was lo
 
 | Doc | What |
 |---|---|
-| [`../README.md`](../README.md) | Showcase front page: apps, schema story, local run, links |
+| [`../README.md`](../README.md) | Showcase front page: apps, schema story, build archive, local run, links |
 | [`relaunch-2026-12-24.md`](relaunch-2026-12-24.md) | 24 Dec 2026 relaunch: scope migration, gallery, fresh screenshots, privacy scan, deploy dry-run, owner gates |
-| [`../deploy/README.md`](../deploy/README.md) | Owner-gated deploy runbook: Caddy + compose + build/smoke/configure |
+| [`../deploy/README.md`](../deploy/README.md) | Deploy runbook: §0 the live static hub copy (`/opt/flxbl/showcase`); §1–§8 the owner-gated app-hosting bundle (Caddy + compose + build/smoke/configure) |
 | [`../gallery/`](../gallery/) | The public gallery / hub (static) |
 
 ## Build & audit record — 19 Dec 2026 (historical)
