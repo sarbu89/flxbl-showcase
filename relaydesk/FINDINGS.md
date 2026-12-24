@@ -1,5 +1,11 @@
 # RelayDesk — FLXBL findings
 
+> **Historical build record — 19 Dec 2026.** Package names (`@flxbl-dev/*`) and the old
+> localhost-only hub reflect the state at build time; the current scope is `@sarbu89/*` and the
+> public front door is the gallery in [`../gallery/`](../gallery/). Several findings below were
+> addressed in the relaunch hardening sprint — read this as the audit record, not current status.
+> See [`../docs/relaunch-2026-12-24.md`](../docs/relaunch-2026-12-24.md).
+
 Session `flxbl:session:2026-12-19-flxbl-showcase` · Component `showcase-relaydesk` · recorded 2026-12-19 by the
 RelayDesk builder. Everything below was hit while building and verifying this app. Each item is also a `WorkItem`
 in the FLXBL memory graph (`flxbl:work:showcase-relaydesk-*`) linked `ABOUT showcase-relaydesk` and `RECORDED_IN`

@@ -74,7 +74,7 @@ function activate(s: Session): Session {
   db = createFlxblClient({
     instanceUrl: window.location.origin,
     accessToken: s.accessToken,
-    // @flxbl-dev/client 0.6.0 stores `globalThis.fetch` detached and calls it as
+    // @sarbu89/client 0.6.0 stores `globalThis.fetch` detached and calls it as
     // `this.fetchFn(...)`, which throws "Illegal invocation" in browsers. Bind it.
     fetch: (input, init) => window.fetch(input, init),
   });
@@ -498,7 +498,7 @@ export async function fetchProductPage(opts: { first: number; after?: string | n
     includeCount: true,
   };
   const res = await withRetry(() => getDb().products.findMany(options as never));
-  const conn = res as unknown as { edges?: Array<{ node: Product }>; pageInfo?: PageInfo; totalCount?: number };
+  const conn = res as unknown as { edges?: Array<{ node: Product }>; pageInfo?: PageInfo; totalCount?: number; count?: number };
   if (!conn.edges) {
     // Defensive: an offset-style payload came back instead of a connection.
     const items = ((res as unknown as { items?: Product[] }).items ?? []).map(normalizeProduct);
@@ -506,7 +506,7 @@ export async function fetchProductPage(opts: { first: number; after?: string | n
   }
   return {
     items: conn.edges.map((e) => normalizeProduct(e.node)),
-    totalCount: typeof conn.totalCount === 'number' ? conn.totalCount : null,
+    totalCount: typeof conn.totalCount === 'number' ? conn.totalCount : typeof conn.count === 'number' ? conn.count : null,
     pageInfo: conn.pageInfo ?? EMPTY_PAGE_INFO,
   };
 }
@@ -559,10 +559,10 @@ export async function fetchMovementPage(opts: { first: number; after?: string | 
     includeCount: true,
   };
   const res = await withRetry(() => getDb().movements.findMany(options as never));
-  const conn = res as unknown as { edges?: Array<{ node: Movement }>; pageInfo?: PageInfo; totalCount?: number };
+  const conn = res as unknown as { edges?: Array<{ node: Movement }>; pageInfo?: PageInfo; totalCount?: number; count?: number };
   return {
     items: (conn.edges ?? []).map((e) => ({ ...e.node, quantity: Number(e.node.quantity) })),
-    totalCount: typeof conn.totalCount === 'number' ? conn.totalCount : null,
+    totalCount: typeof conn.totalCount === 'number' ? conn.totalCount : typeof conn.count === 'number' ? conn.count : null,
     pageInfo: conn.pageInfo ?? EMPTY_PAGE_INFO,
   };
 }

@@ -1,3 +1,4 @@
+import { SHOWCASE_HUB_URL } from '../lib/links';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, signIn, type DemoAccount, type Session } from '../lib/api.ts';
 import { esc, icon, logoSvg } from '../lib/ui.ts';
 
@@ -92,7 +93,7 @@ export function renderLoginView(onSignedIn: (session: Session) => void): void {
 
         <p class="login-foot">
           ${icon('clock', 13)} Sessions are stored as a JWT in this browser and re-validated against <code>/api/v1/auth/me</code> on reload.
-          <a href="http://localhost:5180/" class="text-link">Back to showcase hub ${icon('external', 12)}</a>
+          <a href="${SHOWCASE_HUB_URL}" class="text-link">Back to showcase hub ${icon('external', 12)}</a>
         </p>
       </div>
       <p class="login-copyright">Stockroom · a FLXBL showcase · Cedar &amp; Co. Hardware and Volt Supply are fictional demo retailers.</p>

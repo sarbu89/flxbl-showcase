@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Stockroom \u2014 inventory & purchasing for independent retailers, powered by FLXBL",
+  "description": "Stockroom — inventory & purchasing for independent retailers, powered by FLXBL",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -15,7 +15,7 @@
     "generate": "flxbl generate --output src/flxbl/_generated --json && node scripts/patch-generated.mjs"
   },
   "dependencies": {
-    "@flxbl-dev/client": "0.6.0"
+    "@sarbu89/client": "^0.7.0"
   },
   "devDependencies": {
     "@playwright/test": "1.59.1",

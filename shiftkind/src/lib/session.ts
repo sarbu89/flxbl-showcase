@@ -1,5 +1,5 @@
 import { reactive, computed } from 'vue';
-import { FlxblAuthError } from '@flxbl-dev/client';
+import { FlxblAuthError } from '@sarbu89/client';
 import { loginRequest, meRequest, HttpError, type MeResponse } from './api';
 
 export const TOKEN_STORAGE_KEY = 'shiftkind.token.v1';

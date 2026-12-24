@@ -11,7 +11,7 @@ and **Volt Supply** — run on the same FLXBL schema and never see each other's 
 |---|---|
 | App URL | <http://localhost:5185> (Vite dev server, started with `nohup`) |
 | FLXBL backend | <http://localhost:3001> (shared local stack, not restarted) |
-| Stack | Vanilla TypeScript 5.9 · Vite 7 · plain CSS · `@flxbl-dev/client@0.6.0` + generated typed client · no UI framework |
+| Stack | Vanilla TypeScript 5.9 · Vite 7 · plain CSS · `@sarbu89/client@0.7.0` + generated typed client · no UI framework |
 | Backend features used | Dynamic REST (writes + cursor pagination), GraphQL (`client.graphql(tenantId, …)` snapshot + low-stock insight), generated types, schema v1.0.0 → v1.1.0 additive migration, JWT auth, tenant isolation |
 | Tests | `@playwright/test@1.59.1`, system Chrome `channel: 'chrome'`, headless — 4 E2E specs |
 

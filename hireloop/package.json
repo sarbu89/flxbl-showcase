@@ -16,7 +16,7 @@
     "seed:v2": "node seed.mjs --v2"
   },
   "dependencies": {
-    "@flxbl-dev/client": "0.6.0",
+    "@sarbu89/client": "^0.7.0",
     "preact": "^10.27.2"
   },
   "devDependencies": {

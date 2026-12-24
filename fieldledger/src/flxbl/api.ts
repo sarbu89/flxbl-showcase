@@ -1,4 +1,4 @@
-import { FlxblApiError, FlxblAuthError, FlxblValidationError } from '@flxbl-dev/client';
+import { FlxblApiError, FlxblAuthError, FlxblValidationError } from '@sarbu89/client';
 import { createFlxblClient, type TypedFlxblClient } from './_generated';
 
 /**
@@ -9,7 +9,7 @@ export function createClient(accessToken: string): TypedFlxblClient {
   return createFlxblClient({
     instanceUrl: window.location.origin,
     accessToken,
-    // @flxbl-dev/client 0.6.0 calls the saved fetch reference unbound, which throws
+    // @sarbu89/client 0.6.0 calls the saved fetch reference unbound, which throws
     // "Illegal invocation" in browsers. Binding it to window fixes the call.
     fetch: (input, init) => window.fetch(input, init),
   });

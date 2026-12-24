@@ -212,7 +212,7 @@ Encountered in HireLoop, already recorded by RelayDesk/probe (referenced, **not 
 `flxbl generate` (CLI 0.9.0) output is committed in `src/flxbl/_generated/`. Two FLXBL defects affect a strict browser build:
 
 1. **TS2352 in generated `client.ts`** — relationship `.list()` casts `Promise<{items: Record<string, unknown>[]}>` directly to the typed array (`as Promise<{items: Job[]; …}>`), which TS 5.9 rejects under `strict`. `scripts/patch-generated.mjs` widens those four casts to `as unknown as Promise<…>` (behaviour-neutral, idempotent). **Run it after every `flxbl generate`.** (Memory: `showcase-relaydesk-codegen-ts2352`.)
-2. **Detached `fetch` in `@flxbl-dev/client` 0.6.0** — the SDK stores `globalThis.fetch` and calls it as `this.fetchFn(...)`, which throws `Illegal invocation` in Chrome. `makeClient()` passes `fetch: window.fetch.bind(window)` to `createFlxblClient`. (Memory: `showcase-relaydesk-client-fetch-binding`.)
+2. **Detached `fetch` in the SDK (0.6.0, then published as `@flxbl-dev/client`)** — it stored `globalThis.fetch` and called it as `this.fetchFn(...)`, which throws `Illegal invocation` in Chrome. Fixed upstream in `@sarbu89/client@0.7.0`; `makeClient()` still passes `fetch: window.fetch.bind(window)` to `createFlxblClient`. (Memory: `showcase-relaydesk-client-fetch-binding`.)
 
 `patch-generated.mjs` is a post-generation step, not a hand edit of generated code; regenerate then patch whenever the schema changes.
 

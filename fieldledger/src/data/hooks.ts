@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ConnectionResult } from '@flxbl-dev/client';
+import type { ConnectionResult } from '@sarbu89/client';
 import { useFlxbl } from '../auth/AuthContext';
 import type { Asset, Inspection, Site, Technician, WorkOrder } from '../flxbl/_generated';
 import type { SafetyRisk, Shift, TechRole, WoPriority, WoStatus } from '../lib/options';
@@ -577,8 +577,10 @@ export function useWorkOrderInfinite(f: WoFilters, enabled = true) {
     queryKey: ['workorders', session.tenantId, 'list', f.status, f.priority, f.q, f.overdueOnly, f.sortDir],
     enabled,
     initialPageParam: undefined,
-    queryFn: ({ pageParam }) =>
-      db.workOrders.findMany({
+    queryFn: async ({ pageParam }) => {
+      // @sarbu89/client 0.7.0 returns a normalized QueryResult: `edges`/`pageInfo` are
+      // optional and the connection's totalCount arrives as `count`.
+      const res = (await db.workOrders.findMany({
         where: where as never,
         search: f.q.trim() || undefined,
         orderBy: 'dueAt',
@@ -586,7 +588,13 @@ export function useWorkOrderInfinite(f: WoFilters, enabled = true) {
         first: WO_PAGE_SIZE,
         after: pageParam,
         includeCount: true,
-      }) as Promise<ConnectionResult<WorkOrder>>,
+      })) as unknown as Partial<ConnectionResult<WorkOrder>> & { count?: number };
+      return {
+        edges: res.edges ?? [],
+        pageInfo: res.pageInfo ?? { hasNextPage: false, hasPreviousPage: false, startCursor: null, endCursor: null },
+        totalCount: res.totalCount ?? res.count,
+      } satisfies ConnectionResult<WorkOrder>;
+    },
     getNextPageParam: (last) => (last.pageInfo.hasNextPage ? (last.pageInfo.endCursor ?? undefined) : undefined),
   });
 }

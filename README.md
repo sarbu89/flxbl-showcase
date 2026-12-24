@@ -1,171 +1,158 @@
-# FLXBL Showcase — five real products, one schema-driven backend
+# FLXBL Showcase
 
-**Live hub → <http://localhost:5180/>** · Local stack: FLXBL API `http://localhost:3001`, admin UI
-`http://localhost:5173`, MailDev `http://localhost:1080`.
+**Three working products built on FLXBL — one schema each, two isolated workspaces apiece, and a
+real additive migration from schema v1.0.0 to v1.1.0.** Real UIs on real generated APIs: no mocked
+records, no hard-coded statistics, no hand-written endpoints.
 
-Five working, multi-tenant products built **on FLXBL as the backend** — different industries, five
-lightweight frontend stacks, two isolated FLXBL tenants each. Everything is a real local app backed by
-the local FLXBL stack (Dynamic REST, GraphQL, generated typed client, schema evolution, relationships).
-A sixth, adversarial capability probe exercised the platform across the API/CLI/admin UI to find what
-works and what does not.
+The public front door is the **gallery** in [`gallery/`](gallery/) — locally at
+<http://localhost:5180/>. The canonical public URL is `https://showcase.getflxbl.com/` once the
+owner approves demo hosting (see [`deploy/README.md`](deploy/README.md)); **nothing is deployed or
+pushed from this repo without approval.**
 
-> Demo password for every workspace: **`DemoPass2026!`** (demo accounts are listed on each login screen).
-> All data is fictional and local-only.
+| App | What it is | Frontend | Workspaces | Schema |
+|---|---|---|---|---|
+| **RelayDesk** | Agency client feedback & roadmap | Svelte 5 + Vite | Northwind Digital · Bluepeak Studio | `RelayDesk` · 4 entities · 3 relationships |
+| **FieldLedger** | Field service & equipment maintenance | React 19 + Vite | Apex Facilities · Harbor Mechanical | `FieldLedger Field Service` · 5 entities · 4 relationships |
+| **Stockroom** | Inventory & purchasing | Vanilla TypeScript + Vite | Cedar & Co. Hardware · Volt Supply | `Stockroom` · 4 entities · 4 relationships |
 
-## What is live
+Each app has its own schema, seed, generated typed client, Playwright specs, README and migration
+evidence. Users sign in to a workspace with email + password; the browser holds only the workspace
+JWT, never an API key.
 
-| App | Vertical | Frontend | Complexity | URL | Walk through |
-|---|---|---|---|---|---|
-| **RelayDesk** | Agency client feedback & roadmap | Svelte 5 + Vite | Medium | <http://localhost:5181/> | [README](./relaydesk/README.md) · [findings](./relaydesk/FINDINGS.md) |
-| **FieldLedger** | Field service & equipment maintenance | React 19 + Vite | High | <http://localhost:5182/> | [README](./fieldledger/README.md) · [findings](./fieldledger/FINDINGS.md) |
-| **ShiftKind** | Volunteer & program coordination | Vue 3 + Vite | Medium-High | <http://localhost:5183/> | [README](./shiftkind/README.md) · [findings](./shiftkind/FINDINGS.md) |
-| **HireLoop** | Recruitment / applicant tracking | Preact + Vite | High | <http://localhost:5184/> | [README](./hireloop/README.md) · [findings](./hireloop/FINDINGS.md) |
-| **Stockroom** | Inventory & purchasing | Vanilla TypeScript + Vite | High | <http://localhost:5185/> | [README](./stockroom/README.md) · [findings](./stockroom/FINDINGS.md) |
+## Schema story — change the model, keep the data
 
-The hub at <http://localhost:5180/> is the designed entry point: portfolio, demo accounts, what was
-built, what FLXBL did well and the short list of fixes. Fully self-contained HTML/CSS/JS (no build).
+Every app started at `v1.0.0`, then added two optional fields and shipped a regenerated client:
 
-## Demo workspaces (each is a separate FLXBL tenant)
-
-| App | Tenant A | Tenant B |
+| App | Added in v1.1.0 | Migrations |
 |---|---|---|
-| RelayDesk | Northwind Digital — `relaydesk.northwind@example.com` | Bluepeak Studio — `relaydesk.bluepeak@example.com` |
-| FieldLedger | Apex Facilities — `fieldledger.apex@example.com` | Harbor Mechanical — `fieldledger.harbor@example.com` |
-| ShiftKind | Riverside Mutual Aid — `shiftkind.riverside@example.com` | BrightPaths Foundation — `shiftkind.brightpaths@example.com` |
-| HireLoop | TalentBridge Search — `hireloop.talentbridge@example.com` | Northstar People — `hireloop.northstar@example.com` |
-| Stockroom | Cedar & Co. Hardware — `stockroom.cedar@example.com` | Volt Supply — `stockroom.volt@example.com` |
+| RelayDesk | `Feedback.targetQuarter` (STRING), `Feedback.confidence` (ENUM) | 2 / 2 `COMPLETED` — 24 + 27 nodes processed |
+| FieldLedger | `WorkOrder.slaHours` (NUMBER), `WorkOrder.safetyRisk` (ENUM) | 2 / 2 `COMPLETED` — 18/18 + 17/17 nodes |
+| Stockroom | `Product.binCode` (STRING), `Product.abcClass` (ENUM) | 2 / 2 `COMPLETED` — 23/23 products backfilled per store |
 
-One-click demo cards on each login screen; use "Switch workspace" to hop between tenants. The browser
-holds only a FLXBL **workspace-user JWT** (from `POST /api/v1/auth/login`); no API keys are in any bundle.
+The loop: model at v1.0.0 → add fields (non-breaking diff) → `flxbl schema migrate --yes` per
+workspace → poll `migration-status` to `COMPLETED` → `flxbl generate` → ship the new fields. Existing
+records were preserved; the new field values were backfilled afterwards by each app's idempotent
+backfill script. The admin keeps v1.0.0 as `SUPERSEDED` and v1.1.0 as `ACTIVE`.
 
-## Try it in 5 minutes
+Per-app READMEs have migration IDs, processed-node counts and schema tables:
+[RelayDesk](relaydesk/README.md) · [FieldLedger](fieldledger/README.md) · [Stockroom](stockroom/README.md).
 
-1. Open the hub <http://localhost:5180/>, pick **RelayDesk**, click the **Northwind Digital** demo card.
-2. Look at the GraphQL insight, search/filter the feedback list, open a feedback item (v2 fields
-   `targetQuarter` / `confidence`), add a comment, move a stage.
-3. **Switch workspace** to Bluepeak Studio — different data; the old item is not found. (The audit
-   confirms the API agrees: tenant B's JWT gets **404** for tenant A's record ids.)
-4. Repeat for the other four apps: FieldLedger (assign a technician + edit assignment edge props, log
-   inspection), ShiftKind (sign a volunteer up to a shift, mark attended), HireLoop (move a kanban
-   stage, schedule an interview), Stockroom (receive/issue stock, open a PO with ORDERS line items).
-5. Open the FLXBL admin UI <http://localhost:5173/> and sign in with any demo email/password to see the
-   schema v1.1.0, tenant data and API usage; MailDev <http://localhost:1080/> shows activation emails.
+**Re-verified 24 Dec 2026:** all 10 showcase workspaces (5 apps × 2) are ACTIVE at `v1.1.0`; all 30
+cross-tenant record-id checks in the December build audit returned 404. Machine-readable evidence:
+[`docs/audit-evidence.json`](docs/audit-evidence.json).
 
-## What each app proves (FLXBL surface exercised)
+## Also in the repo
 
-- **Dynamic REST** via the generated typed client: CRUD, `where`/`$in`/`$contains`/`$and`/`$or`/`$isNull`,
-  full-text `search`, sorting, offset and cursor pagination, `includeCount`, batch endpoints.
-- **GraphQL** (`client.graphql(tenantId, …)`) for dashboards: votes behind open feedback, technician
-  workload from `ASSIGNED_TO` edge props, hours by program, hiring stage funnel, low-stock summary.
-- **Relationships with edge properties**: `ASSIGNED_TO {shift, plannedHours}`, `ORDERS {quantity, unitCost}`,
-  junction-entity signups, multi-hop graph reads.
-- **Schema evolution** in every app: seed v1 → `flxbl schema diff` → `flxbl schema migrate --yes` →
-  poll `migration-status` until `COMPLETED` → `flxbl generate` → use the new v2 fields in the UI. Old
-  records keep working. All 10 tenants are `ACTIVE` at **v1.1.0**.
-- **Multi-tenancy**: 2 tenants per app, same schema, independent data, tested in UI + Playwright +
-  the 30-probe audit (all cross-tenant GET-by-id → 404).
-- **Auth/RBAC**: workspace-user JWT login, `/auth/me` revalidation, one-click demo cards, switch
-  workspace. (Viewer-role and API-key demos were skipped — the probe found the RBAC/invite gaps below.)
+Two more complete apps from the same build, not part of the public demo deploy:
 
-## Findings — the other objective
+- **ShiftKind** — volunteer & program coordination · Vue 3 · [`shiftkind/`](shiftkind/README.md)
+- **HireLoop** — recruitment / applicant tracking · Preact · [`hireloop/`](hireloop/README.md)
 
-**37 WorkItems** were recorded in the FLXBL memory graph for this session — **19 probe findings,
-14 builder findings, 4 lead findings** (6 P1, 19 P2, 12 P3; 34 open, 2 duplicates superseded, 1 delivery
-done) — plus 5 E2E TestRuns, 1 guideline and a completed Session. Each WorkItem has **repro → expected vs actual → impact → fix plan**; the 19 probe
-findings are written up with minimal repro + evidence in [`docs/FINDINGS-probe.md`](./docs/FINDINGS-probe.md)
-(F-01…F-19) and the platform capability matrix in [`docs/CAPABILITY-MAP.md`](./docs/CAPABILITY-MAP.md).
+## Run it locally
 
-**Top P1s (all reproduced live):**
-1. `POST /api/v1/dynamic/Member/query` leaks identity **PASSWORD bcrypt hashes** to any `entity:read`
-   principal, incl. a read-only Viewer (`flxbl:work:showcase-probe-query-password-hash-leak`).
-2. **GraphQL nested relationship fields bypass API-key scopes** — an `entity:Workspace:read` key reads
-   nested Tasks/Notes; relationship mutations check source-entity permission instead of the
-   `relationship:*` scope REST uses (two WorkItems).
-3. **A read-only Viewer can mutate schema, identity auth config and webhooks** (audit logs too) — the
-   schema/identity/webhook controllers lack the tenant-admin guard used by users/roles.
-4. **An unconfirmed breaking migration 503s the tenant's whole Dynamic REST+GraphQL** until confirmed;
-   `schema migrate --yes` retry then 500s until raw `POST /schemas/migrations/:id/execute`.
-5. **Invite/onboarding is broken** (invited user cannot log in; unknown roles silently assigned none) and
-   an **empty-scope API key** can still read some control-plane resources.
+You need the FLXBL stack running (API on `:3001`, admin UI on `:5173`, Postgres/Neo4j/Redis data
+services) with the demo tenants provisioned. Use Node 24. The dev ports are fixed
+(`strictPort`) and each app's Vite server proxies `/api` to `http://localhost:3001`.
 
-**Top builder/lead findings:** `@flxbl-dev/client@0.6.0` calls `fetch` detached → **“Illegal invocation”**
-breaks every browser data call unless wrapped; generated `client.ts` fails strict TS with **TS2352**; REST
-`POST /query` **ignores `select`** and has loose filter validation (malformed `$in` → 500 leaking Cypher,
-wrong scalar types → 200 `[]`); optional `STRING`/`NUMBER` `ADD_FIELD` backfills `""`/`0`; duplicate
-relationship names give a raw Prisma 500; tenant 100 req/min throttle + shared 10/min per-IP login/register
-throttles starve concurrent tooling (and X-Forwarded-For bypasses them); CLI API-key-only workflows can't
-run schema/codegen/graphql, `.env` var names and the published 0.9.0 CLI drift from monorepo source.
+```bash
+# 1. Start the three featured apps (each has its own lockfile + node_modules)
+cd relaydesk   && npm install && npm run dev      # http://localhost:5181
+cd fieldledger && npm install && npm run dev      # http://localhost:5182
+cd stockroom   && npm install && npm run dev      # http://localhost:5185
 
-**What held up:** cross-tenant isolation (no read/write leak found), cursor pagination, search, GraphQL
-queries/filters/aggregates/mutations, additive migration + data preservation, files round-trip, identity
-lifecycle, revoked/expired keys, admin UI login/dashboard/Data Explorer/API-key creation. Read the
-balanced verdict in [`docs/SHOWCASE-REPORT.md`](./docs/SHOWCASE-REPORT.md).
+# 2. Serve the gallery / hub
+node gallery/serve-gallery.mjs                    # http://localhost:5180
+```
 
-## Verification (fresh, from the showcase paths)
+Open <http://localhost:5180/>, pick an app and use its one-click demo workspace card. Demo password
+for every workspace account: `DemoPass2026!` (also listed on each sign-in screen). All data is
+fictional; the workspaces are writable, so don't enter real data.
 
-- `npm run typecheck` + `npm run build`: **all five pass**.
-- Playwright E2E (system Chrome, headless): **17/17 tests pass** — RelayDesk 2, FieldLedger 2, ShiftKind 5,
-  HireLoop 4, Stockroom 4. Commands and logs in [`docs/LEAD-VERIFICATION.md`](./docs/LEAD-VERIFICATION.md).
-- Portfolio audit (`node _shared/audit-showcase.mjs` → `docs/audit-evidence.json`): **0 failures;
-  30/30 cross-tenant GET-by-id → 404**; 10 tenants ACTIVE at v1.1.0.
-- Computer-use: all five apps walked as a real user in Chrome incognito windows (window-level CUA) —
-  screenshots in each app's `screenshots/` (`cua-*.png`, plus lead-completed `cua-lead-*.png`).
-- Secret scan clean; no FLXBL source changes (`git status` clean); builder staging dirs removed.
+Each app can also be built and type-checked on its own:
 
-## How this was built (parallel team)
+```bash
+cd relaydesk   && npm run typecheck && npm run build     # svelte-check
+cd fieldledger && npm run typecheck && npm run build     # tsc --noEmit
+cd stockroom   && npm run typecheck && npm run build     # tsc --noEmit
+cd shiftkind   && npm run typecheck && npm run build     # vue-tsc --noEmit
+cd hireloop    && npm run typecheck && npm run build     # tsc --noEmit
+```
 
-Agent-team session on the local FLXBL repo, 19 Dec 2026 (Europe/Amsterdam):
+Seeding a fresh instance: `_shared/provision.mjs` + each app's `provision.config.json` and `seed.mjs`
+(see [`_shared/README.md`](_shared/README.md)); the existing demo tenants on the local stack were
+already provisioned and migrated.
 
-- **lead** — stack verification, shared provisioning + token helpers, throttle unblock, memory graph
-  session/close-out, hub + report, integration fixes (FieldLedger Modal footer; E2E hardening), final audit.
-- **5 builder agents** — one per app: schema + provisioning, seed, v2 migration, UI, E2E, CUA, README,
-  FINDINGS, memory WorkItems (all with fix plans).
-- **probe** — adversarial capability/QA sweep (19 findings, 63 evidence files, 43 scripts, schemas v1.0–v1.3).
-- **curator** — the editorial hub page + app screenshots.
+## Tooling and stack
+
+- **FLXBL** — schema-first, graph-native backend: Dynamic REST, GraphQL, typed SDK, admin UI.
+- **`@sarbu89/client@0.7.0`** — zero-dependency TypeScript SDK (`TypedFlxblClient` wraps every entity
+  and relationship helper); generated client lives in each app's `src/flxbl/_generated/`.
+- **`@sarbu89/cli@0.10.0`** — provisioning, codegen, schema diff / migrate / status.
+- **Frontends** — Svelte 5 (RelayDesk), React 19 (FieldLedger), Vue 3 (ShiftKind), Preact (HireLoop),
+  vanilla TypeScript (Stockroom), all on Vite 7 with self-hosted fonts.
+- **Tests** — Playwright specs under each app's `tests/`; the 19 Dec build ran 17/17 green
+  ([`docs/LEAD-VERIFICATION.md`](docs/LEAD-VERIFICATION.md)).
+
+The December 2026 relaunch moved all apps off the old `@flxbl-dev/*` scope to `@sarbu89/*`, adapted
+to the 0.7.0 client (`edges` optional, `count` instead of `totalCount`, fetch binding fixed upstream),
+canonicalised links to `getflxbl.com` / `app.getflxbl.com` / `api.getflxbl.com`
+(`showcase.getflxbl.com` for demos) and added the gallery + deploy path. Details in
+[`docs/relaunch-2026-12-24.md`](docs/relaunch-2026-12-24.md).
+
+## Deploy (owner-gated)
+
+The deploy bundle lives in [`deploy/`](deploy/README.md): one Caddy container serving the gallery at
+`/`, the three built apps at `/relaydesk/`, `/fieldledger/`, `/stockroom/`, and a same-origin
+`/api/*` proxy to the FLXBL API (`FLXBL_API_UPSTREAM`, default `https://api.getflxbl.com`).
+
+```bash
+bash deploy/build-apps.sh --install
+node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live
+cp deploy/.env.example deploy/.env      # edit, then:
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
+BASE_URL=https://showcase.getflxbl.com bash deploy/smoke.sh
+```
+
+**Owner-gated before any public deploy:** DNS for `showcase.getflxbl.com`; a public API upstream
+seeded with the demo tenants (the current ten tenants live on the local dev stack — never expose
+that stack or its audit data); approval to host; demo-data/reset policy; confirmation of the MIT
+licence for the showcase code. The full checklist, risks and the locally verified dry-run (Caddy
+on `:5191`, 13/13 smoke checks, Playwright sign-in through the proxy) are in
+[`deploy/README.md`](deploy/README.md).
 
 ## Repository map
 
 ```
-~/Developer/flxbl-showcase/
-├── README.md                    ← this file
-├── docs/
-│   ├── PLAN.md                  ← the 4–5 use-case plan & shared app contract
-│   ├── STACK.md                 ← local stack verification & state
-│   ├── SHOWCASE-REPORT.md       ← consolidated report + prioritised remediation plan
-│   ├── LEAD-VERIFICATION.md     ← final build/E2E/audit/CUA evidence, lead fixes, gaps
-│   ├── CAPABILITY-MAP.md        ← feature-by-feature verification matrix (probe)
-│   ├── FINDINGS-probe.md        ← 19 detailed findings F-01…F-19 (repro + fix)
-│   ├── HUB-NOTES.md             ← hub curation notes
-│   └── audit-evidence.json      ← final per-tenant counts + 30 isolation checks
-├── hub/                         ← live hub (index.html + shots/) and serve-hub.mjs (:5180)
-├── _shared/                     ← provisioning, token seeding, portfolio audit, briefs
-├── probe/                       ← probe README, evidence/, scripts/, schemas/
-├── relaydesk/  fieldledger/  shiftkind/  hireloop/  stockroom/
-│   ├── README.md  FINDINGS.md  schema.json (+v1/v2)  seed.mjs
-│   ├── src/  tests/  screenshots/  .secrets/ (gitignored, mode 600)
-│   └── node_modules/  dist/
+README.md                     ← you are here (showcase front page)
+gallery/                      ← public gallery / hub (static, self-contained, no build step)
+  index.html styles.css gallery.js gallery.config.js
+  shots/                      ← screenshots captured 24 Dec 2026 (1440×1000)
+  fonts/                      ← self-hosted Instrument Serif, Inter Tight, JetBrains Mono
+  serve-gallery.mjs           ← zero-dependency local server (:5180)
+deploy/                       ← owner-gated deploy bundle: Caddyfile, compose, build/smoke/configure
+relaydesk/ fieldledger/ stockroom/   ← the three featured apps
+shiftkind/ hireloop/          ← two more apps in the repo (not in the public demo)
+_shared/                      ← provisioning, token seeding, portfolio audit
+docs/                         ← build + audit records (historical, Dec 2026) and relaunch notes
+LICENSE                       ← MIT (code in this repo; demo data is fictional)
 ```
 
-## Run / re-verify
+## Docs & the build audit
 
-```bash
-# stack (already running): Docker data plane + local FLXBL backend :3001 + admin UI :5173
-# hub:
-cd ~/Developer/flxbl-showcase && node hub/serve-hub.mjs          # http://localhost:5180
+- [`docs/README.md`](docs/README.md) — index; what is historical vs current.
+- [`docs/SHOWCASE-REPORT.md`](docs/SHOWCASE-REPORT.md) — 19 Dec 2026 build & audit report.
+- [`docs/FINDINGS-probe.md`](docs/FINDINGS-probe.md) — 19 probe findings with minimal repros.
+- [`docs/CAPABILITY-MAP.md`](docs/CAPABILITY-MAP.md) — feature-by-feature verification matrix.
+- [`docs/LEAD-VERIFICATION.md`](docs/LEAD-VERIFICATION.md) — build / E2E / audit evidence.
+- [`docs/relaunch-2026-12-24.md`](docs/relaunch-2026-12-24.md) — 24 Dec 2026 relaunch: scope
+  migration, gallery, fresh screenshots, privacy scan, deploy dry-run.
 
-# any app (each has its own package.json / lockfile / node_modules):
-cd ~/Developer/flxbl-showcase/<app>
-npm run dev -- --port <5181..5185> --strictPort                   # dev server
-npm run typecheck && npm run build
-npx playwright test                                              # E2E (system Chrome, headless)
+The audit found real issues — kept in the repo on purpose, as the build record. If you are
+evaluating FLXBL, read the report and ask what the hardening sprint has closed; this repo is a
+showcase, not a customer logo wall.
 
-# portfolio isolation + schema audit (read-only; writes docs/audit-evidence.json):
-cd ~/Developer/flxbl-showcase && node _shared/audit-showcase.mjs
-```
+## License
 
-Per-app READMEs contain the exact seed/migrate/regenerate/get-by-id commands, schema tables, evidence
-links and honest limitations. `docs/LEAD-VERIFICATION.md` records the lead's final pass and remaining gaps
-(full Docker Compose backend/frontend build not run; webhook delivery and a few probe edges unverified;
-E2E leaves some additive rows in HireLoop/ShiftKind/FieldLedger).
-
-Session in the FLXBL memory graph: `flxbl:session:2026-12-19-flxbl-showcase` (status completed).
+Code in this repository is MIT — see [`LICENSE`](LICENSE). Demo data is fictional. FLXBL itself
+(server source) is private; the CLI and TypeScript SDK are MIT on npm. Questions:
+`hello@getflxbl.com` or <https://getflxbl.com>.

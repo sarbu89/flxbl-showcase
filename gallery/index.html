@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FLXBL Showcase — three working products, one schema each</title>
+  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are working multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 with existing records intact." />
+  <link rel="canonical" href="https://showcase.getflxbl.com/" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FLXBL Showcase" />
+  <meta property="og:title" content="FLXBL Showcase — three working products, one schema each" />
+  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom. One schema per app, two isolated workspaces each, v1.0.0 → v1.1.0 with existing records intact." />
+  <meta property="og:url" content="https://showcase.getflxbl.com/" />
+  <meta property="og:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FLXBL Showcase — three working products, one schema each" />
+  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: working products built on FLXBL, with one schema each, two isolated workspaces, and a real v1.0.0 → v1.1.0 migration." />
+  <meta name="twitter:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span class="topbar__edition">FLXBL Showcase — December 2026</span>
+      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Public demo hosting pending</span></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./" aria-label="FLXBL Showcase home">
+        <svg class="brand__mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="#0b0c0e" />
+          <path d="M8 9h12M8 9l6 11M20 9l-6 11" stroke="#f4f1e8" stroke-opacity=".55" stroke-width="1.3" fill="none" />
+          <circle cx="8" cy="9" r="2.4" fill="#d7ff3f" />
+          <circle cx="20" cy="9" r="2.4" fill="#f4f1e8" />
+          <circle cx="14" cy="20" r="2.4" fill="#ff5a1f" />
+        </svg>
+        <span class="brand__name">FLXBL</span>
+        <span class="brand__sub">Showcase</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#apps">The apps</a>
+        <a href="#schema">Schema story</a>
+        <a href="#how">Under the hood</a>
+        <a href="#verify">Verify</a>
+      </nav>
+      <a class="header-cta" href="https://getflxbl.com" rel="noopener">getflxbl.com <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Case book · December 2026</p>
+            <h1 id="hero-title">Three products.<br /><span class="mark">One schema each.</span><br /><em>No hand-written backend.</em></h1>
+            <p class="lede">
+              RelayDesk, FieldLedger and Stockroom are working multi-tenant products built on FLXBL.
+              One schema per app, two isolated workspaces each — evolved from <strong>v1.0.0</strong> to
+              <strong>v1.1.0</strong> with existing records intact.
+            </p>
+            <div class="hero__ctas">
+              <a class="btn btn--primary" href="#apps">Explore the apps <span aria-hidden="true">↓</span></a>
+              <a class="btn btn--ghost" href="#schema">Read the schema story <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="hero__micro">3 apps · Svelte 5, React 19 &amp; vanilla TypeScript · 6 isolated workspaces · v1.0.0 → v1.1.0</p>
+          </div>
+
+          <aside class="edition" aria-label="In this edition">
+            <p class="mono-label">In this edition</p>
+            <ol class="edition__list">
+              <li>
+                <a href="#relaydesk">
+                  <span class="edition__num">01</span>
+                  <span class="edition__body"><strong>RelayDesk</strong><span>Agency client feedback &amp; roadmap · Svelte 5</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="#fieldledger">
+                  <span class="edition__num">02</span>
+                  <span class="edition__body"><strong>FieldLedger</strong><span>Field service &amp; maintenance · React 19</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="#stockroom">
+                  <span class="edition__num">03</span>
+                  <span class="edition__body"><strong>Stockroom</strong><span>Inventory &amp; purchasing · vanilla TypeScript</span></span>
+                </a>
+              </li>
+            </ol>
+            <div class="edition__stat">
+              <span class="edition__statv">10 / 10</span>
+              <span>showcase workspaces were ACTIVE at schema v1.1.0 when re-verified on 24 Dec 2026.</span>
+            </div>
+          </aside>
+        </div>
+
+        <figure class="hero__frame frame reveal">
+          <div class="frame__bar">
+            <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="frame__url">relaydesk — Northwind Digital / overview</span>
+            <span class="frame__tag">Live product · 24 Dec 2026</span>
+          </div>
+          <img src="shots/relaydesk-overview.png" width="1440" height="1000" alt="RelayDesk overview for Northwind Digital: 19 open feedback items, 252 votes, a GraphQL insight panel and a feedback status pipeline." fetchpriority="high" decoding="async" />
+        </figure>
+        <figcaption class="hero__caption">RelayDesk&rsquo;s overview. The inset &ldquo;GraphQL insight&rdquo; panel is computed with a real aggregate query against the tenant graph — not a mock.</figcaption>
+      </div>
+    </section>
+
+    <!-- ============================================================ APPS -->
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__num">01</span>The apps</p>
+          <h2 id="apps-title">Built with FLXBL, <em>end to end.</em></h2>
+          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and Playwright tests. Start with a one-click demo workspace — two tenants per app share the schema but never see each other&rsquo;s data.</p>
+        </header>
+
+        <!-- ---------------------------------------------------- RELAYDESK -->
+        <article class="app" id="relaydesk" aria-labelledby="relaydesk-title">
+          <header class="app__head">
+            <span class="app__num" aria-hidden="true">01</span>
+            <div class="app__heading">
+              <p class="app__kicker">Agency client feedback &amp; roadmap</p>
+              <h2 id="relaydesk-title">RelayDesk</h2>
+              <p class="app__tagline">Every client signal, relayed to the right next step.</p>
+            </div>
+          </header>
+
+          <div class="app__body">
+            <div class="app__text">
+              <p class="app__blurb">A client-feedback desk and roadmap for agencies: clients → projects → feedback → comment threads. The overview&rsquo;s insight panel is computed live with a GraphQL aggregate; the inbox is cursor-paginated, searchable and filterable.</p>
+              <ul class="try">
+                <li>Sign in with one click as <strong>Northwind Digital</strong> or <strong>Bluepeak Studio</strong> — two isolated workspaces with different data.</li>
+                <li>Search, filter and vote on feedback; move a card across the roadmap.</li>
+                <li>Open a feedback item: its project and client are read from the graph, beside the v1.1.0 <code>targetQuarter</code> and <code>confidence</code> fields.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Stack</dt><dd>Svelte 5 · Vite 7 · generated typed client</dd></div>
+                <div><dt>Entities</dt><dd>4 — Client, Project, Feedback, Comment</dd></div>
+                <div><dt>Relationships</dt><dd>3 — HAS_PROJECT, HAS_FEEDBACK, HAS_COMMENT</dd></div>
+                <div><dt>Workspaces</dt><dd>Northwind Digital · Bluepeak Studio</dd></div>
+                <div><dt>Added in v1.1.0</dt><dd><code>Feedback.targetQuarter</code> STRING · <code>Feedback.confidence</code> ENUM</dd></div>
+              </dl>
+              <p class="app__actions">
+                <a class="btn btn--primary demo-link" data-demo="relaydesk" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · launching soon</span>
+                <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+              </p>
+              <p class="app__demotext" data-demo-note>Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.</p>
+            </div>
+
+            <figure class="shot shot--lead reveal">
+              <div class="frame">
+                <div class="frame__bar">
+                  <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="frame__url">relaydesk — Northwind Digital / overview</span>
+                </div>
+                <img src="shots/relaydesk-overview.png" width="1440" height="1000" loading="lazy" decoding="async" alt="RelayDesk overview for Northwind Digital: 19 open feedback items, 252 votes, a GraphQL insight panel and a feedback status pipeline." />
+              </div>
+              <figcaption>Overview — open items, votes, the GraphQL insight panel and the status pipeline.</figcaption>
+            </figure>
+          </div>
+
+          <div class="app__more">
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">feedback detail — v1.1.0 fields</span></div>
+                <img src="shots/relaydesk-feedback-detail.png" width="1440" height="1000" loading="lazy" decoding="async" alt="RelayDesk feedback detail for 'Pre-fill intake from previous visit history': comments, linked project and client, and the v1.1.0 target quarter and confidence fields." />
+              </div>
+              <figcaption>Feedback detail — target quarter + confidence (v1.1.0) next to the GraphQL-linked project and client; comments write through HAS_COMMENT.</figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">roadmap — six stages</span></div>
+                <img src="shots/relaydesk-roadmap.png" width="1440" height="1000" loading="lazy" decoding="async" alt="RelayDesk roadmap board with feedback cards grouped into New, Triage, Planned and later stages." />
+              </div>
+              <figcaption>Roadmap — six stages; moving a card patches the record immediately.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- --------------------------------------------------- FIELDLEDGER -->
+        <article class="app" id="fieldledger" aria-labelledby="fieldledger-title">
+          <header class="app__head">
+            <span class="app__num" aria-hidden="true">02</span>
+            <div class="app__heading">
+              <p class="app__kicker">Field service &amp; equipment maintenance</p>
+              <h2 id="fieldledger-title">FieldLedger</h2>
+              <p class="app__tagline">Every asset. Every ticket. On the record.</p>
+            </div>
+          </header>
+
+          <div class="app__body">
+            <div class="app__text">
+              <p class="app__blurb">Work orders, equipment and technicians for a facilities team. Assignment details — shift and planned hours — live on the <code>ASSIGNED_TO</code> edge, so the technician workload panel reads straight from the graph. SLA target and safety risk are v1.1.0 fields.</p>
+              <ul class="try">
+                <li>Sign in as <strong>Apex Facilities</strong> or <strong>Harbor Mechanical</strong> — six sites and fifteen assets in each ledger.</li>
+                <li>Open a work order: edit the assignment edge, move its workflow stage, log an inspection.</li>
+                <li>Watch the crew workload and SLA / safety panels recompute from the same records.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Stack</dt><dd>React 19 · Vite 7 · generated typed client</dd></div>
+                <div><dt>Entities</dt><dd>5 — Site, Asset, WorkOrder, Technician, Inspection</dd></div>
+                <div><dt>Relationships</dt><dd>4 — HAS_ASSET, HAS_WORKORDER, ASSIGNED_TO, HAS_INSPECTION</dd></div>
+                <div><dt>Workspaces</dt><dd>Apex Facilities · Harbor Mechanical</dd></div>
+                <div><dt>Added in v1.1.0</dt><dd><code>WorkOrder.slaHours</code> NUMBER · <code>WorkOrder.safetyRisk</code> ENUM</dd></div>
+              </dl>
+              <p class="app__actions">
+                <a class="btn btn--primary demo-link" data-demo="fieldledger" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · launching soon</span>
+                <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+              </p>
+              <p class="app__demotext" data-demo-note>Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.</p>
+            </div>
+
+            <figure class="shot shot--lead reveal">
+              <div class="frame">
+                <div class="frame__bar">
+                  <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="frame__url">fieldledger — Apex Facilities / overview</span>
+                </div>
+                <img src="shots/fieldledger-overview.png" width="1440" height="1000" loading="lazy" decoding="async" alt="FieldLedger dashboard for Apex Facilities: work order pipeline, technician crew workload and SLA and safety panels." />
+              </div>
+              <figcaption>Overview — the work-order pipeline, technician workload from ASSIGNED_TO edge properties, and SLA / safety panels.</figcaption>
+            </figure>
+          </div>
+
+          <div class="app__more">
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">work order — assignment edge &amp; v1.1.0 fields</span></div>
+                <img src="shots/fieldledger-workorder.png" width="1440" height="1000" loading="lazy" decoding="async" alt="FieldLedger work order detail for 'Dock door motor tripping at full travel', with technician assignment shift and planned hours, inspection log and SLA target." />
+              </div>
+              <figcaption>Work order detail — technician + shift + planned hours from the edge; SLA target and safety risk from v1.1.0.</figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">work orders — cursor pagination &amp; filters</span></div>
+                <img src="shots/fieldledger-workorders.png" width="1440" height="1000" loading="lazy" decoding="async" alt="FieldLedger work orders list with status filters, priority chips, assigned technicians and due dates." />
+              </div>
+              <figcaption>Work orders — status tabs, filters, priority and SLA chips, and cursor pagination over the generated REST API.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- ----------------------------------------------------- STOCKROOM -->
+        <article class="app" id="stockroom" aria-labelledby="stockroom-title">
+          <header class="app__head">
+            <span class="app__num" aria-hidden="true">03</span>
+            <div class="app__heading">
+              <p class="app__kicker">Inventory &amp; purchasing</p>
+              <h2 id="stockroom-title">Stockroom</h2>
+              <p class="app__tagline">Every shelf, accounted for.</p>
+            </div>
+          </header>
+
+          <div class="app__body">
+            <div class="app__text">
+              <p class="app__blurb">Inventory and purchasing for independent shops: suppliers, products, purchase orders, line items and a stock ledger. Receiving a line writes a Movement and updates <code>stockOnHand</code>; <code>ORDERS</code> edge properties carry quantity and unit cost.</p>
+              <ul class="try">
+                <li>Sign in as <strong>Cedar &amp; Co. Hardware</strong> or <strong>Volt Supply</strong> — two stores on one schema.</li>
+                <li>Browse the low-stock watchlist and the products table, including the v1.1.0 <code>binCode</code> and <code>abcClass</code> fields.</li>
+                <li>Open a purchase order, receive stock, and watch the movement ledger update.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Stack</dt><dd>Vanilla TypeScript · Vite 7 · generated typed client</dd></div>
+                <div><dt>Entities</dt><dd>4 — Supplier, Product, PurchaseOrder, Movement</dd></div>
+                <div><dt>Relationships</dt><dd>4 — SUPPLIES, HAS_PURCHASE_ORDER, ORDERS, HAS_MOVEMENT</dd></div>
+                <div><dt>Workspaces</dt><dd>Cedar &amp; Co. Hardware · Volt Supply</dd></div>
+                <div><dt>Added in v1.1.0</dt><dd><code>Product.binCode</code> STRING · <code>Product.abcClass</code> ENUM</dd></div>
+              </dl>
+              <p class="app__actions">
+                <a class="btn btn--primary demo-link" data-demo="stockroom" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · launching soon</span>
+                <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+              </p>
+              <p class="app__demotext" data-demo-note>Live demo links switch on when public demo hosting is approved. The source and screenshots are here now.</p>
+            </div>
+
+            <figure class="shot shot--lead reveal">
+              <div class="frame">
+                <div class="frame__bar">
+                  <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="frame__url">stockroom — Cedar &amp; Co. Hardware / overview</span>
+                </div>
+                <img src="shots/stockroom-overview.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Stockroom overview for Cedar and Co. Hardware: stock value, low-stock watchlist, GraphQL low-stock insight and latest movements." />
+              </div>
+              <figcaption>Overview — stock value, the low-stock watchlist, a GraphQL low-stock summary and the latest movements.</figcaption>
+            </figure>
+          </div>
+
+          <div class="app__more">
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">products — v1.1.0 bin &amp; ABC class</span></div>
+                <img src="shots/stockroom-products.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Stockroom products table with active SKUs, stock levels, v1.1.0 bin codes and ABC classes." />
+              </div>
+              <figcaption>Products — 24 active SKUs, stock levels, suppliers, and the v1.1.0 binCode + abcClass columns.</figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">purchase order — ORDERS edge properties</span></div>
+                <img src="shots/stockroom-order.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Stockroom purchase order PO-2026-0151 with supplier, line items, quantities, unit costs and goods received progress." />
+              </div>
+              <figcaption>Purchase order — line items keep quantity and unit cost on the ORDERS edge; receiving stock writes a Movement.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================== SCHEMA STORY -->
+    <section class="schema" id="schema" aria-labelledby="schema-title">
+      <div class="wrap">
+        <header class="section-head section-head--ink">
+          <p class="eyebrow eyebrow--lime"><span class="eyebrow__num">02</span>Schema story</p>
+          <h2 id="schema-title">Change the model. <em>Keep the data.</em></h2>
+          <p class="lede">Each app started at schema v1.0.0 and was then changed the way a real product changes: two new fields, an additive version, a queued migration per workspace, and a regenerated typed client. No tables were dropped and no records were rewritten by hand.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">1</span>
+            <h3>Model at v1.0.0</h3>
+            <p>Entities, fields and typed relationships in <code>schema.json</code>. Each app keeps its starting point in <code>schema.v1.json</code>.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">2</span>
+            <h3>Add, don&rsquo;t break</h3>
+            <p>v1.1.0 adds two optional fields per app and removes nothing. A schema diff classifies it as a non-breaking change.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">3</span>
+            <h3>Version &amp; migrate</h3>
+            <p><code>flxbl schema migrate --yes</code> queues one data migration per workspace; <code>migration-status</code> is polled to <code>COMPLETED</code>.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">4</span>
+            <h3>Regenerate the client</h3>
+            <p><code>flxbl generate</code> refreshes the typed client at schemaVersion 1.1.0, and the UI ships the new fields.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">5</span>
+            <h3>Keep the history</h3>
+            <p>The admin shows v1.1.0 as ACTIVE and v1.0.0 as SUPERSEDED — the change is visible, not a mystery.</p>
+          </li>
+        </ol>
+
+        <div class="schema-board">
+          <article class="schema-card">
+            <p class="schema-card__app">RelayDesk</p>
+            <p class="schema-card__vers"><span class="ver">v1.0.0</span><span class="ver-arrow" aria-hidden="true">→</span><span class="ver ver--new">v1.1.0</span></p>
+            <p class="schema-card__label">Added in v1.1.0</p>
+            <ul class="chips">
+              <li><code>Feedback.targetQuarter</code><span>STRING</span></li>
+              <li><code>Feedback.confidence</code><span>ENUM</span></li>
+            </ul>
+            <p class="schema-card__mig"><span class="dot dot--lime" aria-hidden="true"></span>2 / 2 migrations <strong>COMPLETED</strong> · 24 + 27 nodes processed</p>
+          </article>
+          <article class="schema-card">
+            <p class="schema-card__app">FieldLedger</p>
+            <p class="schema-card__vers"><span class="ver">v1.0.0</span><span class="ver-arrow" aria-hidden="true">→</span><span class="ver ver--new">v1.1.0</span></p>
+            <p class="schema-card__label">Added in v1.1.0</p>
+            <ul class="chips">
+              <li><code>WorkOrder.slaHours</code><span>NUMBER</span></li>
+              <li><code>WorkOrder.safetyRisk</code><span>ENUM</span></li>
+            </ul>
+            <p class="schema-card__mig"><span class="dot dot--lime" aria-hidden="true"></span>2 / 2 migrations <strong>COMPLETED</strong> · 18/18 + 17/17 nodes</p>
+          </article>
+          <article class="schema-card">
+            <p class="schema-card__app">Stockroom</p>
+            <p class="schema-card__vers"><span class="ver">v1.0.0</span><span class="ver-arrow" aria-hidden="true">→</span><span class="ver ver--new">v1.1.0</span></p>
+            <p class="schema-card__label">Added in v1.1.0</p>
+            <ul class="chips">
+              <li><code>Product.binCode</code><span>STRING</span></li>
+              <li><code>Product.abcClass</code><span>ENUM</span></li>
+            </ul>
+            <p class="schema-card__mig"><span class="dot dot--lime" aria-hidden="true"></span>2 / 2 migrations <strong>COMPLETED</strong> · 23/23 products backfilled per store</p>
+          </article>
+        </div>
+
+        <div class="schema-admin">
+          <figure class="shot shot--ink shot--lead reveal">
+            <div class="frame">
+              <div class="frame__bar">
+                <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame__url">FLXBL admin — RelayDesk schema editor</span>
+                <span class="frame__tag">v1.1.0 · ACTIVE</span>
+              </div>
+              <img src="shots/admin-schema-editor.png" width="1440" height="1000" loading="lazy" decoding="async" alt="FLXBL admin schema editor showing RelayDesk v1.1.0 as a graph of Client, Project, Feedback and Comment with HAS_PROJECT, HAS_FEEDBACK and HAS_COMMENT relationships." />
+            </div>
+            <figcaption>The same schema in the FLXBL admin: RelayDesk v1.1.0 ACTIVE as a graph — four entities, three relationships, and the two fields added by the v1.1.0 migration.</figcaption>
+          </figure>
+          <figure class="shot shot--ink reveal">
+            <div class="frame">
+              <div class="frame__bar">
+                <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame__url">admin — version history</span>
+              </div>
+              <img src="shots/admin-schemas.png" width="1440" height="1000" loading="lazy" decoding="async" alt="FLXBL admin schema inventory showing RelayDesk v1.1.0 ACTIVE and v1.0.0 SUPERSEDED." />
+            </div>
+            <figcaption>Version history stays in the admin: v1.1.0 ACTIVE, v1.0.0 SUPERSEDED.</figcaption>
+          </figure>
+        </div>
+
+        <div class="schema-notes">
+          <p><strong>Same schema, two isolated workspaces.</strong> Every app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks in the December build audit passed.</p>
+          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 showcase workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history. Migration IDs and processed-node counts are in each app&rsquo;s README; the machine-readable checks are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>.</p>
+          <p class="schema-notes__fine">Honest detail: the migrations added the fields and preserved existing records. Values for the new fields were then filled in by each app&rsquo;s idempotent backfill script (for example, 23/23 Stockroom products got a bin and ABC class).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== UNDER THE HOOD -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__num">03</span>Under the hood</p>
+          <h2 id="how-title">One schema in. <em>Every surface out.</em></h2>
+          <p class="lede">No hand-written endpoints live in any of the three apps. The UI calls generated REST and GraphQL from a typed client; the schema is the contract.</p>
+        </header>
+
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="how-card__num">A</span>
+            <h3>One schema → every API</h3>
+            <p>Dynamic REST with filters, full-text search, cursor pagination and counts; GraphQL for aggregates and relationship traversal; a typed TypeScript client generated from the same schema.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__num">B</span>
+            <h3>Graph-native, not bolted on</h3>
+            <p>Relationships are typed edges and edge properties are first-class: <code>ASSIGNED_TO { shift plannedHours }</code>, <code>ORDERS { quantity unitCost }</code>, <code>HAS_FEEDBACK</code>, <code>HAS_MOVEMENT</code>. Linked-context panels read straight from the graph.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__num">C</span>
+            <h3>A typed client you can hold</h3>
+            <p>The generated <code>TypedFlxblClient</code> from <code>@sarbu89/client</code> wraps every entity and relationship helper. Regenerate after a schema change and <code>npm run typecheck</code> becomes the contract check.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__num">D</span>
+            <h3>Workspace auth, tenant-scoped data</h3>
+            <p>Users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. Switch workspace and the other tenant&rsquo;s data takes over.</p>
+          </article>
+        </div>
+
+        <figure class="code-panel reveal">
+          <div class="code-panel__bar">
+            <span class="mono-label">GraphQL · RelayDesk overview insight</span>
+            <span class="code-panel__tag">real query from relaydesk/src/routes/Overview.svelte</span>
+          </div>
+          <pre><code><span class="c-dim">query</span> RelayDeskOverviewInsight {
+  openAggregate: <span class="c-key">feedbacksAggregate</span>(
+    where: { OR: [{ status: new }, { status: triage }, { status: planned }, { status: in_progress }] }
+  ) {
+    count
+    _sum { voteCount }
+    _avg { voteCount }
+  }
+  topOpen: <span class="c-key">feedbacks</span>(
+    where: { OR: [{ status: new }, { status: triage }, { status: planned }, { status: in_progress }] }
+    orderBy: [{ field: <span class="c-str">"voteCount"</span>, direction: DESC }]
+    limit: 5
+  ) {
+    id title voteCount status priority targetQuarter confidence
+  }
+}</code></pre>
+          <figcaption>The &ldquo;What the votes are saying&rdquo; panel on RelayDesk&rsquo;s overview is this query, run against the signed-in workspace. <code>targetQuarter</code> and <code>confidence</code> are the fields added in v1.1.0.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========================================================== VERIFY -->
+    <section class="verify" id="verify" aria-labelledby="verify-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__num">04</span>Verify</p>
+          <h2 id="verify-title">Read the receipts <em>yourself.</em></h2>
+          <p class="lede">Everything on this page points at a file in the public repository: schemas, seed scripts, generated clients, Playwright specs, migration evidence and the screenshots used here.</p>
+        </header>
+
+        <div class="receipts">
+          <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase" rel="noopener">
+            <span class="receipt__label">Public repository</span>
+            <span class="receipt__title">sarbu89/flxbl-showcase <span aria-hidden="true">↗</span></span>
+            <span class="receipt__desc">All three apps, the two extra apps, schemas, tests and docs.</span>
+          </a>
+          <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/SHOWCASE-REPORT.md" rel="noopener">
+            <span class="receipt__label">Build &amp; audit report</span>
+            <span class="receipt__title">docs/SHOWCASE-REPORT.md <span aria-hidden="true">↗</span></span>
+            <span class="receipt__desc">What was built, what held up, what the December audit found.</span>
+          </a>
+          <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">
+            <span class="receipt__label">Machine-readable evidence</span>
+            <span class="receipt__title">docs/audit-evidence.json <span aria-hidden="true">↗</span></span>
+            <span class="receipt__desc">Per-tenant schema version, record counts and isolation checks.</span>
+          </a>
+          <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/FINDINGS-probe.md" rel="noopener">
+            <span class="receipt__label">The adversarial pass</span>
+            <span class="receipt__title">docs/FINDINGS-probe.md <span aria-hidden="true">↗</span></span>
+            <span class="receipt__desc">19 probe findings with repros — kept as the historical build record.</span>
+          </a>
+        </div>
+
+        <div class="verify-grid">
+          <div class="verify-card">
+            <p class="mono-label">Schemas</p>
+            <ul class="linklist">
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/relaydesk/schema.v2.json" rel="noopener">RelayDesk — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/fieldledger/schema.v2.json" rel="noopener">FieldLedger — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/stockroom/schema.v2.json" rel="noopener">Stockroom — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+          <div class="verify-card">
+            <p class="mono-label">Per-app build notes</p>
+            <ul class="linklist">
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/relaydesk/README.md" rel="noopener">RelayDesk README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/fieldledger/README.md" rel="noopener">FieldLedger README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/stockroom/README.md" rel="noopener">Stockroom README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+          <div class="verify-card">
+            <p class="mono-label">Also in the repo — not part of the public demo</p>
+            <ul class="linklist">
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/tree/main/shiftkind" rel="noopener">ShiftKind — volunteer coordination · Vue 3 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/tree/main/hireloop" rel="noopener">HireLoop — recruitment / ATS · Preact <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/LEAD-VERIFICATION.md" rel="noopener">Lead verification — builds, E2E, audit results <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="demo-access">
+          <summary>Demo accounts &amp; password</summary>
+          <div class="demo-access__body">
+            <p>Each app&rsquo;s sign-in screen lists both workspaces as one-click cards. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below.</p>
+            <div class="table-scroll" role="region" aria-label="Demo accounts" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">App</th><th scope="col">Workspace</th><th scope="col">Email</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" rowspan="2">RelayDesk</th><td>Northwind Digital</td><td><code>relaydesk.northwind@example.com</code></td></tr>
+                  <tr><td>Bluepeak Studio</td><td><code>relaydesk.bluepeak@example.com</code></td></tr>
+                  <tr><th scope="row" rowspan="2">FieldLedger</th><td>Apex Facilities</td><td><code>fieldledger.apex@example.com</code></td></tr>
+                  <tr><td>Harbor Mechanical</td><td><code>fieldledger.harbor@example.com</code></td></tr>
+                  <tr><th scope="row" rowspan="2">Stockroom</th><td>Cedar &amp; Co. Hardware</td><td><code>stockroom.cedar@example.com</code></td></tr>
+                  <tr><td>Volt Supply</td><td><code>stockroom.volt@example.com</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="demo-access__note">All data is fictional. Demo workspaces are writable so you can try the product — please don&rsquo;t enter real or personal data.</p>
+          </div>
+        </details>
+
+        <p class="verify__note">The 19 Dec 2026 build audit and its findings are kept in the repo under <code>/docs</code> as a historical record. The short version: real apps, real schema evolution, one public repo — and a list of things the audit found, most of which the relaunch hardening sprint addresses. If you are evaluating FLXBL, read the report; nothing here is a customer logo wall.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__top">
+        <div>
+          <a class="brand brand--footer" href="./" aria-label="FLXBL Showcase home">
+            <svg class="brand__mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="26" height="26" rx="6" fill="#f4f1e8" />
+              <path d="M8 9h12M8 9l6 11M20 9l-6 11" stroke="#0b0c0e" stroke-opacity=".55" stroke-width="1.3" fill="none" />
+              <circle cx="8" cy="9" r="2.4" fill="#0b0c0e" />
+              <circle cx="20" cy="9" r="2.4" fill="#ff5a1f" />
+              <circle cx="14" cy="20" r="2.4" fill="#0b0c0e" />
+            </svg>
+            <span class="brand__name">FLXBL</span>
+            <span class="brand__sub">Showcase</span>
+          </a>
+          <p class="site-footer__line">The backend that keeps up with your data model.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="https://getflxbl.com" rel="noopener">getflxbl.com</a>
+          <a href="https://getflxbl.com/docs/" rel="noopener">Docs</a>
+          <a href="https://github.com/sarbu89/flxbl-showcase" rel="noopener">GitHub</a>
+          <a href="mailto:hello@getflxbl.com">hello@getflxbl.com</a>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <p>Showcase code is public. The server source is private; the CLI and TypeScript SDK are MIT on npm (<code>@sarbu89/cli</code>, <code>@sarbu89/client</code>).</p>
+        <p>Demo data is fictional · Built December 2026 · Screenshots captured 24 Dec 2026.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="gallery.config.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

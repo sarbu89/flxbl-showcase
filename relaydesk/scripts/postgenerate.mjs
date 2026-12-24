@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deterministic post-codegen step for FLXBL CLI 0.9.0 + @flxbl-dev/client 0.6.0.
+ * Deterministic post-codegen step for FLXBL CLI 0.9.0 + @sarbu89/client 0.6.0.
  *
  * The generated `client.ts` narrows the untyped relationship list result with an
  * `as Promise<{ items: ... }>` cast. TypeScript 5.9 rejects that cast with TS2352

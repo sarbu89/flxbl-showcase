@@ -1,5 +1,11 @@
 # FLXBL Capability Map — independent probe (2026-12-19)
 
+> **Historical build record — 19 Dec 2026.** Written before the 24 Dec 2026 relaunch pass: the
+> `@flxbl-dev/*` package names, localhost-only hub and audit findings reflect that moment. The
+> current front page is [`../README.md`](../README.md); the relaunch record is
+> [`relaunch-2026-12-24.md`](relaunch-2026-12-24.md). Findings here are the December audit record —
+> several were addressed in the relaunch hardening sprint tracked in the private monolith repo.
+
 Scope: cross-cutting capabilities of local FLXBL (`localhost:3001`, admin UI `:5173`, MailDev `:1080`) validated on probe tenant **Probe Alpha** (schema `Showcase Capability Probe`, evolved v1.0.0 → v1.3.0) and foreign tenant **Lead CLI Probe** (read-only JWT + 2 deleted scratch nodes). Detailed evidence: [FINDINGS-probe.md](./FINDINGS-probe.md); raw evidence `probe/evidence/`; repro scripts `probe/scripts/`.
 
 **Status legend:** ✅ VERIFIED (works as documented) · ⚠️ PARTIAL (works with caveat/gap) · ❌ FAILED (confirmed defect/mismatch) · ❓ UNVERIFIED (not tested / blocked)

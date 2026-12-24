@@ -13,7 +13,7 @@
     "patchGenerated": "node scripts/patch-generated.mjs"
   },
   "dependencies": {
-    "@flxbl-dev/client": "^0.6.0",
+    "@sarbu89/client": "^0.7.0",
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",

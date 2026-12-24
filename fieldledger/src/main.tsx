@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { FlxblApiError, FlxblAuthError } from '@flxbl-dev/client';
+import { FlxblApiError, FlxblAuthError } from '@sarbu89/client';
 import '@fontsource-variable/archivo';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';

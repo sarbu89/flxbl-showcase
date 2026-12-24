@@ -130,7 +130,7 @@
         orderDirection: spec.direction,
       });
       if (seq !== requestSeq) return;
-      items = res.edges.map((e) => e.node);
+      items = (res.edges ?? []).map((e) => e.node);
       pageInfo = { hasNextPage: !!res.pageInfo?.hasNextPage, endCursor: res.pageInfo?.endCursor ?? null };
       if (q) {
         totalCount = null;
@@ -176,7 +176,7 @@
       });
       if (seq !== requestSeq) return;
       const seen = new Set(items.map((i) => i.id));
-      const next = res.edges.map((e) => e.node).filter((n) => !seen.has(n.id));
+      const next = (res.edges ?? []).map((e) => e.node).filter((n) => !seen.has(n.id));
       items = [...items, ...next];
       pageInfo = { hasNextPage: !!res.pageInfo?.hasNextPage, endCursor: res.pageInfo?.endCursor ?? null };
     } catch (e) {

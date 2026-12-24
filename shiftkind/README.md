@@ -265,7 +265,7 @@ FINDINGS.md                                       FLXBL bugs/misalignments + fix
 - **E2E adds records**: the happy-path/extras tests create uniquely named `E2E …` programs/volunteers/shifts
   in the Riverside tenant (they do not delete them). Seed state itself is untouched; re-running E2E is safe.
 - **Known FLXBL limitations this app works around** (not app bugs): REST `/query` ignores `select`; JSON
-  filter values must be correctly typed; `@flxbl-dev/client` 0.6.0 needs `fetch` bound to `window`; generated
+  filter values must be correctly typed; `@sarbu89/client` 0.6.0 (the old `@flxbl-dev` package) needed `fetch` bound to `window` — fixed upstream in 0.7.0; generated
   relationship casts fail strict TS (patched by `scripts/postgenerate.mjs`); register-ip throttle blocked
   concurrent showcase provisioning (lead cleared derived throttle state). See `FINDINGS.md`.
 

@@ -1,7 +1,7 @@
 import { createContext } from 'preact';
 import type { ComponentChildren } from 'preact';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { FlxblAuthError } from '@flxbl-dev/client';
+import { FlxblAuthError } from '@sarbu89/client';
 import {
   createFlxblClient,
   type Application,
@@ -35,7 +35,7 @@ export function makeClient(accessToken: string): TypedFlxblClient {
   // Same-origin /api is proxied to the local FLXBL API by Vite. The JWT is the
   // only credential in the browser bundle — never a data-plane API key.
   //
-  // Workaround for @flxbl-dev/client 0.6.0: it stores `globalThis.fetch` and
+  // Workaround for @sarbu89/client 0.6.0: it stores `globalThis.fetch` and
   // then invokes it as `this.fetchFn(...)`, which throws "Illegal invocation"
   // in browsers. Passing a bound fetch keeps the SDK usable in the browser.
   const boundFetch: typeof fetch = window.fetch.bind(window);

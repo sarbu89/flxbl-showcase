@@ -27,7 +27,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FlxblClient } from '@flxbl-dev/client';
+import { FlxblClient } from '@sarbu89/client';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'provision.config.json'), 'utf8'));

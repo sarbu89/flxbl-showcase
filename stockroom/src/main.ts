@@ -1,3 +1,4 @@
+import { SHOWCASE_HUB_URL } from './lib/links';
 import './styles.css';
 import { currentSession, clearSession, restoreSession, type Session } from './lib/api.ts';
 import { parseRoute, type RouteInfo } from './lib/nav.ts';
@@ -77,7 +78,7 @@ function ensureShell(session: Session): void {
           </span>
         </div>
         <button type="button" class="btn btn-side" id="switch-workspace" data-testid="switch-workspace">${icon('switch', 15)} Switch workspace</button>
-        <a class="hub-link" href="http://localhost:5180/">Showcase hub ${icon('external', 12)}</a>
+        <a class="hub-link" href="${SHOWCASE_HUB_URL}">Showcase hub ${icon('external', 12)}</a>
       </div>
     </aside>
 

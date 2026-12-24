@@ -1,4 +1,4 @@
-import type { QueryOptions } from '@flxbl-dev/client';
+import type { QueryOptions } from '@sarbu89/client';
 import type { Program, Shift, Volunteer, Signup } from '../flxbl/_generated';
 import { useDb, currentTenantId } from './db';
 import { friendlyError } from './errors';
@@ -280,7 +280,7 @@ export async function loadShiftsPage(opts: {
     first: opts.first,
     after: opts.after || undefined,
   });
-  const pageNodes = res.edges.map((edge) => edge.node);
+  const pageNodes = (res.edges ?? []).map((edge) => edge.node);
 
   // One GraphQL snapshot enriches the page with program attribution + rosters
   // without fanning out REST relationship calls. If the insight query fails we
@@ -295,7 +295,7 @@ export async function loadShiftsPage(opts: {
     (node) => snap?.shiftById.get(node.id) ?? { ...node, program: null, roster: [] },
   );
 
-  const endCursor = res.pageInfo?.endCursor ?? res.edges[res.edges.length - 1]?.cursor ?? null;
+  const endCursor = res.pageInfo?.endCursor ?? res.edges?.[res.edges.length - 1]?.cursor ?? null;
   const hasMore = res.pageInfo?.hasNextPage ?? false;
   return { shifts, hasMore, endCursor };
 }

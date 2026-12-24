@@ -99,13 +99,14 @@ export function Pipeline() {
         setPages((prev) => {
           const next = [...prev];
           next[pageIndex] = {
-            apps: res.edges.map((e) => e.node),
+            apps: (res.edges ?? []).map((e) => e.node),
             endCursor: res.pageInfo?.endCursor ?? null,
             hasNext: !!res.pageInfo?.hasNextPage,
           };
           return next;
         });
-        if (typeof res.totalCount === 'number') setTotal(res.totalCount);
+        // @sarbu89/client 0.7.0 exposes the cursor connection's totalCount as `count`.
+        if (typeof res.count === 'number') setTotal(res.count);
       })
       .catch((err) => {
         if (!alive) return;

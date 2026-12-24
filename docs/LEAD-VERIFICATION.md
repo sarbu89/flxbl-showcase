@@ -1,5 +1,11 @@
 # Lead integration verification (19 Dec 2026, ~13:36–13:58 CET)
 
+> **Historical build record — 19 Dec 2026.** Written before the 24 Dec 2026 relaunch pass: the
+> `@flxbl-dev/*` package names, localhost-only hub and audit findings reflect that moment. The
+> current front page is [`../README.md`](../README.md); the relaunch record is
+> [`relaunch-2026-12-24.md`](relaunch-2026-12-24.md). Findings here are the December audit record —
+> several were addressed in the relaunch hardening sprint tracked in the private monolith repo.
+
 Everything below was run **from `~/Developer/flxbl-showcase/<app>` after syncing the builders' final
 trees**, not from staging. The lead also re-ran the portfolio audit after all E2E runs.
 
@@ -85,7 +91,7 @@ All five apps were exercised as a real user in a Chrome **incognito window via w
 ## 7. Still not verified / honest gaps
 
 - The Compose `backend`/`frontend` containers were not built/started (ports 3001/5173 were already
-  used by the hot-reload dev servers); the Docker data plane + local dev servers were used (see `STACK.md`).
+  used by the hot-reload dev servers); the Docker data plane + local dev servers were used (see the `STACK.md` snapshot in git history).
 - Probe coverage limits stand: webhook delivery/signature/retry could not be exercised (SSRF guard
   requires public HTTPS), migration failure/retry and activation races, unique constraints.
 - E2E tests are additive in HireLoop/ShiftKind/FieldLedger — some E2E-created rows remain (counts in

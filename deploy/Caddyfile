@@ -1,0 +1,74 @@
+# FLXBL Showcase — Caddy v2 site for www/gallery + the 3 demo apps + same-origin API proxy.
+#
+# One host serves everything under subpaths so the apps can keep calling `/api/v1/...`
+# without any CORS setup or app config change:
+#
+#   https://showcase.getflxbl.com/               → gallery/            (static)
+#   https://showcase.getflxbl.com/relaydesk/     → deploy/site/relaydesk/    (Svelte SPA, hash routes)
+#   https://showcase.getflxbl.com/fieldledger/   → deploy/site/fieldledger/  (React SPA, history routes)
+#   https://showcase.getflxbl.com/stockroom/     → deploy/site/stockroom/    (vanilla TS SPA, hash routes)
+#   https://showcase.getflxbl.com/api/*          → FLXBL_API_UPSTREAM (default https://api.getflxbl.com)
+#
+# Env (set in deploy/.env, passed by docker-compose.yml):
+#   SHOWCASE_DOMAIN      showcase.getflxbl.com   (Caddy needs DNS to point here; auto HTTPS via ACME)
+#   ACME_EMAIL           hello@getflxbl.com
+#   FLXBL_API_UPSTREAM   https://api.getflxbl.com
+#
+# Local HTTP smoke without TLS: SHOWCASE_DOMAIN=:5191 (see deploy/README.md).
+
+{
+	email {$ACME_EMAIL:hello@getflxbl.com}
+}
+
+{$SHOWCASE_DOMAIN:showcase.getflxbl.com} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# ---- FLXBL API, same origin for all three apps -------------------------
+	@api path /api/*
+	handle @api {
+		reverse_proxy {$FLXBL_API_UPSTREAM:https://api.getflxbl.com} {
+			header_up Host {upstream_hostport}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	# ---- Canonical trailing slashes for the app subpaths --------------------
+	redir /relaydesk /relaydesk/ 308
+	redir /fieldledger /fieldledger/ 308
+	redir /stockroom /stockroom/ 308
+
+	# ---- RelayDesk (Svelte 5, hash routing) ---------------------------------
+	handle_path /relaydesk/* {
+		root * /srv/apps/relaydesk
+		try_files {path} /index.html
+		file_server
+	}
+
+	# ---- FieldLedger (React 19, BrowserRouter + basename) --------------------
+	handle_path /fieldledger/* {
+		root * /srv/apps/fieldledger
+		try_files {path} /index.html
+		file_server
+	}
+
+	# ---- Stockroom (vanilla TS, hash routing) --------------------------------
+	handle_path /stockroom/* {
+		root * /srv/apps/stockroom
+		try_files {path} /index.html
+		file_server
+	}
+
+	# ---- Gallery / hub at the site root --------------------------------------
+	handle {
+		root * /srv/gallery
+		try_files {path} /index.html
+		file_server
+	}
+}

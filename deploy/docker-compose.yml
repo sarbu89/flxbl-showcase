@@ -1,0 +1,36 @@
+# FLXBL Showcase — gallery + three demo apps, served by Caddy with automatic HTTPS.
+#
+#   cp deploy/.env.example deploy/.env      # then edit SHOWCASE_DOMAIN / FLXBL_API_UPSTREAM
+#   bash deploy/build-apps.sh               # builds relaydesk / fieldledger / stockroom into deploy/site/
+#   node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
+#
+# Public deployment is OWNER-GATED. Nothing here deploys by itself.
+# Local HTTP dry-run (no TLS): add SHOWCASE_DOMAIN=:5191 in deploy/.env and see README.
+
+name: flxbl-showcase
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SHOWCASE_DOMAIN: ${SHOWCASE_DOMAIN:-showcase.getflxbl.com}
+      ACME_EMAIL: ${ACME_EMAIL:-hello@getflxbl.com}
+      FLXBL_API_UPSTREAM: ${FLXBL_API_UPSTREAM:-https://api.getflxbl.com}
+    extra_hosts:
+      # Lets a local dry-run proxy to a FLXBL API on the host (e.g. http://host.docker.internal:3001).
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../gallery:/srv/gallery:ro
+      - ./site:/srv/apps:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

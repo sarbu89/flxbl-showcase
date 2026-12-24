@@ -27,7 +27,7 @@ export function getClient(): TypedFlxblClient {
     client = createFlxblClient({
       instanceUrl: window.location.origin,
       accessToken: session.token,
-      // @flxbl-dev/client 0.6.0 stores the fetch reference and invokes it as a
+      // @sarbu89/client 0.6.0 stores the fetch reference and invokes it as a
       // method (this.fetchFn(...)), which Chrome rejects with "Illegal invocation".
       // Wrapping it restores a valid Window receiver. See FINDINGS.md.
       fetch: (input, init) => globalThis.fetch(input, init),

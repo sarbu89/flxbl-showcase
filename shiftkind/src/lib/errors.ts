@@ -1,4 +1,4 @@
-import { FlxblApiError, FlxblValidationError } from '@flxbl-dev/client';
+import { FlxblApiError, FlxblValidationError } from '@sarbu89/client';
 
 /** Human-friendly text for FLXBL client errors (validation details when present). */
 export function friendlyError(e: unknown, fallback = 'Something went wrong. Please try again.'): string {

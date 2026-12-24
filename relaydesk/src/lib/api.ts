@@ -1,4 +1,4 @@
-import { FlxblApiError, FlxblAuthError } from '@flxbl-dev/client';
+import { FlxblApiError, FlxblAuthError } from '@sarbu89/client';
 import { expireSession } from './session.svelte';
 
 /** Human-friendly error text for FLXBL API failures; 401s end the session. */

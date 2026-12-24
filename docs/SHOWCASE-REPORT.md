@@ -1,8 +1,14 @@
 # FLXBL Showcase — Consolidated Report & Remediation Plan
 
+> **Historical build record — 19 Dec 2026.** Written before the 24 Dec 2026 relaunch pass: the
+> `@flxbl-dev/*` package names, localhost-only hub and audit findings reflect that moment. The
+> current front page is [`../README.md`](../README.md); the relaunch record is
+> [`relaunch-2026-12-24.md`](relaunch-2026-12-24.md). Findings here are the December audit record —
+> several were addressed in the relaunch hardening sprint tracked in the private monolith repo.
+
 **Date:** 19 December 2026 (Europe/Amsterdam) · **Memory session:** `flxbl:session:2026-12-19-flxbl-showcase`
-**Stack:** local FLXBL at `http://localhost:3001` + admin UI `http://localhost:5173` · **Hub:** `http://localhost:5180/`
-**Companion evidence:** [`PLAN.md`](./PLAN.md) · [`STACK.md`](./STACK.md) · [`LEAD-VERIFICATION.md`](./LEAD-VERIFICATION.md) · [`CAPABILITY-MAP.md`](./CAPABILITY-MAP.md) · [`FINDINGS-probe.md`](./FINDINGS-probe.md) · [`audit-evidence.json`](./audit-evidence.json)
+**Stack:** local FLXBL at `http://localhost:3001` + admin UI `http://localhost:5173` · **Hub (then):** localhost `:5180` — replaced by `gallery/` in the 24 Dec relaunch
+**Companion evidence:** [`PLAN.md`](./PLAN.md) · [`LEAD-VERIFICATION.md`](./LEAD-VERIFICATION.md) · [`CAPABILITY-MAP.md`](./CAPABILITY-MAP.md) · [`FINDINGS-probe.md`](./FINDINGS-probe.md) · [`audit-evidence.json`](./audit-evidence.json)
 
 ---
 
@@ -66,7 +72,7 @@ programme→shift→signup←volunteer; client→job→application←candidate; 
 
 ## 3. Local stack — what was actually used
 
-`docs/STACK.md` has the verification detail. In short, the stack was already running and healthy; we
+The local stack snapshot (`docs/STACK.md`) had the verification detail (removed in the 24 Dec pass). In short, the stack was already running and healthy; we
 verified and used it, and the **Docker Compose data plane** was the Docker part:
 
 | Layer | What ran |
@@ -81,7 +87,7 @@ verified and used it, and the **Docker Compose data plane** was the Docker part:
 **Honest caveat:** `docker-compose.yml` also defines containerized backend/frontend services, but ports
 3001/5173 were already occupied by the hot-reload dev servers, so we used the repository's documented
 dev mode (**Docker data services + local backend/frontend dev servers**). No containerised app image
-was built. See `STACK.md`.
+was built. See the `STACK.md` snapshot in git history (removed in the 24 Dec pass).
 
 Operational facts that mattered:
 - **MailDev** REST list is `/api/email`; activation codes are read from there.
@@ -402,7 +408,7 @@ backend for exactly this class of product.
 ## 10. Limits & what was not verified
 
 - Containerized Compose `backend`/`frontend` were not built/started (ports were occupied by the dev
-  servers). Data plane was Docker; app processes local. See `STACK.md`.
+  servers). Data plane was Docker; app processes local. See the `STACK.md` snapshot in git history (removed in the 24 Dec pass).
 - Probe coverage limits: webhook delivery/signature/retry (local targets blocked by SSRF guard; we did
   not send to external URLs), migration-failure/retry, activation race, unique constraints.
 - Viewer-role / API-key integration demos were skipped by builders after the probe's RBAC/invite

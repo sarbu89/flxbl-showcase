@@ -70,10 +70,13 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { error: Error
   }
 }
 
+// Built with `--base=/fieldledger/` for the public showcase deploy; `/` in local dev.
+const routerBase = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export function App() {
   return (
     <AppErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBase}>
         <AuthProvider>
           <ToastProvider>
             <Routes>

@@ -16,7 +16,7 @@ export function useDb(): TypedFlxblClient {
       client: createFlxblClient({
         instanceUrl: window.location.origin,
         accessToken: token,
-        // @flxbl-dev/client 0.6.0 stores the bare fetch and calls it as a method
+        // @sarbu89/client 0.6.0 stores the bare fetch and calls it as a method
         // of the client, which triggers "Illegal invocation" in browsers. Binding
         // it to window keeps fetch's receiver correct (see FINDINGS.md).
         fetch: (input, init) => window.fetch(input, init),

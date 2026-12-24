@@ -44,7 +44,7 @@
   },
   "verification": {
     "command": "flxbl schema migrate --file schema.v2.json --yes --json; flxbl schema migration-status <id> --json",
-    "cli": "@flxbl-dev/cli@0.9.0",
+    "cli": "@sarbu89/cli@0.9.0",
     "result": "both migrations COMPLETED; client regenerated at schemaVersion 1.1.0; seed backfilled 23/23 Products per tenant with binCode + abcClass"
   }
 }

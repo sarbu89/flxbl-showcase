@@ -1,5 +1,11 @@
 # FLXBL Showcase — Portfolio Plan
 
+> **Historical build record — 19 Dec 2026.** Written before the 24 Dec 2026 relaunch pass: the
+> `@flxbl-dev/*` package names, localhost-only hub and audit findings reflect that moment. The
+> current front page is [`../README.md`](../README.md); the relaunch record is
+> [`relaunch-2026-12-24.md`](relaunch-2026-12-24.md). Findings here are the December audit record —
+> several were addressed in the relaunch hardening sprint tracked in the private monolith repo.
+
 > Session: 2026-12-19. Goal: prove FLXBL as the backend for real-world, multi-tenant
 > products, exercised through the FLXBL CLI, generated typed client, Dynamic REST,
 > GraphQL, schema evolution and tenant isolation — and record product findings in

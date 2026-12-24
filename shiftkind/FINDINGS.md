@@ -1,5 +1,11 @@
 # ShiftKind — FLXBL findings
 
+> **Historical build record — 19 Dec 2026.** Package names (`@flxbl-dev/*`) and the old
+> localhost-only hub reflect the state at build time; the current scope is `@sarbu89/*` and the
+> public front door is the gallery in [`../gallery/`](../gallery/). Several findings below were
+> addressed in the relaunch hardening sprint — read this as the audit record, not current status.
+> See [`../docs/relaunch-2026-12-24.md`](../docs/relaunch-2026-12-24.md).
+
 Findings discovered while building, seeding, migrating and verifying ShiftKind (Vue 3 + Vite + TS on the local
 FLXBL stack, 2026-12-19). Every item recorded in the FLXBL memory graph is linked to component
 `showcase-shiftkind` and session `flxbl:session:2026-12-19-flxbl-showcase`. No tokens/keys are stored here.

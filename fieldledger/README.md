@@ -41,7 +41,7 @@ Prerequisites: the local FLXBL stack up on `:3001`; Node 22+; npm. `node_modules
 
 ```bash
 cd ~/Developer/flxbl-showcase/fieldledger
-npm install --cache /tmp/flxbl-showcase-npm-cache     # react 19, vite 7, @flxbl-dev/client 0.6.0, @playwright/test 1.59.1
+npm install --cache /tmp/flxbl-showcase-npm-cache     # react 19, vite 7, @sarbu89/client 0.7.0, @playwright/test 1.59.1
 nohup npm run dev -- --port 5182 --strictPort > .dev.log 2>&1 &
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:5182/
 ```
@@ -204,8 +204,8 @@ walkthrough (reported to the lead).
 See **[FINDINGS.md](FINDINGS.md)** for repros, expected/actual, impact and fix plans. Headlines encountered while
 building FieldLedger:
 
-1. `@flxbl-dev/client` 0.6.0 calls `fetch` detached → **"Illegal invocation"** in the browser unless every caller
-   passes `fetch: (i, init) => window.fetch(i, init)` (tracked as `flxbl:work:showcase-relaydesk-client-fetch-binding`).
+1. The SDK’s 0.6.0 release (then published under the old `@flxbl-dev` scope) called `fetch` detached → **"Illegal invocation"** in the browser unless every caller
+   passes `fetch: (i, init) => window.fetch(i, init)` (tracked as `flxbl:work:showcase-relaydesk-client-fetch-binding`; fixed upstream in `@sarbu89/client@0.7.0`).
 2. `flxbl generate` 0.9.0 emits relationship-list casts that fail `tsc --noEmit` under TypeScript 5.9 (**TS2352**)
    (tracked as `showcase-relaydesk-codegen-ts2352` / `showcase-shiftkind-codegen-ts2352`; patched with
    `scripts/patch-generated.mjs`).

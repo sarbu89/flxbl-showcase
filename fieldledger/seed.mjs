@@ -9,7 +9,7 @@
  *   3. node seed.mjs --apply-v2    # backfills the v2 WorkOrder fields on seeded jobs
  *
  * The script uses the generated client's runtime base (`FlxblClient` from
- * @flxbl-dev/client) with each tenant's JWT so the payload is validated
+ * @sarbu89/client) with each tenant's JWT so the payload is validated
  * against the live tenant schema. Existing records are matched on natural keys
  * (site name, asset serial, technician email, work-order title) so re-running
  * never duplicates data. No secrets are printed.
@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FlxblClient } from '@flxbl-dev/client';
+import { FlxblClient } from '@sarbu89/client';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APPLY_V2 = process.argv.slice(2).includes('--apply-v2');

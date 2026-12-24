@@ -1,5 +1,11 @@
 # FLXBL Capability Probe — Findings (adversarial QA)
 
+> **Historical build record — 19 Dec 2026.** Written before the 24 Dec 2026 relaunch pass: the
+> `@flxbl-dev/*` package names, localhost-only hub and audit findings reflect that moment. The
+> current front page is [`../README.md`](../README.md); the relaunch record is
+> [`relaunch-2026-12-24.md`](relaunch-2026-12-24.md). Findings here are the December audit record —
+> several were addressed in the relaunch hardening sprint tracked in the private monolith repo.
+
 Session: 2026-12-19 (Europe/Amsterdam) · Agent: **probe** (capability probe / adversarial QA)
 Scope: independent cross-cutting validation of the local FLXBL stack (`http://localhost:3001`, admin UI `http://localhost:5173`, MailDev `localhost:1080`), on the probe-owned tenant **Probe Alpha** (`showcase.probe.alpha@example.com`), the lead-owned foreign tenant **Lead CLI Probe** (JWT only, read-only except two scratch nodes for the cross-tenant relationship test, since deleted), and MailDev.
 Repo under test: `~/Developer/flxbl-monolith` (read-only; no edits). Probe scratch: `probe/`.

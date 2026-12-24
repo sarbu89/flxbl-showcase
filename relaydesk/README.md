@@ -73,7 +73,7 @@ Everything above is live against `http://localhost:3001`; there are no mocked re
 ## 3. Run it
 
 Prerequisites: Node ≥ 22 (tested on v22.22), npm, the local FLXBL backend on `:3001` with its data services, and the
-`flxbl` CLI (`@flxbl-dev/cli@0.9.0`) for provisioning/codegen/migration.
+`flxbl` CLI (`@sarbu89/cli@0.10.0`; migration was run with 0.9.0) for provisioning/codegen/migration.
 
 ```bash
 cd ~/Developer/flxbl-showcase/relaydesk
@@ -260,7 +260,7 @@ dist/assets/index-*.js                     166.10 kB │ gzip: 53.73 kB
 ✓ built in 763ms
 ```
 
-The app bundles only its own code, fonts and `@flxbl-dev/client`; **no API key or secret is present**. Local fonts
+The app bundles only its own code, fonts and `@sarbu89/client`; **no API key or secret is present**. Local fonts
 (Fraunces + Inter, bundled woff2) mean the UI renders identically offline.
 
 ### Playwright E2E — `npx playwright test` → **2 passed (25.8s)** (retries allowed: 1; none needed)
