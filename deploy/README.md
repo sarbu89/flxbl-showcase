@@ -77,12 +77,16 @@ ssh root@<vps> 'sha256sum /tmp/flxbl-showcase-hub.tgz'   # must equal the local 
 
 ### 0.4 Replace in place, fix modes, verify
 
+**Preserve the live Hookboard static:** `hookboard/` inside `/opt/flxbl/showcase/` is deployed
+separately (not part of the hub tarball). The `! -name hookboard` guard in the replace/rollback
+commands below keeps it intact — never clear the whole directory while Hookboard is live.
+
 ```bash
 ssh root@<vps> '
 set -euo pipefail
 STAGE=$(mktemp -d /opt/flxbl/showcase.stage.XXXXXX)
 tar -xzf /tmp/flxbl-showcase-hub.tgz -C "$STAGE"
-find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 ! -name hookboard -exec rm -rf {} +
 cp -a "$STAGE"/. /opt/flxbl/showcase/
 rm -rf "$STAGE"
 find /opt/flxbl/showcase \( -name "._*" -o -name ".DS_Store" \) -delete
@@ -120,7 +124,7 @@ ssh root@<vps> '
 set -euo pipefail
 STAGE=$(mktemp -d /opt/flxbl/showcase.rollback.XXXXXX)
 tar -xzf /root/flxbl-showcase-backup-<timestamp>.tgz -C "$STAGE" --strip-components=1
-find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 ! -name hookboard -exec rm -rf {} +
 cp -a "$STAGE"/. /opt/flxbl/showcase/
 rm -rf "$STAGE"
 chown -R root:root /opt/flxbl/showcase && chmod -R a+rX /opt/flxbl/showcase
