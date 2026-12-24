@@ -190,9 +190,9 @@ code {
 .brand__mark { border-radius: 6px; display: block; }
 .brand__name {
   font-family: var(--sans);
-  font-weight: 750;
-  font-size: 19px;
-  letter-spacing: 0.03em;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 .brand__sub {
