@@ -31,7 +31,9 @@ import { FlxblClient } from '@sarbu89/client';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'provision.config.json'), 'utf8'));
-const INSTANCE = (config.instanceUrl || 'http://localhost:3001').replace(/\/$/, '');
+// Live showcase seeding points at the public showcase origin (same-origin /api
+// proxy) without editing the committed local-dev provision config.
+const INSTANCE = (process.env.STOCKROOM_INSTANCE_URL || config.instanceUrl || 'http://localhost:3001').replace(/\/$/, '');
 const PASSWORD = config.password || 'DemoPass2026!';
 const argv = process.argv.slice(2);
 const onlyTenant = argv.includes('--tenant') ? argv[argv.indexOf('--tenant') + 1] : null;
@@ -383,7 +385,15 @@ async function seedTenant(tenantKey) {
   if (!data || !tenantCfg) throw new Error(`unknown tenant: ${tenantKey}`);
 
   const token = await login(tenantCfg.email);
-  const client = new FlxblClient({ instanceUrl: INSTANCE, accessToken: token, fetch: seedFetch });
+  // The tenant throttle is 100 req/min; fresh seeds legitimately hit 429 and
+  // seedFetch waits out the window (up to ~65s per retry). The client's default
+  // 30s timeout would abort during that wait, so allow a longer per-call budget.
+  const client = new FlxblClient({
+    instanceUrl: INSTANCE,
+    accessToken: token,
+    fetch: seedFetch,
+    timeoutMs: Number(process.env.STOCKROOM_SEED_TIMEOUT_MS || 300000),
+  });
   const meRes = await fetch(`${INSTANCE}/api/v1/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
   const me = await meRes.json();
   const schema = await activeSchema(token);

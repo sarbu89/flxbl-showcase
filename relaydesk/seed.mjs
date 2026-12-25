@@ -19,6 +19,10 @@ import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const INSTANCE = (process.env.RELAYDESK_INSTANCE_URL || 'http://localhost:3001').replace(/\/$/, '');
+// Live showcase provisioning writes its owner-only credential copies to a
+// separate directory (phase8/qa/.showcase-seed-secrets/...) so the local-dev
+// .secrets/ state is never overwritten. Defaults to the local-dev location.
+const SECRETS_DIR = process.env.RELAYDESK_SECRETS_DIR || path.join(DIR, '.secrets');
 const args = process.argv.slice(2);
 const onlyTenant = args.includes('--tenant') ? args[args.indexOf('--tenant') + 1] : null;
 const backfillV2 = args.includes('--backfill-v2');
@@ -307,7 +311,7 @@ async function backfillV2Fields(api, tenantKey, data) {
 }
 
 async function seedTenant(tenantKey) {
-  const credPath = path.join(DIR, '.secrets', `${tenantKey}.json`);
+  const credPath = path.join(SECRETS_DIR, `${tenantKey}.json`);
   if (!fs.existsSync(credPath)) {
     throw new Error(`Missing credential file for ${tenantKey}. Run: node ../_shared/provision.mjs provision.config.json`);
   }

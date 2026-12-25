@@ -19,4 +19,11 @@ export default defineConfig({
       '/api': { target: backend, changeOrigin: false },
     },
   },
+  build: {
+    // The public showcase host serves CSP `font-src 'self'` (no data:). Vite's
+    // default asset inline limit would turn the small @fontsource woff2 subsets
+    // into data:font/woff2 URIs, which the live CSP blocks (phase-6 lesson).
+    // Emit every font/file asset instead so the live page loads them same-origin.
+    assetsInlineLimit: 0,
+  },
 });

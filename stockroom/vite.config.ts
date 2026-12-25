@@ -40,5 +40,8 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+    // Public showcase host CSP is `font-src 'self'` (no data:). Never inline
+    // font/file assets as data: URIs (phase-6 lesson).
+    assetsInlineLimit: 0,
   },
 });

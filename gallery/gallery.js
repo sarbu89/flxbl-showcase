@@ -8,8 +8,10 @@
  *      - otherwise                     -> no link is shown; the card keeps its
  *                                         "not public yet" state and the source
  *                                         link. Never a dead link.
- *    Only Hookboard has an explicit live URL today; the other three stay
- *    source/local pending and demosLive stays false.
+ *    Live today (phase 8): RelayDesk, FieldLedger and Stockroom via
+ *    demosLive + demoBaseUrl (two isolated demo workspaces each), and
+ *    Hookboard via its explicit liveDemoUrls entry. ShiftKind and HireLoop
+ *    stay source-only — no live button for them.
  * 2. Reveals sections on scroll (skipped with prefers-reduced-motion / no IO).
  */
 (function () {
@@ -91,7 +93,9 @@
           ? localSlugs.length
             ? 'Live demo · Hookboard · 3 local previews'
             : 'Live demo · Hookboard · 3 source-only'
-          : 'Live demos · ' + liveSlugs.length + ' apps';
+          : liveSlugs.length === 4
+            ? 'Live demos · 4 apps · 2 source-only'
+            : 'Live demos · ' + liveSlugs.length + ' apps';
     } else if (state === 'local') {
       statusEl.textContent = 'Local preview · live demos pending';
     } else {

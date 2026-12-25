@@ -21,5 +21,11 @@ export default defineConfig({
   plugins: [svelte()],
   server: { port: 5181, strictPort: true, proxy: apiProxy },
   preview: { port: 5181, strictPort: true, proxy: apiProxy },
-  build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 900,
+    // Public showcase host CSP is `font-src 'self'` (no data:). Never inline
+    // font/file assets as data: URIs (phase-6 lesson).
+    assetsInlineLimit: 0,
+  },
 });

@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FLXBL Showcase — four working products, one schema each</title>
-  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 with records intact. Hookboard is the fourth deep dive — a webhook inbox and delivery console with real signed deliveries and a live demo on a non-Sandbox demo tenant on the shared VPS." />
+  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 — and all three run live at showcase.getflxbl.com with two production demo workspaces each. Hookboard is the fourth deep dive: a webhook inbox and delivery console with real signed deliveries, live on a demo tenant. ShiftKind and HireLoop stay source-only." />
   <link rel="canonical" href="https://showcase.getflxbl.com/" />
   <meta name="theme-color" content="#0b0c0e" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FLXBL Showcase" />
   <meta property="og:title" content="FLXBL Showcase — four working products, one schema each" />
-  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom with two isolated workspaces each and a v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox and delivery console on a non-Sandbox demo tenant." />
+  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom — live at showcase.getflxbl.com with two isolated demo workspaces each and a v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox and delivery console. ShiftKind and HireLoop stay source-only." />
   <meta property="og:url" content="https://showcase.getflxbl.com/" />
   <meta property="og:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
   <meta property="og:image:width" content="1200" />
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="FLXBL Showcase — four working products, one schema each" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="FLXBL Showcase — four working products, one schema each" />
-  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: multi-tenant FLXBL products with two isolated workspaces each and a real v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox on a shared-VPS non-Sandbox demo tenant." />
+  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: multi-tenant FLXBL products — live at showcase.getflxbl.com with two isolated demo workspaces each and a real v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox on a shared-VPS demo tenant." />
   <meta name="twitter:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
   <meta name="twitter:image:alt" content="FLXBL Showcase — four working products, one schema each" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261224c" />
+  <link rel="stylesheet" href="styles.css?v=20261225a" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
   <aside class="topbar" aria-label="Showcase edition and status">
     <div class="wrap topbar__inner">
       <span class="topbar__edition">FLXBL Showcase — December 2026</span>
-      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Live demo · Hookboard · 3 source-only</span></span>
+      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Live demos · 4 apps · 2 source-only</span></span>
     </div>
   </aside>
 
@@ -70,15 +70,16 @@
             <p class="lede">
               RelayDesk, FieldLedger and Stockroom are working multi-tenant products built on FLXBL.
               One schema per app, two isolated workspaces each — evolved from <strong>v1.0.0</strong> to
-              <strong>v1.1.0</strong> with existing records intact. <strong>Hookboard</strong> joins as the
-              fourth deep dive: a webhook inbox and delivery console receiving real signed deliveries,
-              live on one demo tenant on the shared VPS.
+              <strong>v1.1.0</strong> with existing records intact. All three now run <strong>live</strong> at
+              showcase.getflxbl.com with two production demo workspaces each. <strong>Hookboard</strong> joins
+              as the fourth deep dive: a webhook inbox and delivery console receiving real signed deliveries,
+              live on one demo tenant on the shared VPS. ShiftKind and HireLoop stay source-only.
             </p>
             <div class="hero__ctas">
               <a class="btn btn--primary" href="#apps">Explore the apps <span aria-hidden="true">↓</span></a>
               <a class="btn btn--ghost" href="#schema">Read the schema story <span aria-hidden="true">→</span></a>
             </div>
-            <p class="hero__micro">4 deep dives · Svelte 5, React 19 &amp; vanilla TypeScript · 11 tenants across six showcase apps (10 original + 1 live demo)</p>
+            <p class="hero__micro">4 deep dives · Svelte 5, React 19 &amp; vanilla TypeScript · six showcase apps · 4 live demos · 2 source-only</p>
           </div>
 
           <aside class="edition" aria-label="In this edition">
@@ -110,8 +111,8 @@
               </li>
             </ol>
             <div class="edition__stat">
-              <span class="edition__statv">10 + 1</span>
-              <span>original workspaces at schema v1.1.0 (five apps × two) — plus the one live Hookboard demo tenant. 11 tenants, six apps, five frontend stacks on the platform gallery.</span>
+              <span class="edition__statv">4 live</span>
+              <span>RelayDesk, FieldLedger and Stockroom each run two isolated demo workspaces at v1.1.0 on showcase.getflxbl.com — six production demo workspaces — plus Hookboard&rsquo;s single demo tenant. ShiftKind and HireLoop stay source-only; six showcase apps, five frontend stacks.</span>
             </div>
             <p class="edition__more"><a href="#archive">Build archive — three earlier demos <span aria-hidden="true">↓</span></a></p>
           </aside>
@@ -135,7 +136,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__num">01</span>The apps</p>
           <h2 id="apps-title">Built with FLXBL, <em>end to end.</em></h2>
-          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and tests. The three original deep dives run two isolated workspaces each; Hookboard runs one live demo tenant. The platform gallery profiles all six showcase apps across five frontend stacks — the five earlier apps stay source-only, and Hookboard is the one live demo.</p>
+          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and tests. The three original deep dives now run <strong>live</strong> at showcase.getflxbl.com — two isolated production demo workspaces each, seeded and cut off from every other workspace. Hookboard runs one live demo tenant. The platform gallery profiles all six showcase apps across five frontend stacks; ShiftKind and HireLoop stay source-only.</p>
         </header>
 
         <!-- ---------------------------------------------------- RELAYDESK -->
@@ -143,7 +144,7 @@
           <header class="app__head">
             <span class="app__num" aria-hidden="true">01</span>
             <div class="app__heading">
-              <p class="app__kicker">Agency client feedback &amp; roadmap</p>
+              <p class="app__kicker">Agency client feedback &amp; roadmap <span class="app__live">Live demo</span></p>
               <h2 id="relaydesk-title">RelayDesk</h2>
               <p class="app__tagline">Every client signal, relayed to the right next step.</p>
             </div>
@@ -165,11 +166,11 @@
                 <div><dt>Added in v1.1.0</dt><dd><code>Feedback.targetQuarter</code> STRING · <code>Feedback.confidence</code> ENUM</dd></div>
               </dl>
               <p class="app__actions">
-                <a class="btn btn--primary demo-link" data-demo="relaydesk" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
-                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
+                <a class="btn btn--primary demo-link" data-demo="relaydesk" href="https://showcase.getflxbl.com/relaydesk/" target="_blank" rel="noopener"><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending hidden>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/relaydesk" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Source-only for now: this app has no public live demo. The source, screenshots and audit evidence are here.</p>
+              <p class="app__demotext" data-demo-note>Opens in a new tab. Fictional demo data; the two workspaces are writable — please don’t enter real data.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -207,7 +208,7 @@
           <header class="app__head">
             <span class="app__num" aria-hidden="true">02</span>
             <div class="app__heading">
-              <p class="app__kicker">Field service &amp; equipment maintenance</p>
+              <p class="app__kicker">Field service &amp; equipment maintenance <span class="app__live">Live demo</span></p>
               <h2 id="fieldledger-title">FieldLedger</h2>
               <p class="app__tagline">Every asset. Every ticket. On the record.</p>
             </div>
@@ -229,11 +230,11 @@
                 <div><dt>Added in v1.1.0</dt><dd><code>WorkOrder.slaHours</code> NUMBER · <code>WorkOrder.safetyRisk</code> ENUM</dd></div>
               </dl>
               <p class="app__actions">
-                <a class="btn btn--primary demo-link" data-demo="fieldledger" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
-                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
+                <a class="btn btn--primary demo-link" data-demo="fieldledger" href="https://showcase.getflxbl.com/fieldledger/" target="_blank" rel="noopener"><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending hidden>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/fieldledger" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Source-only for now: this app has no public live demo. The source, screenshots and audit evidence are here.</p>
+              <p class="app__demotext" data-demo-note>Opens in a new tab. Fictional demo data; the two workspaces are writable — please don’t enter real data.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -271,7 +272,7 @@
           <header class="app__head">
             <span class="app__num" aria-hidden="true">03</span>
             <div class="app__heading">
-              <p class="app__kicker">Inventory &amp; purchasing</p>
+              <p class="app__kicker">Inventory &amp; purchasing <span class="app__live">Live demo</span></p>
               <h2 id="stockroom-title">Stockroom</h2>
               <p class="app__tagline">Every shelf, accounted for.</p>
             </div>
@@ -293,11 +294,11 @@
                 <div><dt>Added in v1.1.0</dt><dd><code>Product.binCode</code> STRING · <code>Product.abcClass</code> ENUM</dd></div>
               </dl>
               <p class="app__actions">
-                <a class="btn btn--primary demo-link" data-demo="stockroom" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener" hidden><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
-                <span class="btn btn--muted demo-pending" data-demo-pending>Live demo · not public yet</span>
+                <a class="btn btn--primary demo-link" data-demo="stockroom" href="https://showcase.getflxbl.com/stockroom/" target="_blank" rel="noopener"><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending hidden>Live demo · not public yet</span>
                 <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/stockroom" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
               </p>
-              <p class="app__demotext" data-demo-note>Source-only for now: this app has no public live demo. The source, screenshots and audit evidence are here.</p>
+              <p class="app__demotext" data-demo-note>Opens in a new tab. Fictional demo data; the two workspaces are writable — please don’t enter real data.</p>
             </div>
 
             <figure class="shot shot--lead reveal">
@@ -519,8 +520,8 @@
         </div>
 
         <div class="schema-notes">
-          <p><strong>Same schema, two isolated workspaces.</strong> Every original app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks across the five original apps in the December build audit passed. Hookboard&rsquo;s live demo runs in one tenant on a single schema, so it has no isolation pair to check.</p>
-          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 original showcase workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history; Hookboard adds one live demo tenant at v1.0.0 — 11 tenants in all. Migration IDs and processed-node counts are in each original app&rsquo;s README; the machine-readable checks for the five original apps are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>, and Hookboard&rsquo;s receiver tests and local runbook are in its <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">README</a>.</p>
+          <p><strong>Same schema, two isolated workspaces.</strong> Every original app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks across the five original apps in the December build audit passed. The three public demo apps repeat the pair on the shared VPS: a record id from one live workspace returns 404 in its sibling (checked in the phase-8 live smoke). Hookboard&rsquo;s live demo runs in one tenant on a single schema, so it has no isolation pair to check.</p>
+          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 original build-audit workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history; Hookboard adds one live demo tenant at v1.0.0. The six public demo workspaces on showcase.getflxbl.com are separate copies created at v1.1.0 from the same schemas and seeds (two per app: Northwind Digital / Bluepeak Studio, Apex Facilities / Harbor Mechanical, Cedar &amp; Co. Hardware / Volt Supply). Migration IDs and processed-node counts are in each original app&rsquo;s README; the machine-readable checks for the five original apps are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>, and Hookboard&rsquo;s receiver tests and local runbook are in its <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">README</a>.</p>
           <p class="schema-notes__fine">Honest detail: the migrations added the fields and preserved existing records. Values for the new fields were then filled in by each app&rsquo;s idempotent backfill script (for example, 23/23 Stockroom products got a bin and ABC class). Hookboard is not part of that v1.0 → v1.1 story: it is a single-schema, single-tenant webhook demo — 2 entities (<code>Order</code>, <code>Event</code>), 0 relationships, no migration and no second workspace.</p>
         </div>
       </div>
@@ -554,7 +555,7 @@
           <article class="how-card">
             <span class="how-card__num">D</span>
             <h3>Workspace auth, tenant-scoped data</h3>
-            <p>In the original apps, users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. Hookboard&rsquo;s public demo is different by design: the browser holds no credentials at all and calls a same-origin server-side BFF; the scoped API key stays on the server.</p>
+            <p>In the original apps, users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. The three live demo apps call a same-origin <code>/api/*</code> proxy that forwards only the routes they use (login/me + the dynamic REST/GraphQL data plane) to the FLXBL API; the operator admin API, registration and keys/schemas/webhooks are not reachable through that edge. Hookboard&rsquo;s public demo is different by design: the browser holds no credentials at all and calls a same-origin server-side BFF; the scoped API key stays on the server.</p>
           </article>
         </div>
 
@@ -665,12 +666,12 @@
           </div>
         </div>
 
-        <p class="verify__note">Live-demo status: <strong>Hookboard</strong> is the only live demo — a non-Sandbox demo tenant on the shared VPS, not Dedicated-instance verified. The five earlier apps — RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — remain source-only. The audit evidence covers those five original two-tenant apps, not the Hookboard demo tenant.</p>
+        <p class="verify__note">Live-demo status: <strong>RelayDesk, FieldLedger, Stockroom and Hookboard</strong> are live on showcase.getflxbl.com — public demo workspaces on the shared VPS, not Dedicated-instance verified and not a production-readiness claim. RelayDesk, FieldLedger and Stockroom each have two isolated demo workspaces; Hookboard has one demo tenant. <strong>ShiftKind and HireLoop remain source-only</strong> (no live button). The December audit evidence covers the five original local two-tenant apps, not the public demo workspaces or the Hookboard demo tenant.</p>
 
         <details class="demo-access">
           <summary>Demo accounts &amp; password</summary>
           <div class="demo-access__body">
-            <p>The three original apps&rsquo; local sign-in screens list both workspaces as one-click cards. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below. They are source-only on the public web — these accounts are for local runs.</p>
+            <p>The three original apps&rsquo; sign-in screens list both workspaces as one-click cards — on the live demo and in local runs. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below. These are throwaway demo workspaces: the accounts are published on purpose, the data is fictional, and the workspaces are writable — please don&rsquo;t enter real or personal data. Never reuse these credentials anywhere real.</p>
             <div class="table-scroll" role="region" aria-label="Demo accounts" tabindex="0">
               <table>
                 <thead><tr><th scope="col">App</th><th scope="col">Workspace</th><th scope="col">Email</th></tr></thead>
@@ -752,8 +753,8 @@
           <p><strong>Running them locally.</strong> All three predate the relaunch: they default to a retired API host, pin the old package scope, and BrainLinks still documents the retired MCP workflow. Point their env at your own FLXBL API, reinstall against the current packages, then follow each repo&rsquo;s README. 6 Degrees also needs a TMDB API key for seeding; BrainLinks needs Ollama and the two qwen3 models.</p>
           <p><strong>Licence note.</strong> The three archived demos ship no LICENSE file. Their READMEs say MIT, but BrainLinks&rsquo; package.json says ISC and GitHub detects no licence — so don&rsquo;t assume a licence for reuse until one is added. AMG is MIT.</p>
           <p><strong>Tooling, not a demo.</strong> <a href="https://github.com/flxbl-dev/amg" rel="noopener">AMG — Agent Memory Graph</a> is a portable CLI that adds recall / remember memory to existing repositories. It is not a showcase app, so it sits here outside the demo grid.</p>
-          <p><strong>Six current apps.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all six showcase apps across five frontend stacks and 11 tenants — this hub&rsquo;s four deep dives (RelayDesk, FieldLedger, Stockroom and Hookboard) plus ShiftKind and HireLoop — with screenshots and stack notes. Five of the six (the original apps, 10 workspaces) followed the v1.0.0 → v1.1.0 story; Hookboard is a single-schema webhook demo on one live demo tenant. The five earlier apps stay source-only.</p>
-          <p><strong>Hookboard is the exception.</strong> Added 24 Dec 2026, it is the sixth showcase app and the only live demo: a webhook inbox and delivery console with a zero-dependency Node receiver/BFF. It is a single-schema demo — one <code>Hookboard</code> schema at v1.0.0, two entities, no migration claim and no second workspace — so it is not part of the five-app migration audit. Its receiver tests and local runbook are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">hookboard/README.md</a>.</p>
+          <p><strong>Six current apps, four live demos.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all six showcase apps across five frontend stacks — this hub&rsquo;s four deep dives (RelayDesk, FieldLedger, Stockroom and Hookboard) plus ShiftKind and HireLoop — with screenshots and stack notes. RelayDesk, FieldLedger and Stockroom are live at showcase.getflxbl.com with two isolated demo workspaces each (six production demo workspaces); Hookboard runs one live demo tenant. ShiftKind and HireLoop stay source-only — no hosted demo, no live button.</p>
+          <p><strong>Hookboard is the exception.</strong> Added 24 Dec 2026, it is the sixth showcase app and a live demo: a webhook inbox and delivery console with a zero-dependency Node receiver/BFF. It is a single-schema demo — one <code>Hookboard</code> schema at v1.0.0, two entities, no migration claim and no second workspace — so it is not part of the five-app migration audit. Its receiver tests and local runbook are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">hookboard/README.md</a>. The three original apps&rsquo; live workspaces are separate production copies at v1.1.0, seeded from the same committed seed scripts (see <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/deploy/README.md" rel="noopener">deploy/README.md</a>).</p>
         </div>
       </div>
     </section>
@@ -786,7 +787,7 @@
     </div>
   </footer>
 
-  <script src="gallery.config.js?v=20261224c"></script>
-  <script src="gallery.js?v=20261224c"></script>
+  <script src="gallery.config.js?v=20261225a"></script>
+  <script src="gallery.js?v=20261225a"></script>
 </body>
 </html>

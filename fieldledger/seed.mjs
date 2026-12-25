@@ -20,6 +20,10 @@ import { fileURLToPath } from 'node:url';
 import { FlxblClient } from '@sarbu89/client';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+// Live showcase provisioning writes its owner-only credential copies to a
+// separate directory (phase8/qa/.showcase-seed-secrets/...) so the local-dev
+// .secrets/ state is never overwritten. Defaults to the local-dev location.
+const SECRETS_DIR = process.env.FIELDLEDGER_SECRETS_DIR || path.join(HERE, '.secrets');
 const APPLY_V2 = process.argv.slice(2).includes('--apply-v2');
 const now = Date.now();
 const HOUR = 3600 * 1000;
@@ -404,7 +408,7 @@ function fail(msg, err) {
 }
 
 function readCredentials(key) {
-  const file = path.join(HERE, '.secrets', `${key}.json`);
+  const file = path.join(SECRETS_DIR, `${key}.json`);
   if (!fs.existsSync(file)) fail(`Missing ${path.relative(HERE, file)}. Provision the tenant first.`);
   const cred = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (!cred.tenantId || !cred.jwt) fail(`Credential file for ${key} is incomplete.`);
@@ -593,7 +597,7 @@ async function backfillV2(tenant, cred) {
 }
 
 async function main() {
-  if (!fs.existsSync(path.join(HERE, '.secrets', 'tenants.json'))) {
+  if (!fs.existsSync(path.join(SECRETS_DIR, 'tenants.json'))) {
     fail('No .secrets/tenants.json. Run provisioning first.');
   }
   log(`FieldLedger seed — ${APPLY_V2 ? 'v2 backfill mode' : 'v1 base mode'}`);

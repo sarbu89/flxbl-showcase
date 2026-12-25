@@ -45,8 +45,12 @@ echo
 check "gallery /"                 "$BASE/"                                  200 "Four products"
 check "gallery Hookboard case"    "$BASE/"                                  200 'id="hookboard"'
 check "gallery Hookboard live URL" "$BASE/"                                 200 "https://showcase.getflxbl.com/hookboard/"
-check "gallery stylesheet"        "$BASE/styles.css?v=20261224c"            200 "FLXBL Showcase"
-check "gallery demo config"       "$BASE/gallery.config.js?v=20261224c"     200 "liveDemoUrls"
+check "gallery stylesheet"        "$BASE/styles.css?v=20261225a"            200 "FLXBL Showcase"
+check "gallery live config"       "$BASE/gallery.config.js?v=20261225a"     200 '"demosLive": true'
+check "gallery RelayDesk live URL"  "$BASE/"                                200 "https://showcase.getflxbl.com/relaydesk/"
+check "gallery FieldLedger live URL" "$BASE/"                               200 "https://showcase.getflxbl.com/fieldledger/"
+check "gallery Stockroom live URL"  "$BASE/"                                200 "https://showcase.getflxbl.com/stockroom/"
+check "gallery live status text"    "$BASE/"                                200 "Live demos · 4 apps · 2 source-only"
 check "gallery hero screenshot"   "$BASE/shots/relaydesk-overview.png"      200 ""
 check "gallery Hookboard shot"    "$BASE/shots/hookboard-feed.png"          200 ""
 check "gallery OG cover"          "$BASE/shots/og-cover.png"                200 ""

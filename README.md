@@ -6,16 +6,20 @@ The public hub is **[showcase.getflxbl.com](https://showcase.getflxbl.com/)**, b
 gallery in [`gallery/`](gallery/): four deep-dive case studies — RelayDesk, FieldLedger, Stockroom
 and **Hookboard** — plus a build archive for three earlier FLXBL org demos. The marketing
 **platform gallery** at [getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all six
-showcase apps — this hub's four plus ShiftKind and HireLoop — across **five frontend stacks** and
-**11 tenants**.
+showcase apps — this hub's four plus ShiftKind and HireLoop — across **five frontend stacks**.
 
-> **Live-demo status (24 Dec 2026).** The hub is public, and **Hookboard is live** at
-> [showcase.getflxbl.com/hookboard/](https://showcase.getflxbl.com/hookboard/): a webhook inbox
-> and delivery console on a non-Sandbox demo tenant on the shared VPS — **not Dedicated-instance
-> verified**, and webhooks stay off in the Sandbox. The live build is the event feed, event
-> detail and a rate-limited **Send demo event** button; it holds no browser credentials. The five
-> earlier apps stay **source-only**: `/relaydesk/`, `/fieldledger/` and `/stockroom/` are not public
-> yet (see [`deploy/README.md`](deploy/README.md)), and ShiftKind and HireLoop are repo-only.
+> **Live-demo status (25 Dec 2026, phase 8).** **Four live demos** now run on
+> showcase.getflxbl.com: **RelayDesk** at [/relaydesk/](https://showcase.getflxbl.com/relaydesk/),
+> **FieldLedger** at [/fieldledger/](https://showcase.getflxbl.com/fieldledger/) and **Stockroom**
+> at [/stockroom/](https://showcase.getflxbl.com/stockroom/) — each with **two isolated production
+> demo workspaces** (six in all: Northwind Digital / Bluepeak Studio; Apex Facilities / Harbor
+> Mechanical; Cedar &amp; Co. Hardware / Volt Supply), seeded at schema v1.1.0 and signed in with the
+> existing published demo login — plus **Hookboard** at
+> [/hookboard/](https://showcase.getflxbl.com/hookboard/) on its one non-Sandbox demo tenant.
+> These are public demo workspaces on the shared VPS — **not Dedicated-instance verified**, not a
+> production-readiness claim. Webhooks stay off in the Sandbox. **ShiftKind and HireLoop stay
+> source-only** (repo only; no hosted demo, no live button). Runbook/rollback:
+> [`deploy/README.md`](deploy/README.md) §0.7.
 
 | App | What it is | Frontend | Workspaces | Schema |
 |---|---|---|---|---|
@@ -28,19 +32,24 @@ showcase apps — this hub's four plus ShiftKind and HireLoop — across **five 
 
 RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — the **five original apps** — each run
 two isolated workspaces and have their own schema, seed, generated typed client, README and
-migration evidence. **Hookboard** is the sixth app and the only live demo: one persistent
-non-Sandbox demo tenant, one `Hookboard` schema, and a small Node receiver/BFF that receives real
-FLXBL webhook deliveries.
+migration evidence. **Hookboard** is the sixth app: one persistent non-Sandbox demo tenant, one
+`Hookboard` schema, and a small Node receiver/BFF that receives real FLXBL webhook deliveries.
+RelayDesk, FieldLedger, Stockroom and Hookboard are live demos at showcase.getflxbl.com;
+ShiftKind and HireLoop remain source-only.
 
 **Counts, honestly:** the hub deep-dives **4** apps (RelayDesk, FieldLedger, Stockroom,
-Hookboard); the platform gallery profiles **6** apps across **5 frontend stacks** and **11
-tenants** — **10 original workspaces (5 apps × 2) + 1 live Hookboard demo tenant**. The five
-stacks are Svelte 5, React 19, Vue 3, Preact and vanilla TypeScript; React 19 is used twice, for
-FieldLedger and Hookboard.
+Hookboard); the platform gallery profiles **6** apps across **5 frontend stacks**. The December
+build audit covers **10 original local workspaces** (5 apps × 2) plus the one Hookboard demo
+tenant; the phase-8 public demo adds **six separate production demo workspaces** (3 apps × 2) at
+schema v1.1.0, seeded from the same committed seed scripts. The five stacks are Svelte 5, React
+19, Vue 3, Preact and vanilla TypeScript; React 19 is used twice, for FieldLedger and Hookboard.
 
 Users sign in to a workspace with email + password in the original apps; the browser holds only the
-workspace JWT, never an API key. Hookboard's public demo is different by design: it holds no browser
-credentials and calls a same-origin server-side BFF, where the scoped API key lives.
+workspace JWT, never an API key. On the live demos the browser calls a same-origin `/api/*` proxy
+that forwards only the routes the apps use (login/me + dynamic REST/GraphQL); the operator admin
+API, registration and keys/schemas/webhooks are not reachable through the showcase edge.
+Hookboard's public demo is different by design: it holds no browser credentials and calls a
+same-origin server-side BFF, where the scoped API key lives.
 
 ## Schema story — change the model, keep the data
 
@@ -72,8 +81,9 @@ audit returned 404. Machine-readable evidence:
 **Hookboard is a single-schema demo, not a sixth migration story.** It ships one `Hookboard` schema
 at `v1.0.0` — 2 entities (`Order`, `Event`), 0 relationships — on its one live demo tenant. There is
 no v1.0 → v1.1 migration for Hookboard, no second workspace and no isolation pair, so it is **not**
-part of `docs/audit-evidence.json` or the 30 cross-tenant checks. The 11 tenants are the 10 original
-workspaces plus that one live demo tenant.
+part of `docs/audit-evidence.json` or the 30 cross-tenant checks. The six phase-8 public demo
+workspaces were created directly at v1.1.0 (they did not run the v1.0 → v1.1 migration); the
+December audit's 10 original workspaces stay the migration evidence.
 
 ## Hookboard — live webhook inbox & delivery console
 
@@ -160,8 +170,9 @@ and none of the three was exercised end to end against a live workspace.
   [`shiftkind/`](shiftkind/README.md)) and **HireLoop** (recruitment / applicant tracking · Preact ·
   [`hireloop/`](hireloop/README.md)). Those two are in the repo and the gallery, but they have no
   case study here.
-- **Status:** the five earlier apps (RelayDesk, FieldLedger, Stockroom, ShiftKind, HireLoop) are
-  source-only today. Hookboard is the **only** live demo and the only app with a live button.
+- **Status (25 Dec 2026):** **four live demos** — RelayDesk, FieldLedger, Stockroom (two production
+  demo workspaces each) and Hookboard (one demo tenant). **ShiftKind and HireLoop are source-only**
+  — repo and screenshots only, no hosted demo and no live button.
 
 ## Run it locally
 
@@ -172,12 +183,13 @@ node gallery/serve-gallery.mjs                    # http://localhost:5180
 ```
 
 The hub is plain static HTML/CSS/JS with self-hosted fonts — no build step, no dependencies, no
-network calls. The defaults in `gallery/gallery.config.js` keep `demosLive: false` and give
-Hookboard its explicit live URL (`liveDemoUrls.hookboard`), so its button always points at
-<https://showcase.getflxbl.com/hookboard/>. On `localhost` the other three demo buttons fall back to
-the Vite dev ports; on any other host without `demoBaseUrl` they stay hidden without a dead link.
-`deploy/configure-gallery.mjs --live` is for the owner-gated full app-hosting bundle (all three
-subpaths) and is **not** used for the phase-6 state.
+network calls. The checked-in `gallery/gallery.config.js` is the **live phase-8 config**
+(`demoBaseUrl: "https://showcase.getflxbl.com"`, `demosLive: true`, plus explicit
+`liveDemoUrls.hookboard`), so the three original demo buttons and Hookboard all resolve to their
+live URLs. `node deploy/configure-gallery.mjs --reset` restores the local-only defaults
+(`demosLive: false`); on localhost the demo buttons then fall back to the Vite dev ports.
+`deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live` is the
+supported way to re-apply the live config.
 
 ### The apps
 

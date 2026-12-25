@@ -1,10 +1,10 @@
-# Showcase deploy runbook — static hub + live Hookboard (+ owner-gated three original apps)
+# Showcase deploy runbook — static hub + live Hookboard + live RelayDesk / FieldLedger / Stockroom
 
-**Live today (24 Dec 2026):** the static hub at <https://showcase.getflxbl.com>, served by the
+**Live since 24 Dec 2026:** the static hub at <https://showcase.getflxbl.com>, served by the
 main-site Caddy (`/opt/flxbl/Caddyfile.site`, mounted in `/opt/flxbl/docker-compose.site.yml`) from
 `/opt/flxbl/showcase` on the FLXBL VPS. It is the contents of `gallery/` only — see §0.
 
-**Live today too — Hookboard:** <https://showcase.getflxbl.com/hookboard/>, the public-demo build of
+**Live too — Hookboard:** <https://showcase.getflxbl.com/hookboard/>, the public-demo build of
 the Hookboard webhook inbox and delivery console, from `/opt/flxbl/showcase/hookboard/` with the
 `flxbl-hookboard-receiver` receiver/BFF behind `/hookboard/api/*` and `/hookboard/hooks/*`. It runs
 on one persistent non-Sandbox demo tenant on the shared VPS — **not Dedicated-instance verified**;
@@ -13,11 +13,12 @@ provisioning) is deployed by the platform site stack: see `flxbl-monolith` `depl
 ("Optional: persistent live Hookboard demo"). It is not part of the static hub tarball in §0 and
 not part of the app-hosting bundle in §1–§8.
 
-**Not deployed:** the three original app subpaths `/relaydesk/`, `/fieldledger/`, `/stockroom/` and
-the `/api/*` proxy. Those stay owner-gated (the five earlier showcase apps are source-only): they
-need a public FLXBL API seeded with the demo tenants, a demo-data policy and licence confirmation.
-§1–§8 cover that app-hosting path — prepared and dry-run locally, not live. ShiftKind and HireLoop
-remain repo-only.
+**Live since 25 Dec 2026 (phase 8, owner-approved):** the three original app subpaths
+`/relaydesk/`, `/fieldledger/`, `/stockroom/` and the same-origin `/api/*` proxy, with **six
+production demo workspaces** (2 per app: Northwind Digital / Bluepeak Studio, Apex Facilities /
+Harbor Mechanical, Cedar & Co. Hardware / Volt Supply), schemas at v1.1.0 and seeded data. **See
+§0.7 for the live procedure, backups and rollback.** ShiftKind and HireLoop remain source-only.
+§1–§8 remain the reference for the app-hosting bundle layout and the original local dry-run.
 
 ## 0. Deploy the static hub (current production path)
 
@@ -155,7 +156,119 @@ container restart.
 - `HUB_ONLY=1 bash deploy/smoke.sh` checks the hub + live Hookboard in the current production
   state; full-mode smoke keeps the owner-gated three-app bundle checks.
 
-## 1. What gets served (app-hosting bundle — not live)
+## 0.7 Phase-8 live hosting (25 Dec 2026) — 3 apps + 6 production demo workspaces
+
+**What is live:** `https://showcase.getflxbl.com/` hub with live buttons for RelayDesk
+(`/relaydesk/`), FieldLedger (`/fieldledger/`), Stockroom (`/stockroom/`) and Hookboard
+(`/hookboard/`); two isolated production demo workspaces per original app (six total), schema
+v1.1.0, seeded and login with the existing published demo credentials; same-origin `/api/*` proxy.
+ShiftKind and HireLoop stay source-only. **Not Dedicated-instance verified; not a
+production-readiness claim.**
+
+**Caddy shape (showcase.getflxbl.com block):** `/relaydesk|/fieldledger|/stockroom` redirect to
+their trailing-slash path and each serves a static SPA from `/srv/showcase/<slug>/` (FieldLedger
+history routes fall back to its own `index.html`); `/api/v1/auth/login`, `/api/v1/auth/me`,
+`/api/v1/dynamic/*` and `/api/v1/dynamic-gql/*` reverse-proxy to `backend:3000`; everything else
+under `/api/*` (operator admin, bootstrap, registration, keys/schemas/webhooks/identity control
+plane) answers **404**. Hookboard handles are unchanged.
+
+**Lead-run script set** (`~/Developer/flxbl-launch-audit-2026-12-24/phase8/qa/`):
+
+| Step | Script | Writes |
+|---|---|---|
+| Caddy backup + validate + reload/recreate **caddy only** | `live-showcase-caddy-apply.cjs` | `/root/Caddyfile.site.pre-showcase-<runId>` (600) |
+| 6 workspaces: invite → register → DB activate → `SELF_HOST/ACTIVE` plan → schema v1.1.0 → seed | `live-showcase-provision.cjs` | DB rows, `phase8/qa/.showcase-demo-state.json` (600), `.showcase-seed-secrets/` (deleted after seeding) |
+| Hub backup tar + upload static bundle (hub + 3 app builds) + preserve `hookboard/` | `live-showcase-deploy.cjs` | `/root/flxbl-showcase-backup-<runId>.tgz` (600), `/opt/flxbl/showcase/**` except `hookboard/` |
+| Full security + browser smoke | `live-showcase-smoke.cjs` + `deploy/smoke.sh` | `phase8/qa/live-showcase-smoke-result.json` |
+| Rollback (only if the window fails) | `live-showcase-rollback.cjs` | restores hub tar + Caddyfile, caddy-only recreate |
+
+**Live order (after `./upgrade.sh v0.6.0` + 35 migrations + 9 healthy containers; the new
+`/opt/flxbl/Caddyfile.site` already overlaid):**
+
+```bash
+cd ~/Developer/flxbl-launch-audit-2026-12-24
+export PATH="$HOME/.nvm/versions/node/v24.24.0/bin:$PATH"
+
+# 1. Caddy: backup, validate, reload or recreate caddy ONLY (inode pitfall); proves /api proxy + denials
+node phase8/qa/live-showcase-caddy-apply.cjs --preflight-only
+node phase8/qa/live-showcase-caddy-apply.cjs
+
+# 2. Provision 6 production demo workspaces (idempotent; seeds run concurrently with 429 backoff)
+node phase8/qa/live-showcase-provision.cjs --preflight-only
+node phase8/qa/live-showcase-provision.cjs
+
+# 3. Static bundle: pre-change hub tar, upload, in-place replace preserving hookboard/, verify
+node phase8/qa/live-showcase-deploy.cjs --preflight-only
+node phase8/qa/live-showcase-deploy.cjs
+
+# 4. Smoke (full mode) + security/browser smoke (Playwright chromium)
+BASE_URL=https://showcase.getflxbl.com bash deploy/smoke.sh
+node phase8/qa/live-showcase-smoke.cjs
+
+# 5. Only after green: W6/lead switch landing showcase links; re-run live-showcase-smoke.cjs
+
+# Rollback (only if the window is not green; do NOT half-host):
+node phase8/qa/live-showcase-rollback.cjs --preflight-only
+node phase8/qa/live-showcase-rollback.cjs
+```
+
+**Backups / rollback:** pre-change `pg_dump` + Caddyfile come from the lead's
+`live-phase8-prechange-backup.cjs`; the showcase scripts add
+`/root/Caddyfile.site.pre-showcase-<runId>` and `/root/flxbl-showcase-backup-<runId>.tgz`
+(contains the old hub + hookboard). Rollback restores the old hub in place (never deletes
+`hookboard/`) and the old Caddyfile, then reloads/recreates **caddy only**. The DB is not reverted:
+the six demo workspaces stay (inert, unreferenced by the restored hub) and the 0600 state file is
+kept so a retry is idempotent. If landing was already switched to live links, restore/redeploy
+landing from its pre-change backup too (W6/lead). Never restore the DB for an app-only rollback.
+
+**Dry run (25 Dec 2026, local — no live mutation):**
+`node phase8/qa/live-showcase-local-dryrun.cjs` → `caddy validate` OK; full `deploy/smoke.sh`
+green; `live-showcase-smoke.cjs --local` **237/237** checks (hub 1440+390, 3 one-click demo logins
+into seeded data, cross-tenant 404/0-row/unchanged, bundle scan clean, 0 console errors, 0
+cross-origin requests, FieldLedger deep link + fonts under live CSP).
+`live-showcase-provision.cjs --local-check --local-seed-check` → 97/97 against the local
+dev stack (all 6 workspaces, v1.1.0, markers, counts, seed env-override plumbing).
+
+**Live result (25 Dec 2026, lead-executed):** `caddy-apply` **28/28** (reload; backup
+`/root/Caddyfile.site.pre-showcase-20261225122820-8661c1`), `provision` **179/179**, `deploy`
+**97/97** (hub backup `/root/flxbl-showcase-backup-20261225123823-4d7ea8.tgz`; Hookboard tree/index
+sha identical before/after), `deploy/smoke.sh` full passed, `live-showcase-smoke.cjs` **237/237**.
+Hub + `/relaydesk/` + `/fieldledger/` + `/stockroom/` + `/hookboard/` are 200; `/api/v1/auth/me`
+401; `/api/v1/admin/*` 404. Results: `phase8/qa/live-showcase-*-result.json`; details in
+`phase8/w7-showcase-live.md` §8.
+
+**Known follow-up — first live seed pass duplicated rows (~2x):** the first provision spawned one
+seed process per tenant while every app seed seeds both tenants in one process → a race duplicated
+records. Fixed in `live-showcase-provision.cjs` (one seed process per app, both tenants sequential;
+`STOCKROOM_SEED_TIMEOUT_MS` default 300000 for the 429 backoff; `SEED_BASE` default
+`https://api.getflxbl.com`). `phase8/qa/live-showcase-reseed.cjs` (lead-run) wipes only our six
+demo tenants' records (state ids + SSH name/status cross-check + tenant-scoped tokens; children-first
+batch delete; per-entity count 0) so the fixed provision re-seeds single-copy. Expected fresh counts:
+relaydesk northwind 5/8/24/16, bluepeak 5/9/27/19; fieldledger apex 6/15/18/6/7, harbor 6/15/17/5/7;
+stockroom cedar 6/23/7/31, volt 6/23/7/28. **Executed by lead 12:42–12:44Z:** reseed 110/110,
+fixed provision 173/173 (seeded once per app), smoke 237/237 with exactly these counts
+(independently re-verified). See `phase8/w7-showcase-live.md` §8.2–§8.3.
+
+**Why `SELF_HOST/ACTIVE` for the demo workspaces:** registration lands on the default `SANDBOX`
+plan, and legacy `TRIAL` auto-pauses after 7 days; `SELF_HOST` has no auto-pause and no Sandbox
+caps (the phase-6 Hookboard demo used the same one-row `SELF_HOST/ACTIVE` precedent, and the
+scripts update only that tenant's single `tenant_plans` row). Override with
+`SHOWCASE_DEMO_PLAN=default` to keep the registration plan.
+
+**Registration alias note:** normal register sends an activation email, so the 6 demo accounts are
+registered under unique owner-alias plus-tags derived from
+`~/Developer/flxbl-memory/.secrets/mcp-probe-email` (never printed; no `@example.com` bounces),
+then the user row is moved to the published demo email immediately after 201 and before
+activation/login (all logins/seeds use the demo email). State/report only hold masked emails.
+
+**Seeding note:** seeds run against `SHOWCASE_SEED_BASE` (default `https://api.getflxbl.com`)
+because the locked showcase-edge allowlist intentionally has no `/api/v1/schemas` and stockroom's
+seed reads it for its v2 check; the demo login/data path is still exercised through the public
+`showcase.getflxbl.com` origin by `live-showcase-smoke.cjs`. Registration uses VPS egress first
+(`SHOWCASE_REGISTER_TRANSPORT=vps`, default) so the owner Mac's `register-ip` bucket (5/h) stays
+free for live probes; it falls back to the Mac transport on a 429.
+
+## 1. What gets served (app-hosting bundle — live since 25 Dec 2026)
 
 One host, `https://showcase.getflxbl.com` (canonical plan; the landing site expects this shape via
 `PUBLIC_SHOWCASE_DEMO_BASE_URL=https://showcase.getflxbl.com`):
@@ -183,7 +296,7 @@ the receiver/BFF behind `/hookboard/api/*` and `/hookboard/hooks/*`. It is not p
 three-app bundle, has no `/api/*` proxy on the host (the browser only calls same-origin
 `/hookboard/api/demo/*`), and does not appear in §1–§8.
 
-## 2. Owner-gated prerequisites for the app subpaths (not done)
+## 2. Prerequisites for the app subpaths (met for the 25 Dec 2026 phase-8 live deploy)
 
 1. **DNS/TLS — done for the static hub.** `showcase.getflxbl.com` A/AAAA points at the VPS; the
    main-site Caddy has a valid certificate and serves `/opt/flxbl/showcase` (see §0). The app
@@ -235,30 +348,44 @@ FieldLedger `dist/assets/index-BU14gu4r.js`, Stockroom `dist/assets/index-BMNdtu
 
 ## 4. Configure the gallery for "live" links
 
-`gallery/gallery.config.js` is the single switch. Defaults in git: `demoBaseUrl: ''`,
-`demosLive: false`, plus **`liveDemoUrls.hookboard: 'https://showcase.getflxbl.com/hookboard/'`**.
-That explicit URL is the one live button on every host: **Hookboard only**. On localhost the other
-three buttons say "Open local demo" and point at the Vite dev servers (`:5181/:5182/:5185`); on
-any other host without `demoBaseUrl` they say "Live demo · not public yet" and link to the source —
-never a dead demo link. `gallery.js` resolves per slug — `liveDemoUrls[slug]`, then `demosLive` +
-`demoBaseUrl`, then the localhost fallback — and sets the topbar status accordingly ("Live demo ·
-Hookboard · 3 source-only", or "3 local previews" on localhost).
+`gallery/gallery.config.js` is the single switch. **The checked-in file since 25 Dec 2026 is the
+live phase-8 config:** `demoBaseUrl: 'https://showcase.getflxbl.com'`, `demosLive: true`, plus the
+explicit **`liveDemoUrls.hookboard: 'https://showcase.getflxbl.com/hookboard/'`**. The three
+original demo buttons therefore resolve to `https://showcase.getflxbl.com/<slug>/` with the label
+**Open live demo**; Hookboard resolves from its explicit URL; the topbar status becomes
+"Live demos · 4 apps · 2 source-only". ShiftKind and HireLoop have no button here — they stay
+source-only.
 
-`configure-gallery.mjs --live` is the **owner-gated full app-hosting bundle** path (§1–§8) and is
-not used in the phase-6 state — it sets `demosLive: true`, which makes the three original apps
-resolve to `<demoBaseUrl>/<slug>/`:
+The pre-phase-8 defaults (`demoBaseUrl: ''`, `demosLive: false`, Hookboard-only live) were replaced
+by `configure-gallery.mjs --live`; `--reset` restores them for local-only work (on localhost the
+three buttons then say "Open local demo" and point at the Vite dev servers `:5181/:5182/:5185`; on
+any other host without `demoBaseUrl` they say "Live demo · not public yet" and link to the source
+— never a dead demo link). `gallery.js` resolves per slug — `liveDemoUrls[slug]`, then
+`demosLive` + `demoBaseUrl`, then the localhost fallback.
 
 ```bash
 node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live
 node deploy/configure-gallery.mjs --reset   # back to local-only / pending defaults
 ```
 
-With `--live`, the three original demo buttons become `https://showcase.getflxbl.com/<slug>/` with
-the label **Open live demo** and the status text becomes "Live demos · N apps". Verified in the
-phase-3 local Caddy dry-run (`state: live`, all three links resolved and signed in; see §6). Do
-not run it for the current release: only Hookboard is live.
+Re-apply `--live` (and redeploy `gallery/`) if you ever reset it; the early-phase-3 dry run is
+described in §6 for reference:
+
+```bash
+node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live
+node deploy/configure-gallery.mjs --reset   # back to local-only / pending defaults
+```
+
+Verified in the phase-3 local Caddy dry-run (`state: live`, all three links resolved and signed
+in; see §6) and re-verified for the phase-8 live deploy by
+`phase8/qa/live-showcase-local-dryrun.cjs` (237/237 checks).
 
 ## 5. Caddy + compose
+
+> **Production path is §0.7.** The separate `deploy/docker-compose.yml` + `deploy/Caddyfile` in
+> this folder were the local dry-run harness for the app-hosting bundle; the live host serves the
+> same layout from the main-site Caddy (`/opt/flxbl/Caddyfile.site` + `/opt/flxbl/showcase`).
+> Do not run a second Caddy/port 80 compose on the VPS.
 
 ```bash
 cp deploy/.env.example deploy/.env        # gitignored; edit SHOWCASE_DOMAIN / ACME_EMAIL / FLXBL_API_UPSTREAM
@@ -334,6 +461,10 @@ behaviour of a daily reset job. Smoke checks only that `/api` answers; **after g
 each app once through the public URL** (the demo cards exercise the full dynamic API).
 
 ## 7. Update / rollback (app-hosting path only — the static hub is §0)
+
+> **Live phase-8 updates/rollback use the lead-run scripts in §0.7** (`live-showcase-deploy.cjs`,
+> `live-showcase-caddy-apply.cjs`, `live-showcase-rollback.cjs`); the commands below are the
+> original standalone-dry-run reference.
 
 ```bash
 git pull
