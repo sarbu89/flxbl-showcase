@@ -1,0 +1,17 @@
+{
+  "project": "beacon",
+  "instanceUrl": "http://localhost:3001",
+  "maildevUrl": "http://localhost:1080",
+  "password": "DemoPass2026!",
+  "schemaFile": "schema.json",
+  "apiKeyScopes": [],
+  "tenants": [
+    {
+      "key": "kestrel",
+      "label": "Kestrel Systems — Live Ops",
+      "tenantName": "Kestrel Systems — Live Ops",
+      "email": "beacon.demo@example.com",
+      "fullName": "Kestrel Systems"
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Post-deploy smoke check for the FLXBL Showcase site.
 #
-#   HUB_ONLY=1 bash deploy/smoke.sh                       # current live state: hub + live Hookboard
-#   bash deploy/smoke.sh                                  # full app-hosting bundle (owner-gated three apps)
+#   HUB_ONLY=1 bash deploy/smoke.sh                       # hub only (legacy: skips the hosted app subpaths)
+#   bash deploy/smoke.sh                                  # full app-hosting bundle (RelayDesk, FieldLedger, Stockroom, Beacon)
 #   BASE_URL=http://localhost:5191 bash deploy/smoke.sh   # local Caddy dry-run (full bundle)
 #
-# Checks the hub ("Four products", the Hookboard case study, one live Hookboard
-# demo link), the live Hookboard demo (entry, demo health, demo feed, unknown
-# API 404), the three original app entry points + their hashed base paths (only
-# in full mode: they stay owner-gated and source-only), and that /api/* is
-# really proxied to the FLXBL API (auth/me → 401 Unauthorized).
+# Checks the hub ("Seven products", the Hookboard and Beacon case studies, the
+# live hookboard and beacon URLs, 5 live demos), the live Hookboard demo
+# (entry, demo health, demo feed, unknown API 404), the hosted app entry points
+# + their hashed base paths (RelayDesk, FieldLedger, Stockroom, Beacon — only in
+# full mode), and that /api/* is really proxied to the FLXBL API (auth/me → 401).
 # Does not log in and does not write anything.
 set -uo pipefail
 
@@ -41,18 +41,24 @@ check() {
 echo "FLXBL Showcase smoke — $BASE (hub + live Hookboard; HUB_ONLY=$HUB_ONLY)"
 echo
 
-# Gallery — hub copy, assets, the Hookboard case study and the OG cover.
-check "gallery /"                 "$BASE/"                                  200 "Four products"
+# Gallery — hub copy, assets, the Hookboard + Beacon case studies and the OG cover.
+check "gallery /"                 "$BASE/"                                  200 "Seven products"
 check "gallery Hookboard case"    "$BASE/"                                  200 'id="hookboard"'
 check "gallery Hookboard live URL" "$BASE/"                                 200 "https://showcase.getflxbl.com/hookboard/"
-check "gallery stylesheet"        "$BASE/styles.css?v=20261225a"            200 "FLXBL Showcase"
-check "gallery live config"       "$BASE/gallery.config.js?v=20261225a"     200 '"demosLive": true'
+check "gallery Beacon case"       "$BASE/"                                  200 'id="beacon"'
+check "gallery Beacon live URL"   "$BASE/"                                  200 "https://showcase.getflxbl.com/beacon/"
+check "gallery stylesheet"        "$BASE/styles.css?v=20261225b"            200 "FLXBL Showcase"
+check "gallery live config"       "$BASE/gallery.config.js?v=20261225b"     200 '"demosLive": true'
 check "gallery RelayDesk live URL"  "$BASE/"                                200 "https://showcase.getflxbl.com/relaydesk/"
 check "gallery FieldLedger live URL" "$BASE/"                               200 "https://showcase.getflxbl.com/fieldledger/"
 check "gallery Stockroom live URL"  "$BASE/"                                200 "https://showcase.getflxbl.com/stockroom/"
-check "gallery live status text"    "$BASE/"                                200 "Live demos · 4 apps · 2 source-only"
+check "gallery local beacon port"   "$BASE/gallery.config.js?v=20261225b"   200 "http://localhost:5187/"
+check "gallery live status text"    "$BASE/"                                200 "Live demos · 5 apps · 2 source-only"
 check "gallery hero screenshot"   "$BASE/shots/relaydesk-overview.png"      200 ""
 check "gallery Hookboard shot"    "$BASE/shots/hookboard-feed.png"          200 ""
+check "gallery Beacon room shot"  "$BASE/shots/beacon-room.png"             200 ""
+check "gallery Beacon wire shot"  "$BASE/shots/beacon-wire.png"             200 ""
+check "gallery Beacon mobile shot" "$BASE/shots/beacon-mobile.png"          200 ""
 check "gallery OG cover"          "$BASE/shots/og-cover.png"                200 ""
 check "gallery robots"            "$BASE/robots.txt"                        200 "Sitemap"
 check "gallery sitemap"           "$BASE/sitemap.xml"                       200 "showcase.getflxbl.com"
@@ -65,7 +71,7 @@ check "Hookboard unknown API 404" "$BASE/hookboard/api/demo/export"         404 
 
 if [[ "$HUB_ONLY" == "1" ]]; then
   echo
-  echo "HUB_ONLY=1 — skipping the owner-gated three-app bundle checks (/relaydesk/, /fieldledger/, /stockroom/, /api/*)."
+  echo "HUB_ONLY=1 — skipping the hosted app bundle checks (/relaydesk/, /fieldledger/, /stockroom/, /beacon/, /api/*)."
 else
   echo
   # Apps — entry point + built base path + an SPA deep link where applicable.
@@ -75,6 +81,8 @@ else
   check "FieldLedger deep link"        "$BASE/fieldledger/work-orders"   200 "/fieldledger/assets/"
   check "Stockroom /stockroom/"        "$BASE/stockroom/"                200 "/stockroom/assets/"
   check "Stockroom hub link resolves"  "$BASE/stockroom/"                200 "/stockroom/assets/"
+  check "Beacon /beacon/"              "$BASE/beacon/"                   200 "/beacon/assets/"
+  check "Beacon /beacon/ heading"      "$BASE/beacon/"                   200 "Beacon"
 
   # API proxy (same-origin). A missing/unauthorised token must answer 401 JSON from FLXBL.
   check "API proxy /api/v1/auth/me"    "$BASE/api/v1/auth/me"            401 "Unauthorized"

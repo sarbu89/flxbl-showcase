@@ -8,10 +8,11 @@
  *      - otherwise                     -> no link is shown; the card keeps its
  *                                         "not public yet" state and the source
  *                                         link. Never a dead link.
- *    Live today (phase 8): RelayDesk, FieldLedger and Stockroom via
- *    demosLive + demoBaseUrl (two isolated demo workspaces each), and
- *    Hookboard via its explicit liveDemoUrls entry. ShiftKind and HireLoop
- *    stay source-only — no live button for them.
+ *    Live today (phase 8 + phase 10): RelayDesk, FieldLedger and Stockroom via
+ *    demosLive + demoBaseUrl (two isolated demo workspaces each), Hookboard via
+ *    its explicit liveDemoUrls entry, and Beacon via demosLive + demoBaseUrl
+ *    (one live demo workspace). ShiftKind and HireLoop stay source-only — no
+ *    live button for them.
  * 2. Reveals sections on scroll (skipped with prefers-reduced-motion / no IO).
  */
 (function () {
@@ -61,6 +62,9 @@
         if (slug === 'hookboard') {
           note.textContent =
             'Live demo on a non-Sandbox demo tenant on the shared VPS — not Dedicated-instance verified. Webhooks are off in Sandbox; demo data is fictional and the write is rate-limited. The live build is the feed, event detail and Send demo event — no login, delivery-history or replay console in this patch.';
+        } else if (slug === 'beacon') {
+          note.textContent =
+            'Live demo on a shared-VPS demo workspace — not Dedicated-instance verified. Fictional seeded data; the room is public and writable (24-signal soft cap, operator-only reset). Reconnect triggers a refetch — there is no event replay, no presence and no relationship events; subscriptions are platform-JWT only.';
         } else if (target.kind === 'live') {
           note.textContent =
             'Opens in a new tab. Fictional demo data; the workspaces are writable — please don’t enter real data.';
@@ -93,8 +97,8 @@
           ? localSlugs.length
             ? 'Live demo · Hookboard · 3 local previews'
             : 'Live demo · Hookboard · 3 source-only'
-          : liveSlugs.length === 4
-            ? 'Live demos · 4 apps · 2 source-only'
+          : liveSlugs.length === 5
+            ? 'Live demos · 5 apps · 2 source-only'
             : 'Live demos · ' + liveSlugs.length + ' apps';
     } else if (state === 'local') {
       statusEl.textContent = 'Local preview · live demos pending';

@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FLXBL Showcase — four working products, one schema each</title>
-  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 — and all three run live at showcase.getflxbl.com with two production demo workspaces each. Hookboard is the fourth deep dive: a webhook inbox and delivery console with real signed deliveries, live on a demo tenant. ShiftKind and HireLoop stay source-only." />
+  <title>FLXBL Showcase — seven working products, one schema each</title>
+  <meta name="description" content="RelayDesk, FieldLedger and Stockroom are multi-tenant products built on FLXBL: one schema per app, two isolated workspaces each, evolved from v1.0.0 to v1.1.0 — and all three run live at showcase.getflxbl.com with two production demo workspaces each. Hookboard is the webhook inbox and delivery console; Beacon is a live incident room driven by GraphQL subscriptions over WebSocket. Both are live single-workspace demos. ShiftKind and HireLoop stay source-only." />
   <link rel="canonical" href="https://showcase.getflxbl.com/" />
   <meta name="theme-color" content="#0b0c0e" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FLXBL Showcase" />
-  <meta property="og:title" content="FLXBL Showcase — four working products, one schema each" />
-  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom — live at showcase.getflxbl.com with two isolated demo workspaces each and a v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox and delivery console. ShiftKind and HireLoop stay source-only." />
+  <meta property="og:title" content="FLXBL Showcase — seven working products, one schema each" />
+  <meta property="og:description" content="Real products built on FLXBL: RelayDesk, FieldLedger and Stockroom — live at showcase.getflxbl.com with two isolated demo workspaces each and a v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox and delivery console, and Beacon, a live incident room on GraphQL subscriptions. ShiftKind and HireLoop stay source-only." />
   <meta property="og:url" content="https://showcase.getflxbl.com/" />
   <meta property="og:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="FLXBL Showcase — four working products, one schema each" />
+  <meta property="og:image:alt" content="FLXBL Showcase — seven working products, one schema each" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FLXBL Showcase — four working products, one schema each" />
-  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: multi-tenant FLXBL products — live at showcase.getflxbl.com with two isolated demo workspaces each and a real v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox on a shared-VPS demo tenant." />
+  <meta name="twitter:title" content="FLXBL Showcase — seven working products, one schema each" />
+  <meta name="twitter:description" content="RelayDesk, FieldLedger and Stockroom: multi-tenant FLXBL products — live at showcase.getflxbl.com with two isolated demo workspaces each and a real v1.0.0 → v1.1.0 migration — plus Hookboard, a live webhook inbox, and Beacon, a live incident room on GraphQL subscriptions." />
   <meta name="twitter:image" content="https://showcase.getflxbl.com/shots/og-cover.png" />
-  <meta name="twitter:image:alt" content="FLXBL Showcase — four working products, one schema each" />
+  <meta name="twitter:image:alt" content="FLXBL Showcase — seven working products, one schema each" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261225a" />
+  <link rel="stylesheet" href="styles.css?v=20261225b" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
   <aside class="topbar" aria-label="Showcase edition and status">
     <div class="wrap topbar__inner">
       <span class="topbar__edition">FLXBL Showcase — December 2026</span>
-      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Live demos · 4 apps · 2 source-only</span></span>
+      <span class="topbar__status"><span class="dot dot--lime" aria-hidden="true"></span><span data-demo-status>Live demos · 5 apps · 2 source-only</span></span>
     </div>
   </aside>
 
@@ -66,20 +66,21 @@
         <div class="hero__grid">
           <div class="hero__copy">
             <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Case book · December 2026</p>
-            <h1 id="hero-title">Four products.<br /><span class="mark">One schema each.</span><br /><em>No hand-written CRUD backend.</em></h1>
+            <h1 id="hero-title">Seven products.<br /><span class="mark">One schema each.</span><br /><em>No hand-written CRUD backend.</em></h1>
             <p class="lede">
               RelayDesk, FieldLedger and Stockroom are working multi-tenant products built on FLXBL.
               One schema per app, two isolated workspaces each — evolved from <strong>v1.0.0</strong> to
               <strong>v1.1.0</strong> with existing records intact. All three now run <strong>live</strong> at
-              showcase.getflxbl.com with two production demo workspaces each. <strong>Hookboard</strong> joins
-              as the fourth deep dive: a webhook inbox and delivery console receiving real signed deliveries,
-              live on one demo tenant on the shared VPS. ShiftKind and HireLoop stay source-only.
+              showcase.getflxbl.com with two production demo workspaces each. <strong>Hookboard</strong> is the
+              webhook inbox and delivery console on one demo tenant; <strong>Beacon</strong> is a live incident
+              room where signals and updates land in every open tab over GraphQL subscriptions. ShiftKind and
+              HireLoop stay source-only.
             </p>
             <div class="hero__ctas">
               <a class="btn btn--primary" href="#apps">Explore the apps <span aria-hidden="true">↓</span></a>
               <a class="btn btn--ghost" href="#schema">Read the schema story <span aria-hidden="true">→</span></a>
             </div>
-            <p class="hero__micro">4 deep dives · Svelte 5, React 19 &amp; vanilla TypeScript · six showcase apps · 4 live demos · 2 source-only</p>
+            <p class="hero__micro">5 deep dives · Svelte 5, React 19 &amp; vanilla TypeScript · seven showcase apps · 5 live demos · 2 source-only</p>
           </div>
 
           <aside class="edition" aria-label="In this edition">
@@ -109,10 +110,16 @@
                   <span class="edition__body"><strong>Hookboard</strong><span>Webhook inbox &amp; delivery console · React 19 · live demo</span></span>
                 </a>
               </li>
+              <li>
+                <a href="#beacon">
+                  <span class="edition__num">05</span>
+                  <span class="edition__body"><strong>Beacon</strong><span>Realtime incident room · React 19 · GraphQL subscriptions · live demo</span></span>
+                </a>
+              </li>
             </ol>
             <div class="edition__stat">
-              <span class="edition__statv">4 live</span>
-              <span>RelayDesk, FieldLedger and Stockroom each run two isolated demo workspaces at v1.1.0 on showcase.getflxbl.com — six production demo workspaces — plus Hookboard&rsquo;s single demo tenant. ShiftKind and HireLoop stay source-only; six showcase apps, five frontend stacks.</span>
+              <span class="edition__statv">5 live</span>
+              <span>RelayDesk, FieldLedger and Stockroom each run two isolated demo workspaces at v1.1.0 on showcase.getflxbl.com — six production demo workspaces — plus Hookboard&rsquo;s and Beacon&rsquo;s single live demo workspaces. ShiftKind and HireLoop stay source-only; seven showcase apps, five frontend stacks.</span>
             </div>
             <p class="edition__more"><a href="#archive">Build archive — three earlier demos <span aria-hidden="true">↓</span></a></p>
           </aside>
@@ -136,7 +143,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__num">01</span>The apps</p>
           <h2 id="apps-title">Built with FLXBL, <em>end to end.</em></h2>
-          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and tests. The three original deep dives now run <strong>live</strong> at showcase.getflxbl.com — two isolated production demo workspaces each, seeded and cut off from every other workspace. Hookboard runs one live demo tenant. The platform gallery profiles all six showcase apps across five frontend stacks; ShiftKind and HireLoop stay source-only.</p>
+          <p class="lede">Each app is a real product with its own schema, seed, API-driven UI and tests. The three original deep dives now run <strong>live</strong> at showcase.getflxbl.com — two isolated production demo workspaces each, seeded and cut off from every other workspace. Hookboard and Beacon each run one live demo workspace. The platform gallery profiles all seven showcase apps across five frontend stacks; ShiftKind and HireLoop stay source-only.</p>
         </header>
 
         <!-- ---------------------------------------------------- RELAYDESK -->
@@ -411,6 +418,73 @@
             </figure>
           </div>
         </article>
+
+        <!-- ---------------------------------------------------------- BEACON -->
+        <article class="app" id="beacon" aria-labelledby="beacon-title">
+          <header class="app__head">
+            <span class="app__num" aria-hidden="true">05</span>
+            <div class="app__heading">
+              <p class="app__kicker">Realtime incident room <span class="app__live">Live demo</span></p>
+              <h2 id="beacon-title">Beacon</h2>
+              <p class="app__tagline">Signals, while they happen.</p>
+            </div>
+          </header>
+
+          <div class="app__body">
+            <div class="app__text">
+              <p class="app__blurb">A shared on-call incident room built on FLXBL GraphQL subscriptions. Raise a signal, acknowledge or resolve it, post an update — and every open tab sees the change land over a <code>graphql-transport-ws</code> WebSocket, with no refresh and no polling. The live wire shows the real <code>incidentCreated</code>, <code>incidentUpdated</code> and <code>incidentUpdateCreated</code> events as they arrive; the connection pill shows Live, Reconnecting or Offline, and a reconnect refetches the room before resuming.</p>
+              <ul class="try">
+                <li><strong>Open the live demo:</strong> use the published one-click demo login, then open <code>/beacon/</code> in a second tab. Raise a signal in one tab and watch it appear in the other.</li>
+                <li>Raise a signal, acknowledge it, post an update, resolve it or delete it — a REST snapshot plus subscription deltas, with duplicate events deduped by id.</li>
+                <li>Drop the connection: the SDK resubscribes and <code>connected({ wasRetry })</code> triggers a refetch, so events missed while offline are recovered without replay.</li>
+                <li>It is a public writable room — fictional seed data only, don&rsquo;t enter real data. Soft cap of 24 signals; reset is operator-only.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Stack</dt><dd>React 19 · Vite 7 · <code>@sarbu89/client/realtime</code> · <code>graphql-ws</code></dd></div>
+                <div><dt>Entities</dt><dd>2 — Incident, IncidentUpdate (scalar <code>incidentId</code>, no relationships)</dd></div>
+                <div><dt>Subscriptions</dt><dd>5 — incidentCreated / Updated / Deleted + incidentUpdateCreated / Deleted over <code>graphql-transport-ws</code></dd></div>
+                <div><dt>Schema</dt><dd><code>Beacon</code> v1.0.0 — single-schema demo, no migration claim</dd></div>
+                <div><dt>Live workspace</dt><dd>one persistent non-Sandbox demo workspace on the shared VPS · not Dedicated-instance verified</dd></div>
+                <div><dt>Auth</dt><dd>platform JWT in the <code>connection_init</code> payload · never in the URL · no API key in the browser · no event replay</dd></div>
+              </dl>
+              <p class="app__actions">
+                <a class="btn btn--primary demo-link" data-demo="beacon" href="https://showcase.getflxbl.com/beacon/" target="_blank" rel="noopener"><span data-demo-label>Open live demo</span> <span aria-hidden="true">→</span></a>
+                <span class="btn btn--muted demo-pending" data-demo-pending hidden>Live demo · not public yet</span>
+                <a class="btn btn--ghost" href="https://github.com/sarbu89/flxbl-showcase/tree/main/beacon" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
+              </p>
+              <p class="app__demotext" data-demo-note>Live demo on a shared-VPS demo workspace — not Dedicated-instance verified. Fictional seeded data; the room is public and writable (24-signal soft cap, operator-only reset). Reconnect triggers a refetch — there is no event replay, no presence and no relationship events; subscriptions are platform-JWT only.</p>
+            </div>
+
+            <figure class="shot shot--lead reveal">
+              <div class="frame">
+                <div class="frame__bar">
+                  <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="frame__url">beacon — live incident room / Kestrel Systems</span>
+                  <span class="frame__tag">Live demo · GraphQL subscriptions</span>
+                </div>
+                <img src="shots/beacon-room.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Beacon live incident room for Kestrel Systems — Live Ops: a signals list with severity and status chips, a selected incident detail, an update timeline and a connection pill showing Live." />
+              </div>
+              <figcaption>The seeded incident room — six fictional signals across severities and statuses, with the selected signal&rsquo;s update timeline and status actions. The connection pill shows the realtime stream state.</figcaption>
+            </figure>
+          </div>
+
+          <div class="app__more">
+            <figure class="shot reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">live wire — real subscription events</span></div>
+                <img src="shots/beacon-wire.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Beacon live wire panel listing incoming subscription events such as incidentCreated and incidentUpdateCreated with entity ids and timestamps, beside the live incident room." />
+              </div>
+              <figcaption>The live wire — real <code>incidentCreated</code>, <code>incidentUpdated</code> and <code>incidentUpdateCreated</code> events as they arrive over <code>graphql-transport-ws</code>. Open a second tab to watch the same event land in both.</figcaption>
+            </figure>
+            <figure class="shot shot--phone reveal">
+              <div class="frame">
+                <div class="frame__bar"><span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame__url">incident room — 390 px mobile</span></div>
+                <img src="shots/beacon-mobile.png" width="390" height="844" loading="lazy" decoding="async" alt="Beacon incident room at a 390 pixel mobile viewport: connection pill, signal list and selected incident stacked in one column." />
+              </div>
+              <figcaption>The incident room at 390 px — one column, no horizontal overflow, connection state kept in view.</figcaption>
+            </figure>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -420,7 +494,7 @@
         <header class="section-head section-head--ink">
           <p class="eyebrow eyebrow--lime"><span class="eyebrow__num">02</span>Schema story</p>
           <h2 id="schema-title">Change the model. <em>Keep the data.</em></h2>
-          <p class="lede">The five original apps — RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — each started at schema v1.0.0 and were then changed the way a real product changes: two new fields, an additive version, a queued migration per workspace, and a regenerated typed client. No tables were dropped and no records were rewritten by hand. Hookboard is the fourth deep dive but a different shape: one <code>Hookboard</code> schema at v1.0.0, no second version and no migration claim.</p>
+          <p class="lede">The five original apps — RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — each started at schema v1.0.0 and were then changed the way a real product changes: two new fields, an additive version, a queued migration per workspace, and a regenerated typed client. No tables were dropped and no records were rewritten by hand. Hookboard and Beacon are a different shape: one <code>Hookboard</code> schema and one <code>Beacon</code> schema, both at v1.0.0 — no second version and no migration claim.</p>
         </header>
 
         <ol class="steps">
@@ -520,8 +594,8 @@
         </div>
 
         <div class="schema-notes">
-          <p><strong>Same schema, two isolated workspaces.</strong> Every original app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks across the five original apps in the December build audit passed. The three public demo apps repeat the pair on the shared VPS: a record id from one live workspace returns 404 in its sibling (checked in the phase-8 live smoke). Hookboard&rsquo;s live demo runs in one tenant on a single schema, so it has no isolation pair to check.</p>
-          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 original build-audit workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history; Hookboard adds one live demo tenant at v1.0.0. The six public demo workspaces on showcase.getflxbl.com are separate copies created at v1.1.0 from the same schemas and seeds (two per app: Northwind Digital / Bluepeak Studio, Apex Facilities / Harbor Mechanical, Cedar &amp; Co. Hardware / Volt Supply). Migration IDs and processed-node counts are in each original app&rsquo;s README; the machine-readable checks for the five original apps are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>, and Hookboard&rsquo;s receiver tests and local runbook are in its <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">README</a>.</p>
+          <p><strong>Same schema, two isolated workspaces.</strong> Every original app runs in two FLXBL tenants. A record id from one workspace returns <strong>404</strong> in the other — all 30 cross-tenant checks across the five original apps in the December build audit passed. The three public demo apps repeat the pair on the shared VPS: a record id from one live workspace returns 404 in its sibling (checked in the phase-8 live smoke). Hookboard and Beacon each run one live demo workspace on a single schema, so they have no isolation pair to check.</p>
+          <p><strong>Re-checked 24 Dec 2026:</strong> all 10 original build-audit workspaces (5 apps × 2) are ACTIVE at v1.1.0, with v1.0.0 kept as SUPERSEDED history; Hookboard and Beacon each add one live demo workspace at v1.0.0. The six public demo workspaces on showcase.getflxbl.com are separate copies created at v1.1.0 from the same schemas and seeds (two per app: Northwind Digital / Bluepeak Studio, Apex Facilities / Harbor Mechanical, Cedar &amp; Co. Hardware / Volt Supply). Migration IDs and processed-node counts are in each original app&rsquo;s README; the machine-readable checks for the five original apps are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/audit-evidence.json" rel="noopener">audit-evidence.json</a>, Hookboard&rsquo;s receiver tests and local runbook are in its <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">README</a>, and Beacon&rsquo;s schema, seed and realtime wiring are in its <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/beacon/README.md" rel="noopener">README</a>.</p>
           <p class="schema-notes__fine">Honest detail: the migrations added the fields and preserved existing records. Values for the new fields were then filled in by each app&rsquo;s idempotent backfill script (for example, 23/23 Stockroom products got a bin and ABC class). Hookboard is not part of that v1.0 → v1.1 story: it is a single-schema, single-tenant webhook demo — 2 entities (<code>Order</code>, <code>Event</code>), 0 relationships, no migration and no second workspace.</p>
         </div>
       </div>
@@ -533,7 +607,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__num">03</span>Under the hood</p>
           <h2 id="how-title">One schema in. <em>Every surface out.</em></h2>
-          <p class="lede">No hand-written CRUD endpoints live in the five original apps: the UI calls generated REST and GraphQL from a typed client, and the schema is the contract. Hookboard adds one deliberate server piece — a zero-dependency Node receiver/BFF that verifies signed webhook deliveries and keeps every secret server-side.</p>
+          <p class="lede">No hand-written CRUD endpoints live in the five original apps: the UI calls generated REST and GraphQL from a typed client, and the schema is the contract. Hookboard adds one deliberate server piece — a zero-dependency Node receiver/BFF that verifies signed webhook deliveries and keeps every secret server-side. Beacon adds a subscription layer: typed entity events over <code>graphql-transport-ws</code> using the first-party <code>@sarbu89/client/realtime</code> SDK.</p>
         </header>
 
         <div class="how-grid">
@@ -555,7 +629,12 @@
           <article class="how-card">
             <span class="how-card__num">D</span>
             <h3>Workspace auth, tenant-scoped data</h3>
-            <p>In the original apps, users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. The three live demo apps call a same-origin <code>/api/*</code> proxy that forwards only the routes they use (login/me + the dynamic REST/GraphQL data plane) to the FLXBL API; the operator admin API, registration and keys/schemas/webhooks are not reachable through that edge. Hookboard&rsquo;s public demo is different by design: the browser holds no credentials at all and calls a same-origin server-side BFF; the scoped API key stays on the server.</p>
+            <p>In the original apps, users sign in to a tenant workspace with email and password (JWT); every read and write is scoped by <code>tenantId</code>. The browser holds only the workspace JWT — no API keys are bundled. The live demo apps call a same-origin <code>/api/*</code> proxy that forwards only the routes they use (login/me + the dynamic REST/GraphQL data plane) to the FLXBL API; the operator admin API, registration and keys/schemas/webhooks are not reachable through that edge. Hookboard&rsquo;s public demo is different by design: the browser holds no credentials at all and calls a same-origin server-side BFF; the scoped API key stays on the server.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__num">E</span>
+            <h3>Subscriptions, first-party</h3>
+            <p>Beacon subscribes to entity created / updated / deleted events over <code>graphql-transport-ws</code> with <code>@sarbu89/client/realtime</code>. A platform JWT travels in the <code>connection_init</code> payload — never the URL. On reconnect the SDK resubscribes and the app refetches; there is no replay, no <code>where</code> filter and no relationship event.</p>
           </article>
         </div>
 
@@ -600,6 +679,31 @@
 }</code></pre>
           <figcaption>Hookboard&rsquo;s receiver reads the request into one <code>Buffer</code>, recomputes the HMAC-SHA256 with the secret for <code>X-Webhook-Id</code>, and compares in constant time. It answers <strong>401</strong> before any <code>JSON.parse</code>, then dedupes on <code>eventId</code> and increments <code>seenCount</code> on a redelivery.</figcaption>
         </figure>
+
+        <figure class="code-panel reveal">
+          <div class="code-panel__bar">
+            <span class="mono-label">Subscriptions · Beacon live incident room</span>
+            <span class="code-panel__tag">the real SDK flow from beacon/</span>
+          </div>
+          <pre tabindex="0" aria-label="TypeScript example: subscribe to Incident and IncidentUpdate events with @sarbu89/client/realtime over graphql-transport-ws"><code><span class="c-key">import</span> { createRealtimeClient } <span class="c-key">from</span> <span class="c-str">'@sarbu89/client/realtime'</span>;
+
+<span class="c-key">const</span> rt = <span class="c-key">createRealtimeClient</span>({
+  instanceUrl: window.location.origin,
+  getAccessToken: () =&gt; {
+    <span class="c-key">const</span> token = localStorage.getItem(<span class="c-str">'flxbl_token'</span>);
+    <span class="c-key">if</span> (!token) <span class="c-key">throw</span> <span class="c-key">new</span> Error(<span class="c-str">'not signed in'</span>);
+    <span class="c-key">return</span> token;
+  },
+  keepAlive: <span class="c-key">30_000</span>,
+});
+
+rt.on(<span class="c-str">'connected'</span>, ({ wasRetry }) =&gt; { <span class="c-key">if</span> (wasRetry) refetchRoom(); });
+rt.<span class="c-key">subscribe</span>(
+  { query: <span class="c-str">'subscription { incidentCreated { id title severity status } }'</span> },
+  { next: (data) =&gt; upsertIncident(data.incidentCreated) },
+);</code></pre>
+          <figcaption>Beacon&rsquo;s real subscription path: the platform JWT is sent in <code>connection_init</code> (never in the URL), events are entity created/updated/deleted only, and <code>connected({ wasRetry })</code> triggers a refetch before resubscribed deltas resume. No replay, no presence, no ordering guarantee.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -616,7 +720,7 @@
           <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase" rel="noopener">
             <span class="receipt__label">Public repository</span>
             <span class="receipt__title">sarbu89/flxbl-showcase <span aria-hidden="true">↗</span></span>
-            <span class="receipt__desc">All six showcase apps, schemas, tests and docs.</span>
+            <span class="receipt__desc">All seven showcase apps, schemas, tests and docs.</span>
           </a>
           <a class="receipt" href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/SHOWCASE-REPORT.md" rel="noopener">
             <span class="receipt__label">Build &amp; audit report</span>
@@ -643,6 +747,7 @@
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/fieldledger/schema.v2.json" rel="noopener">FieldLedger — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/stockroom/schema.v2.json" rel="noopener">Stockroom — schema.v2.json (v1.1.0) <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/schema/hookboard.schema.json" rel="noopener">Hookboard — hookboard.schema.json (v1.0.0, single schema) <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/beacon/schema.json" rel="noopener">Beacon — schema.json (v1.0.0, single schema) <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
           <div class="verify-card">
@@ -652,6 +757,7 @@
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/fieldledger/README.md" rel="noopener">FieldLedger README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/stockroom/README.md" rel="noopener">Stockroom README — migration IDs, screens, tests <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">Hookboard README — receiver tests, local run, limits <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/beacon/README.md" rel="noopener">Beacon README — schema, seed, realtime wiring, limits <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
           <div class="verify-card">
@@ -659,6 +765,8 @@
             <ul class="linklist">
               <li><a href="https://showcase.getflxbl.com/hookboard/" rel="noopener">Hookboard live demo — shared-VPS non-Sandbox demo tenant <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/receiver/server.mjs" rel="noopener">Hookboard receiver — raw-body HMAC, dedupe, feed BFF <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://showcase.getflxbl.com/beacon/" rel="noopener">Beacon live demo — realtime incident room over GraphQL subscriptions <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/beacon/src/lib/realtime.ts" rel="noopener">Beacon realtime wiring — <code>@sarbu89/client/realtime</code> subscribe/refetch/dedupe <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/tree/main/shiftkind" rel="noopener">ShiftKind — volunteer coordination · Vue 3 <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/tree/main/hireloop" rel="noopener">HireLoop — recruitment / ATS · Preact <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://github.com/sarbu89/flxbl-showcase/blob/main/docs/LEAD-VERIFICATION.md" rel="noopener">Lead verification — builds, E2E, audit results <span aria-hidden="true">↗</span></a></li>
@@ -666,12 +774,12 @@
           </div>
         </div>
 
-        <p class="verify__note">Live-demo status: <strong>RelayDesk, FieldLedger, Stockroom and Hookboard</strong> are live on showcase.getflxbl.com — public demo workspaces on the shared VPS, not Dedicated-instance verified and not a production-readiness claim. RelayDesk, FieldLedger and Stockroom each have two isolated demo workspaces; Hookboard has one demo tenant. <strong>ShiftKind and HireLoop remain source-only</strong> (no live button). The December audit evidence covers the five original local two-tenant apps, not the public demo workspaces or the Hookboard demo tenant.</p>
+        <p class="verify__note">Live-demo status: <strong>RelayDesk, FieldLedger, Stockroom, Hookboard and Beacon</strong> are live on showcase.getflxbl.com — public demo workspaces on the shared VPS, not Dedicated-instance verified and not a production-readiness claim. RelayDesk, FieldLedger and Stockroom each have two isolated demo workspaces; Hookboard and Beacon each have one demo workspace. <strong>ShiftKind and HireLoop remain source-only</strong> (no live button). The December audit evidence covers the five original local two-tenant apps, not the public demo workspaces or the Hookboard/Beacon demo workspaces.</p>
 
         <details class="demo-access">
           <summary>Demo accounts &amp; password</summary>
           <div class="demo-access__body">
-            <p>The three original apps&rsquo; sign-in screens list both workspaces as one-click cards — on the live demo and in local runs. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below. These are throwaway demo workspaces: the accounts are published on purpose, the data is fictional, and the workspaces are writable — please don&rsquo;t enter real or personal data. Never reuse these credentials anywhere real.</p>
+            <p>The three original apps&rsquo; sign-in screens list both workspaces as one-click cards — on the live demo and in local runs — and Beacon&rsquo;s sign-in screen offers its published demo login as a one-click card. If you prefer the form, the demo password is <code>DemoPass2026!</code> for every account below. These are throwaway demo workspaces: the accounts are published on purpose, the data is fictional, and the workspaces are writable — please don&rsquo;t enter real or personal data. Never reuse these credentials anywhere real.</p>
             <div class="table-scroll" role="region" aria-label="Demo accounts" tabindex="0">
               <table>
                 <thead><tr><th scope="col">App</th><th scope="col">Workspace</th><th scope="col">Email</th></tr></thead>
@@ -682,10 +790,12 @@
                   <tr><td>Harbor Mechanical</td><td><code>fieldledger.harbor@example.com</code></td></tr>
                   <tr><th scope="row" rowspan="2">Stockroom</th><td>Cedar &amp; Co. Hardware</td><td><code>stockroom.cedar@example.com</code></td></tr>
                   <tr><td>Volt Supply</td><td><code>stockroom.volt@example.com</code></td></tr>
+                  <tr><th scope="row">Beacon</th><td>Kestrel Systems — Live Ops</td><td><code>beacon.demo@example.com</code></td></tr>
                 </tbody>
               </table>
             </div>
             <p class="demo-access__note">Hookboard&rsquo;s live demo has no sign-in, no accounts and no browser credentials: the page calls a same-origin server-side BFF, which holds the scoped API key. The live build is the focused feed, event detail and Send demo event flow — login, delivery history, test/replay and triage are not part of this patch.</p>
+            <p class="demo-access__note">Beacon is a public writable room: the published demo login signs in to the shared <strong>Kestrel Systems — Live Ops</strong> workspace. It is seeded with fictional data, soft-capped at 24 signals, and reset only by an operator; subscriptions authenticate with a platform JWT in the <code>connection_init</code> payload — no API key, no end-user token, and no event replay or presence.</p>
             <p class="demo-access__note">All data is fictional. Demo workspaces are writable so you can try the product — please don&rsquo;t enter real or personal data.</p>
           </div>
         </details>
@@ -753,8 +863,9 @@
           <p><strong>Running them locally.</strong> All three predate the relaunch: they default to a retired API host, pin the old package scope, and BrainLinks still documents the retired MCP workflow. Point their env at your own FLXBL API, reinstall against the current packages, then follow each repo&rsquo;s README. 6 Degrees also needs a TMDB API key for seeding; BrainLinks needs Ollama and the two qwen3 models.</p>
           <p><strong>Licence note.</strong> The three archived demos ship no LICENSE file. Their READMEs say MIT, but BrainLinks&rsquo; package.json says ISC and GitHub detects no licence — so don&rsquo;t assume a licence for reuse until one is added. AMG is MIT.</p>
           <p><strong>Tooling, not a demo.</strong> <a href="https://github.com/flxbl-dev/amg" rel="noopener">AMG — Agent Memory Graph</a> is a portable CLI that adds recall / remember memory to existing repositories. It is not a showcase app, so it sits here outside the demo grid.</p>
-          <p><strong>Six current apps, four live demos.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all six showcase apps across five frontend stacks — this hub&rsquo;s four deep dives (RelayDesk, FieldLedger, Stockroom and Hookboard) plus ShiftKind and HireLoop — with screenshots and stack notes. RelayDesk, FieldLedger and Stockroom are live at showcase.getflxbl.com with two isolated demo workspaces each (six production demo workspaces); Hookboard runs one live demo tenant. ShiftKind and HireLoop stay source-only — no hosted demo, no live button.</p>
+          <p><strong>Seven current apps, five live demos.</strong> The <a href="https://getflxbl.com/showcase/" rel="noopener">platform gallery on getflxbl.com</a> profiles all seven showcase apps across five frontend stacks — this hub&rsquo;s five deep dives (RelayDesk, FieldLedger, Stockroom, Hookboard and Beacon) plus ShiftKind and HireLoop — with screenshots and stack notes. RelayDesk, FieldLedger and Stockroom are live at showcase.getflxbl.com with two isolated demo workspaces each (six production demo workspaces); Hookboard and Beacon each run one live demo workspace. ShiftKind and HireLoop stay source-only — no hosted demo, no live button.</p>
           <p><strong>Hookboard is the exception.</strong> Added 24 Dec 2026, it is the sixth showcase app and a live demo: a webhook inbox and delivery console with a zero-dependency Node receiver/BFF. It is a single-schema demo — one <code>Hookboard</code> schema at v1.0.0, two entities, no migration claim and no second workspace — so it is not part of the five-app migration audit. Its receiver tests and local runbook are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/hookboard/README.md" rel="noopener">hookboard/README.md</a>. The three original apps&rsquo; live workspaces are separate production copies at v1.1.0, seeded from the same committed seed scripts (see <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/deploy/README.md" rel="noopener">deploy/README.md</a>).</p>
+          <p><strong>Beacon is the realtime sibling.</strong> Added 25 Dec 2026, it is the seventh showcase app and a live demo: a shared incident room driven by five GraphQL subscriptions (<code>incidentCreated/Updated/Deleted</code>, <code>incidentUpdateCreated/Deleted</code>) over <code>graphql-transport-ws</code> with the first-party <code>@sarbu89/client/realtime</code> SDK. It is also a single-schema demo — one <code>Beacon</code> schema at v1.0.0, two entities (<code>Incident</code>, <code>IncidentUpdate</code>, linked by a scalar <code>incidentId</code>), no relationships and no migration claim — so it is not part of the five-app migration audit. Its room is public and writable, soft-capped at 24 signals, reset only by an operator; subscriptions are platform-JWT only, with no replay, <code>where</code> filters or relationship events. Schema, seed and wiring are in <a href="https://github.com/sarbu89/flxbl-showcase/blob/main/beacon/README.md" rel="noopener">beacon/README.md</a>.</p>
         </div>
       </div>
     </section>
@@ -782,12 +893,12 @@
       </div>
       <div class="site-footer__bottom">
         <p>Showcase code is public. The server source is private; the CLI and TypeScript SDK are MIT on npm (<code>@sarbu89/cli</code>, <code>@sarbu89/client</code>).</p>
-        <p>Demo data is fictional · Built December 2026 · Screenshots captured 24 Dec 2026 · Typefaces: Instrument Serif, Inter Tight, JetBrains Mono (SIL Open Font License).</p>
+        <p>Demo data is fictional · Built December 2026 · Screenshots captured 24–25 Dec 2026 · Typefaces: Instrument Serif, Inter Tight, JetBrains Mono (SIL Open Font License).</p>
       </div>
     </div>
   </footer>
 
-  <script src="gallery.config.js?v=20261225a"></script>
-  <script src="gallery.js?v=20261225a"></script>
+  <script src="gallery.config.js?v=20261225b"></script>
+  <script src="gallery.js?v=20261225b"></script>
 </body>
 </html>

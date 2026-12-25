@@ -1,25 +1,27 @@
 # FLXBL Showcase
 
-**Six real showcase apps built on FLXBL — and one public hub for them.**
+**Seven real showcase apps built on FLXBL — and one public hub for them.**
 
 The public hub is **[showcase.getflxbl.com](https://showcase.getflxbl.com/)**, built from the static
-gallery in [`gallery/`](gallery/): four deep-dive case studies — RelayDesk, FieldLedger, Stockroom
-and **Hookboard** — plus a build archive for three earlier FLXBL org demos. The marketing
-**platform gallery** at [getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all six
-showcase apps — this hub's four plus ShiftKind and HireLoop — across **five frontend stacks**.
+gallery in [`gallery/`](gallery/): five deep-dive case studies — RelayDesk, FieldLedger, Stockroom,
+**Hookboard** and **Beacon** — plus a build archive for three earlier FLXBL org demos. The marketing
+**platform gallery** at [getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all seven
+showcase apps — this hub's five plus ShiftKind and HireLoop — across **five frontend stacks**.
 
-> **Live-demo status (25 Dec 2026, phase 8).** **Four live demos** now run on
+> **Live-demo status (25 Dec 2026, phase 10).** **Five live demos** now run on
 > showcase.getflxbl.com: **RelayDesk** at [/relaydesk/](https://showcase.getflxbl.com/relaydesk/),
 > **FieldLedger** at [/fieldledger/](https://showcase.getflxbl.com/fieldledger/) and **Stockroom**
 > at [/stockroom/](https://showcase.getflxbl.com/stockroom/) — each with **two isolated production
 > demo workspaces** (six in all: Northwind Digital / Bluepeak Studio; Apex Facilities / Harbor
 > Mechanical; Cedar &amp; Co. Hardware / Volt Supply), seeded at schema v1.1.0 and signed in with the
 > existing published demo login — plus **Hookboard** at
-> [/hookboard/](https://showcase.getflxbl.com/hookboard/) on its one non-Sandbox demo tenant.
+> [/hookboard/](https://showcase.getflxbl.com/hookboard/) on its one non-Sandbox demo tenant, and
+> **Beacon** at [/beacon/](https://showcase.getflxbl.com/beacon/) — a realtime incident room on one
+> live demo workspace, driven by GraphQL subscriptions over `graphql-transport-ws`.
 > These are public demo workspaces on the shared VPS — **not Dedicated-instance verified**, not a
 > production-readiness claim. Webhooks stay off in the Sandbox. **ShiftKind and HireLoop stay
 > source-only** (repo only; no hosted demo, no live button). Runbook/rollback:
-> [`deploy/README.md`](deploy/README.md) §0.7.
+> [`deploy/README.md`](deploy/README.md) §0.7–§0.8.
 
 | App | What it is | Frontend | Workspaces | Schema |
 |---|---|---|---|---|
@@ -27,6 +29,7 @@ showcase apps — this hub's four plus ShiftKind and HireLoop — across **five 
 | **FieldLedger** | Field service & equipment maintenance | React 19 + Vite | Apex Facilities · Harbor Mechanical | `FieldLedger Field Service` · 5 entities · 4 relationships |
 | **Stockroom** | Inventory & purchasing | Vanilla TypeScript + Vite | Cedar & Co. Hardware · Volt Supply | `Stockroom` · 4 entities · 4 relationships |
 | **Hookboard** | Webhook inbox & delivery console | React 19 + Vite · zero-dependency Node 24 receiver/BFF | 1 live demo tenant (shared VPS) | `Hookboard` · 2 entities · 0 relationships · single schema v1.0.0 |
+| **Beacon** | Realtime incident room | React 19 + Vite · `@sarbu89/client/realtime` · `graphql-ws` | Kestrel Systems — Live Ops (1 live demo workspace) | `Beacon` · 2 entities · 0 relationships · single schema v1.0.0 |
 | **ShiftKind** | Volunteer & program coordination | Vue 3 + Vite | Riverside Mutual Aid · BrightPaths Foundation | `ShiftKind` · 4 entities · 3 relationships |
 | **HireLoop** | Recruitment / applicant tracking (ATS) | Preact + Vite | TalentBridge Search · Northstar People | `HireLoop ATS` · 5 entities · 4 relationships |
 
@@ -34,15 +37,18 @@ RelayDesk, FieldLedger, Stockroom, ShiftKind and HireLoop — the **five origina
 two isolated workspaces and have their own schema, seed, generated typed client, README and
 migration evidence. **Hookboard** is the sixth app: one persistent non-Sandbox demo tenant, one
 `Hookboard` schema, and a small Node receiver/BFF that receives real FLXBL webhook deliveries.
-RelayDesk, FieldLedger, Stockroom and Hookboard are live demos at showcase.getflxbl.com;
-ShiftKind and HireLoop remain source-only.
+**Beacon** is the seventh app: a live incident room on one live demo workspace, with one `Beacon`
+schema and five GraphQL subscriptions over `graphql-transport-ws`. RelayDesk, FieldLedger,
+Stockroom, Hookboard and Beacon are live demos at showcase.getflxbl.com; ShiftKind and HireLoop
+remain source-only.
 
-**Counts, honestly:** the hub deep-dives **4** apps (RelayDesk, FieldLedger, Stockroom,
-Hookboard); the platform gallery profiles **6** apps across **5 frontend stacks**. The December
-build audit covers **10 original local workspaces** (5 apps × 2) plus the one Hookboard demo
-tenant; the phase-8 public demo adds **six separate production demo workspaces** (3 apps × 2) at
-schema v1.1.0, seeded from the same committed seed scripts. The five stacks are Svelte 5, React
-19, Vue 3, Preact and vanilla TypeScript; React 19 is used twice, for FieldLedger and Hookboard.
+**Counts, honestly:** the hub deep-dives **5** apps (RelayDesk, FieldLedger, Stockroom, Hookboard,
+Beacon); the platform gallery profiles **7** apps across **5 frontend stacks**, with **5 live
+demos** and **2 source-only**. The December build audit covers **10 original local workspaces**
+(5 apps × 2) plus the Hookboard and Beacon live demo workspaces; the phase-8 public demo adds
+**six separate production demo workspaces** (3 apps × 2) at schema v1.1.0, seeded from the same
+committed seed scripts. The five stacks are Svelte 5, React 19, Vue 3, Preact and vanilla
+TypeScript; React 19 is used three times, for FieldLedger, Hookboard and Beacon.
 
 Users sign in to a workspace with email + password in the original apps; the browser holds only the
 workspace JWT, never an API key. On the live demos the browser calls a same-origin `/api/*` proxy
@@ -50,6 +56,9 @@ that forwards only the routes the apps use (login/me + dynamic REST/GraphQL); th
 API, registration and keys/schemas/webhooks are not reachable through the showcase edge.
 Hookboard's public demo is different by design: it holds no browser credentials and calls a
 same-origin server-side BFF, where the scoped API key lives.
+Beacon signs in with the published one-click demo login and holds only the workspace JWT;
+GraphQL subscriptions send that platform JWT in the `connection_init` payload — never in a URL —
+and never use an API key or an end-user token.
 
 ## Schema story — change the model, keep the data
 
@@ -137,6 +146,48 @@ See [`hookboard/README.md`](hookboard/README.md) for the full table and limits. 
 single-schema, single-tenant live demo and is **not** in `docs/audit-evidence.json`; that file
 covers the five original two-tenant local apps.
 
+## Beacon — live realtime incident room
+
+Beacon is the realtime showcase: a React 19 + Vite + TypeScript incident room in
+[`beacon/`](beacon/) that consumes the first-party `@sarbu89/client/realtime` subpath
+(`graphql-transport-ws`, optional peer `graphql-ws@^6.5.0`). Open
+**[showcase.getflxbl.com/beacon/](https://showcase.getflxbl.com/beacon/)** for the live demo — one
+public, writable demo workspace, **Kestrel Systems — Live Ops**, on the shared VPS, **not
+Dedicated-instance verified**.
+
+Schema `Beacon` v1.0.0 — **2 entities, 0 relationships**: `Incident` (`title`, `summary`,
+`severity` SEV1–SEV4, `status` OPEN / ACKNOWLEDGED / MITIGATING / RESOLVED, `service`, `commander`,
+`openedAt`) and `IncidentUpdate` (`incidentId` — a scalar routing key, **not** a relationship,
+`body`, `author`, `kind` NOTE / MITIGATION / ROOT_CAUSE, `createdAt`). The seed creates six
+fictional incidents and ~12–14 updates; re-running it is idempotent.
+
+What the live demo proves:
+
+- **Real subscription deltas.** Five fields: `incidentCreated`, `incidentUpdated(id?)`,
+  `incidentDeleted(id?)`, `incidentUpdateCreated`, `incidentUpdateDeleted(id?)`. Raise a signal,
+  acknowledge/resolve it, post an update or delete — the REST snapshot plus live events land in
+  every open tab, with duplicate events deduped by id.
+- **Auth is the platform JWT only.** The demo signs in through the same-origin `/api` proxy; the
+  token travels in the `connection_init` payload (`Authorization: Bearer …`), never in the URL.
+  API keys and end-user tokens cannot subscribe, and no API key is bundled in the browser.
+- **Reconnect → refetch, no replay.** The SDK resubscribes after a drop; `connected({ wasRetry })`
+  triggers a refetch so events missed while offline are recovered. The connection pill shows
+  Live / Reconnecting / Offline. There is no event replay, no ordering guarantee, no `where`
+  filter and no relationship event.
+- **Public writable room policy.** Fictional seeded data only; anyone with the published demo
+  login can change the room; a UI soft cap of 24 signals keeps it bounded; reset is operator-only
+  (`beacon/scripts/reset-demo.mjs`, never exposed in the visitor UI). Caddy's explicit
+  `connect-src 'self' wss://showcase.getflxbl.com` allows the same-origin WebSocket through the
+  existing `/api/v1/dynamic-gql/*` proxy — no new reverse-proxy route.
+
+**Honest limits:** no presence, cursors, typing or "N online"; no event replay/persistence or
+delivery/ordering guarantee; no relationship events or `where` filters; no API-key/end-user
+subscriptions; a Caddy reload closes open WebSockets (the app reconnects and refetches); the
+`Beacon` schema is a single-schema v1.0.0 demo and is **not** part of `docs/audit-evidence.json`.
+Schema, seed, provisioning state, reset script, tests and runbook are in
+[`beacon/README.md`](beacon/README.md); hosting/rollback is in
+[`deploy/README.md`](deploy/README.md) §0.8.
+
 ## Build archive — earlier demos
 
 Three earlier demos from the `flxbl-dev` GitHub org explored other shapes on the same graph core.
@@ -163,16 +214,16 @@ and none of the three was exercised end to end against a live workspace.
 
 ## The hub vs. the platform gallery
 
-- **This hub** deep-dives **four** apps: RelayDesk, FieldLedger, Stockroom and Hookboard. It also
+- **This hub** deep-dives **five** apps: RelayDesk, FieldLedger, Stockroom, Hookboard and Beacon. It also
   carries the three-demo build archive above.
 - **The platform gallery** at [getflxbl.com/showcase](https://getflxbl.com/showcase/) profiles all
-  **six** apps: this hub's four plus **ShiftKind** (volunteer & program coordination · Vue 3 ·
+  **seven** apps: this hub's five plus **ShiftKind** (volunteer & program coordination · Vue 3 ·
   [`shiftkind/`](shiftkind/README.md)) and **HireLoop** (recruitment / applicant tracking · Preact ·
   [`hireloop/`](hireloop/README.md)). Those two are in the repo and the gallery, but they have no
   case study here.
-- **Status (25 Dec 2026):** **four live demos** — RelayDesk, FieldLedger, Stockroom (two production
-  demo workspaces each) and Hookboard (one demo tenant). **ShiftKind and HireLoop are source-only**
-  — repo and screenshots only, no hosted demo and no live button.
+- **Status (25 Dec 2026):** **five live demos** — RelayDesk, FieldLedger, Stockroom (two production
+  demo workspaces each), Hookboard (one demo tenant) and Beacon (one demo workspace). **ShiftKind
+  and HireLoop are source-only** — repo and screenshots only, no hosted demo and no live button.
 
 ## Run it locally
 
@@ -183,13 +234,14 @@ node gallery/serve-gallery.mjs                    # http://localhost:5180
 ```
 
 The hub is plain static HTML/CSS/JS with self-hosted fonts — no build step, no dependencies, no
-network calls. The checked-in `gallery/gallery.config.js` is the **live phase-8 config**
+network calls. The checked-in `gallery/gallery.config.js` is the **live phase-10 config**
 (`demoBaseUrl: "https://showcase.getflxbl.com"`, `demosLive: true`, plus explicit
-`liveDemoUrls.hookboard`), so the three original demo buttons and Hookboard all resolve to their
-live URLs. `node deploy/configure-gallery.mjs --reset` restores the local-only defaults
+`liveDemoUrls.hookboard`), so the three original demo buttons, Hookboard and Beacon all resolve to
+their live URLs. `node deploy/configure-gallery.mjs --reset` restores the local-only defaults
 (`demosLive: false`); on localhost the demo buttons then fall back to the Vite dev ports.
 `deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com --live` is the
-supported way to re-apply the live config.
+supported way to re-apply the live config. `localDemoUrls.beacon` is
+`http://localhost:5187/`.
 
 ### The apps
 
@@ -213,6 +265,7 @@ cd fieldledger && npm install && npm run dev      # http://localhost:5182
 cd shiftkind   && npm install && npm run dev      # http://localhost:5183
 cd hireloop    && npm install && npm run dev      # http://localhost:5184
 cd stockroom   && npm install && npm run dev      # http://localhost:5185
+cd beacon      && npm install && npm run dev      # http://localhost:5187
 ```
 
 Once a workspace is provisioned its sign-in screen lists both accounts as one-click cards; the
@@ -225,6 +278,11 @@ backend, because the receiver runs on localhost. It is a focused feed + event de
 event console, not a login/admin app. Full steps — receiver on `:5196`, demo app on `:5186`,
 operator-run seed/webhook setup and the receiver test command — are in
 [`hookboard/README.md`](hookboard/README.md).
+
+**Beacon locally** is a normal Vite app on `:5187` with an `/api` proxy to `http://localhost:3001`
+(`ws: true`), so the realtime WebSocket is proxied locally too. It signs in with its published demo
+account against a local `Beacon` v1.0.0 schema + seed; see [`beacon/README.md`](beacon/README.md)
+for the schema, seed, `BEACON_INSTANCE_URL` / `SHOWCASE_SEED_BASE` and operator reset.
 
 Each app can also be type-checked and built on its own (re-verified 24 Dec 2026):
 
@@ -244,14 +302,21 @@ the internal dev stack and are not exposed publicly.
 
 - **FLXBL** — schema-first, graph-native backend: Dynamic REST, GraphQL, typed SDK, admin UI,
   signed webhooks (HMAC-SHA256 over the raw body, delivered at-least-once with retries).
-- **`@sarbu89/client@0.7.0`** — zero-dependency TypeScript SDK (`TypedFlxblClient` wraps every entity
+- **`@sarbu89/client@0.8.0`** — zero-dependency TypeScript SDK (`TypedFlxblClient` wraps every entity
   and relationship helper); generated client lives in each original app's `src/flxbl/_generated/`.
-- **`@sarbu89/cli@0.10.0`** — provisioning, codegen, schema diff / migrate / status.
-- **Frontends** — Svelte 5 (RelayDesk), React 19 (FieldLedger + Hookboard), Vue 3 (ShiftKind),
-  Preact (HireLoop), vanilla TypeScript (Stockroom), all on Vite 7 with self-hosted fonts. That is
-  **five** frontend stacks across six apps — React 19 is used twice.
+  The **`@sarbu89/client/realtime`** subpath adds typed GraphQL subscriptions over
+  `graphql-transport-ws` (`graphql-ws@^6.5.0` is an optional peer; the main entry stays
+  zero-dependency). Beacon uses it.
+- **`@sarbu89/cli@0.11.0`** — provisioning, codegen (including generated `subscriptions.ts` /
+  `SubscriptionMap`), schema diff / migrate / status.
+- **Frontends** — Svelte 5 (RelayDesk), React 19 (FieldLedger + Hookboard + Beacon), Vue 3
+  (ShiftKind), Preact (HireLoop), vanilla TypeScript (Stockroom), all on Vite 7 with self-hosted
+  fonts. That is **five** frontend stacks across seven apps — React 19 is used three times.
 - **Hookboard receiver** — zero-dependency Node 24 (`node:http`, `node:crypto`) with raw-body HMAC
   verification, `timingSafeEqual`, dedupe/`seenCount` and the same-origin demo BFF.
+- **Beacon realtime** — `@sarbu89/client/realtime` (`createRealtimeClient`, `subscribe`,
+  `connected({ wasRetry })`) over `graphql-transport-ws`; platform JWT in the `connection_init`
+  payload; reconnect → refetch + dedupe by id; no replay.
 - **Tests** — Playwright specs under each original app's `tests/`; the 19 Dec build ran 17/17 green
   ([`docs/LEAD-VERIFICATION.md`](docs/LEAD-VERIFICATION.md)). Hookboard adds a Node receiver test
   suite (`node --test receiver/*.test.mjs`, **21/21**), typecheck/build and a **33/33** local
@@ -281,12 +346,17 @@ routing, receiver container, secrets and demo-tenant provisioning live in the pl
 runbook (`flxbl-monolith`'s `deploy/Caddyfile.site`, `deploy/docker-compose.site.yml` and
 `deploy/README.md`), not in this repo's `deploy/` bundle.
 
-**Not deployed yet (owner-gated):** the three original app subpaths `/relaydesk/`,
-`/fieldledger/`, `/stockroom/` and the same-origin `/api/*` proxy. They need a public FLXBL API
-seeded with the demo tenants, a demo-data/reset policy and licence confirmation — see
-[`deploy/README.md`](deploy/README.md) §2. The same runbook also covers the Caddy + compose bundle
-for hosting those three apps on one origin (`build-apps.sh`, `configure-gallery.mjs`, `smoke.sh`),
-should that be approved later. ShiftKind and HireLoop remain repo-only.
+**App hosting is live (owner-approved, 25 Dec 2026):** `/relaydesk/`, `/fieldledger/`,
+`/stockroom/`, `/hookboard/` and `/beacon/` are all served from the same `/opt/flxbl/showcase`
+directory with a same-origin `/api/*` proxy (login/me + the dynamic REST/GraphQL data plane;
+everything else under `/api/*` is a 404 at the edge). The three original apps have two isolated
+production demo workspaces each; Hookboard and Beacon have one live demo workspace each. The
+showcase builds are staged by `bash deploy/build-apps.sh` into `deploy/site/`, the gallery is
+switched with `node deploy/configure-gallery.mjs --demo-base-url https://showcase.getflxbl.com
+--live`, and `bash deploy/smoke.sh` checks the hub, every app entry and the `/api/*` 401. Caddy +
+compose wiring lives in the platform bundle, not in this repo. The phase-10 Beacon runbook is
+[`deploy/README.md`](deploy/README.md) §0.8 (provisioning, static deploy, live smoke, rollback).
+ShiftKind and HireLoop remain repo-only.
 
 **Push order:** fast-forward `main` to the relaunch commit before (or together with) deploying the
 gallery, so the public repo matches the live hub.
@@ -297,11 +367,12 @@ gallery, so the public repo matches the live hub.
 README.md                     ← you are here
 gallery/                      ← public hub (static, self-contained, no build step)
   index.html styles.css gallery.js gallery.config.js
-  shots/                      ← 16 screenshots (11 for the three original deep dives + 5 Hookboard live captures) + og-cover.png
+  shots/                      ← screenshots (three original deep dives + 5 Hookboard + Beacon live captures) + og-cover.png
   fonts/                      ← self-hosted Instrument Serif, Inter Tight, JetBrains Mono (OFL)
   serve-gallery.mjs           ← zero-dependency local server (:5180)
 hookboard/                    ← live Hookboard: React 19 demo console + zero-dependency Node 24 receiver/BFF
-deploy/                       ← static-hub deploy steps + owner-gated app-hosting bundle
+beacon/                       ← live Beacon: React 19 realtime incident room on @sarbu89/client/realtime
+deploy/                       ← static-hub + app-hosting deploy runbook, build/config/smoke scripts
 relaydesk/ fieldledger/ stockroom/   ← three original deep-dive apps
 shiftkind/ hireloop/          ← two more apps in the repo (platform gallery, not hub deep dives)
 _shared/                      ← provisioning, token seeding, portfolio audit
@@ -320,9 +391,12 @@ LICENSE                       ← MIT (code in this repository; demo data is fic
   migration, gallery, fresh screenshots, privacy scan, deploy dry-run.
 - [`docs/audit-evidence.json`](docs/audit-evidence.json) — per-tenant schema version, record counts
   and cross-tenant isolation checks for the **five original** two-tenant apps (5 projects, 10
-  tenants, 30 checks). Hookboard is a single-schema, single-tenant live demo and is not in it.
+  tenants, 30 checks). Hookboard and Beacon are single-schema, single-workspace live demos and are
+  not in it.
 - [`hookboard/README.md`](hookboard/README.md) — Hookboard's receiver contract, schema, tests,
   local runbook and honest limits.
+- [`beacon/README.md`](beacon/README.md) — Beacon's schema, seed, realtime wiring, tests and honest
+  limits.
 
 The audit found real issues — kept in the repo on purpose, as the build record. If you are
 evaluating FLXBL, read the report and ask what the hardening sprint has closed; this repo is a

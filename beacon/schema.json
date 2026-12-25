@@ -1,0 +1,90 @@
+{
+  "name": "Beacon",
+  "version": "1.0.0",
+  "description": "Beacon live incident room: signals (Incident) and their timeline updates (IncidentUpdate). Flat, scalar-only entities so the GraphQL subscription payloads are self-contained. IncidentUpdate.incidentId is a scalar routing key, not a relationship — relationship writes emit no events.",
+  "entities": [
+    {
+      "name": "Incident",
+      "description": "A signal raised in the shared incident room. Created/updated/deleted events stream to every open tab over incidentCreated / incidentUpdated / incidentDeleted.",
+      "fields": [
+        {
+          "name": "title",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Short signal headline, e.g. \"Checkout API returning 502s across EU region\""
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "required": false,
+          "description": "One-paragraph context: what is affected and what the responder should know first"
+        },
+        {
+          "name": "severity",
+          "type": "ENUM",
+          "required": false,
+          "enumValues": ["SEV1", "SEV2", "SEV3", "SEV4"],
+          "description": "Signal severity: SEV1 = critical, SEV4 = low"
+        },
+        {
+          "name": "status",
+          "type": "ENUM",
+          "required": false,
+          "enumValues": ["OPEN", "ACKNOWLEDGED", "MITIGATING", "RESOLVED"],
+          "description": "Where the signal sits in the response lifecycle"
+        },
+        {
+          "name": "service",
+          "type": "STRING",
+          "required": false,
+          "description": "Affected service or subsystem, e.g. payments-api"
+        },
+        {
+          "name": "commander",
+          "type": "STRING",
+          "required": false,
+          "description": "Fictional incident commander owning the response"
+        },
+        {
+          "name": "openedAt",
+          "type": "DATETIME",
+          "required": false,
+          "description": "When the signal was raised (ISO 8601). Seeded signals set this in the past; the record's system createdAt is the platform timestamp."
+        }
+      ]
+    },
+    {
+      "name": "IncidentUpdate",
+      "description": "A timeline post on one signal. incidentId is a plain STRING routing key — there are no relationships in this schema (relationship writes emit no subscription events, and created/updated payloads are scalar-only). createdAt is the platform-managed record timestamp, not a declared field.",
+      "fields": [
+        {
+          "name": "incidentId",
+          "type": "STRING",
+          "required": true,
+          "searchable": true,
+          "description": "Id of the Incident this update belongs to — a scalar routing key, not a relationship"
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "required": true,
+          "description": "The update text posted to the signal timeline"
+        },
+        {
+          "name": "author",
+          "type": "STRING",
+          "required": false,
+          "description": "Who posted the update (fictional responder name)"
+        },
+        {
+          "name": "kind",
+          "type": "ENUM",
+          "required": false,
+          "enumValues": ["NOTE", "MITIGATION", "ROOT_CAUSE"],
+          "description": "Update kind shown as a chip in the timeline"
+        }
+      ]
+    }
+  ]
+}

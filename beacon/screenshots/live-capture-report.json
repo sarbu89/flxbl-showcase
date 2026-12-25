@@ -1,0 +1,36 @@
+{
+  "base": "https://showcase.getflxbl.com/beacon/",
+  "capturedAt": "2026-12-25T17:34:57.916Z",
+  "shots": [
+    "beacon-room.png",
+    "beacon-wire.png",
+    "beacon-mobile.png"
+  ],
+  "checks": {
+    "room": {
+      "incidents": 6,
+      "pill": "live",
+      "selectedTitle": "Checkout API returning 502s across EU region",
+      "overflow": 0
+    },
+    "wire": {
+      "incidents": 7,
+      "wireRows": 3,
+      "wireKinds": [
+        "incidentUpdated",
+        "incidentUpdateCreated",
+        "incidentCreated"
+      ],
+      "pill": "live",
+      "selectedTitle": "Payments API p99 rising in eu-west-1"
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "pill": "live",
+      "overflow": 0,
+      "wireOpen": false,
+      "detailVisible": true
+    }
+  },
+  "consoleErrors": []
+}

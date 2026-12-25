@@ -7,7 +7,8 @@
  *
  * With --live + --demo-base-url the gallery's "Open demo" buttons become
  * "<demo-base-url>/<slug>/" (relaydesk → /relaydesk/, fieldledger → /fieldledger/,
- * stockroom → /stockroom/) — exactly the layout deploy/Caddyfile serves.
+ * stockroom → /stockroom/, beacon → /beacon/) — exactly the layout deploy/Caddyfile
+ * serves. Hookboard's explicit liveDemoUrls entry is preserved.
  * Without a demo base URL the gallery never renders a dead demo link: on localhost
  * it points at the Vite dev servers, anywhere else it shows "Live demo · not public yet".
  */
@@ -77,7 +78,7 @@ console.log(`gallery/gallery.config.js updated:`);
 console.log(`  demoBaseUrl: ${cfg.demoBaseUrl || '(empty — local fallback only)'}`);
 console.log(`  demosLive  : ${Boolean(cfg.demosLive)}`);
 if (cfg.demoBaseUrl && cfg.demosLive) {
-  for (const slug of ['relaydesk', 'fieldledger', 'stockroom']) {
+  for (const slug of ['relaydesk', 'fieldledger', 'stockroom', 'beacon']) {
     console.log(`  demo link  : ${cfg.demoBaseUrl}/${slug}/`);
   }
 }

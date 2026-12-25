@@ -1,4 +1,4 @@
-# Showcase deploy runbook — static hub + live Hookboard + live RelayDesk / FieldLedger / Stockroom
+# Showcase deploy runbook — static hub + live Hookboard + live RelayDesk / FieldLedger / Stockroom / Beacon
 
 **Live since 24 Dec 2026:** the static hub at <https://showcase.getflxbl.com>, served by the
 main-site Caddy (`/opt/flxbl/Caddyfile.site`, mounted in `/opt/flxbl/docker-compose.site.yml`) from
@@ -19,6 +19,16 @@ production demo workspaces** (2 per app: Northwind Digital / Bluepeak Studio, Ap
 Harbor Mechanical, Cedar & Co. Hardware / Volt Supply), schemas at v1.1.0 and seeded data. **See
 §0.7 for the live procedure, backups and rollback.** ShiftKind and HireLoop remain source-only.
 §1–§8 remain the reference for the app-hosting bundle layout and the original local dry-run.
+
+**Live since 25 Dec 2026 (phase 10): Beacon** at <https://showcase.getflxbl.com/beacon/> — the
+realtime incident room, one `SELF_HOST/ACTIVE` demo workspace ("Kestrel Systems — Live Ops"),
+schema `Beacon` v1.0.0 (`Incident` + `IncidentUpdate`, scalar `incidentId`, 0 relationships), five
+GraphQL subscriptions over `graphql-transport-ws`. The showcase CSP gains
+`connect-src 'self' wss://showcase.getflxbl.com;`; `@appAssets` gains `/beacon/assets/*`; a
+`redir /beacon /beacon/ 308` + `handle /beacon/*` SPA fallback is added. **No new reverse proxy**:
+the existing four backend proxies (incl. `/api/v1/dynamic-gql/*`, which already carries the WS
+upgrade) and `/api/*` 404 stay unchanged. Hub/landing now say **7 apps / 5 stacks / 5 live demos**.
+**See §0.8 for the live procedure, backups and rollback.**
 
 ## 0. Deploy the static hub (current production path)
 
@@ -78,16 +88,18 @@ ssh root@<vps> 'sha256sum /tmp/flxbl-showcase-hub.tgz'   # must equal the local 
 
 ### 0.4 Replace in place, fix modes, verify
 
-**Preserve the live Hookboard static:** `hookboard/` inside `/opt/flxbl/showcase/` is deployed
-separately (not part of the hub tarball). The `! -name hookboard` guard in the replace/rollback
-commands below keeps it intact — never clear the whole directory while Hookboard is live.
+**Preserve the live app dirs:** `hookboard/` (phase 6) and `relaydesk/`, `fieldledger/`,
+`stockroom/`, `beacon/` (phase 8/10) inside `/opt/flxbl/showcase/` are deployed separately (not part
+of the hub tarball). The `! -name ...` guards in the replace/rollback commands below keep them
+intact — never clear the whole directory while any app is live. (Phase 10's scripted deploy does
+this with fingerprints; see §0.8.)
 
 ```bash
 ssh root@<vps> '
 set -euo pipefail
 STAGE=$(mktemp -d /opt/flxbl/showcase.stage.XXXXXX)
 tar -xzf /tmp/flxbl-showcase-hub.tgz -C "$STAGE"
-find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 ! -name hookboard -exec rm -rf {} +
+find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 ! -name hookboard ! -name relaydesk ! -name fieldledger ! -name stockroom ! -name beacon -exec rm -rf {} +
 cp -a "$STAGE"/. /opt/flxbl/showcase/
 rm -rf "$STAGE"
 find /opt/flxbl/showcase \( -name "._*" -o -name ".DS_Store" \) -delete
@@ -100,9 +112,9 @@ ls -la /opt/flxbl/showcase | head
 ```bash
 # no restart needed — Caddy serves the new files immediately
 curl -fsS https://showcase.getflxbl.com/ | grep -c 'class="archive-card"'   # 3
-curl -fsS https://showcase.getflxbl.com/ | grep -q 'Four products'         # new copy is live
+curl -fsS https://showcase.getflxbl.com/ | grep -q 'Seven products'        # new copy is live
 curl -fsS https://showcase.getflxbl.com/ | grep -c 'id="hookboard"'         # 1 Hookboard case study
-curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' 'https://showcase.getflxbl.com/styles.css?v=20261224c'
+curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' 'https://showcase.getflxbl.com/styles.css?v=20261225b'
 curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/shots/hookboard-feed.png
 curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/shots/og-cover.png
 curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' https://showcase.getflxbl.com/hookboard/
@@ -125,7 +137,7 @@ ssh root@<vps> '
 set -euo pipefail
 STAGE=$(mktemp -d /opt/flxbl/showcase.rollback.XXXXXX)
 tar -xzf /root/flxbl-showcase-backup-<timestamp>.tgz -C "$STAGE" --strip-components=1
-find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 ! -name hookboard -exec rm -rf {} +
+find /opt/flxbl/showcase -mindepth 1 -maxdepth 1 ! -name hookboard ! -name relaydesk ! -name fieldledger ! -name stockroom ! -name beacon -exec rm -rf {} +
 cp -a "$STAGE"/. /opt/flxbl/showcase/
 rm -rf "$STAGE"
 chown -R root:root /opt/flxbl/showcase && chmod -R a+rX /opt/flxbl/showcase
@@ -268,6 +280,105 @@ seed reads it for its v2 check; the demo login/data path is still exercised thro
 (`SHOWCASE_REGISTER_TRANSPORT=vps`, default) so the owner Mac's `register-ip` bucket (5/h) stays
 free for live probes; it falls back to the Mac transport on a 429.
 
+## 0.8 Phase-10 Beacon live hosting (25 Dec 2026) — realtime app + 1 workspace
+
+**What is live:** `https://showcase.getflxbl.com/beacon/` — the React 19 incident room on
+`@sarbu89/client/realtime` + `graphql-ws`, backed by **one** `SELF_HOST/ACTIVE` demo workspace,
+**Kestrel Systems — Live Ops**, schema `Beacon` v1.0.0 (`Incident` + `IncidentUpdate`, scalar
+`incidentId`, 0 relationships), six seeded incidents + ~12–14 updates. Public writable room with a
+24-signal soft cap; operator-only reset. CSP `connect-src 'self' wss://showcase.getflxbl.com;`,
+`@appAssets` includes `/beacon/assets/*`, `redir /beacon /beacon/ 308`, `handle /beacon/*` SPA
+fallback (`try_files {path} /beacon/index.html`). **No new reverse_proxy** — the existing four
+`backend:3000` proxies (incl. `/api/v1/dynamic-gql/*` for the WebSocket) and `/api/*` 404 are
+unchanged. Hub copy: **7 apps / 5 stacks / 5 live demos / 2 source-only**.
+**Not Dedicated-instance verified; not a production-readiness claim.**
+
+**Lead-run script set** (`~/Developer/flxbl-launch-audit-2026-12-24/phase10/qa/`):
+
+| Step | Script | Writes |
+|---|---|---|
+| Caddy backup + validate + reload/recreate **caddy only**; `/beacon` 308 probe | `live-beacon-caddy-apply.cjs` | `/root/Caddyfile.site.pre-beacon-<runId>` (600) |
+| 1 workspace: invite → register → DB activate → `SELF_HOST/ACTIVE` → schema `Beacon` v1.0.0 → seed | `live-beacon-provision.cjs` | DB rows (1 tenant/user/schema/invite), `phase10/qa/.beacon-demo-state.json` (600), `.beacon-seed-secrets/` (deleted) |
+| Hub backup tar + upload gallery + `beacon/`; **preserves** `hookboard/` + `relaydesk/`/`fieldledger/`/`stockroom/` | `live-beacon-deploy.cjs` | `/root/flxbl-showcase-backup-<runId>.tgz` (600), `/opt/flxbl/showcase/**` except the 4 preserved dirs |
+| HTTP/CSP/WS + **two real browser contexts** (create/ack/update/delete/reconnect-refetch) + smoke-row cleanup | `live-beacon-smoke.cjs` + `deploy/smoke.sh` | `phase10/qa/live-beacon-smoke-result.json`; creates then deletes `[smoke <runId>]` rows |
+| Operator reset (tenant-scoped delete + idempotent re-seed; verifies state/label first) | `live-beacon-reset.cjs` | `phase10/qa/live-beacon-reset-result.json`; re-seeds the Beacon workspace only |
+| Rollback (only if the window fails) | `live-beacon-rollback.cjs` | restores old hub + old Caddyfile, caddy-only recreate; DB untouched |
+| Local real-CSP dry-run (no live mutation, no SSH) | `live-beacon-local-dryrun.cjs` | temp staging + local caddy:2-alpine on `:5191`, `phase10/qa/live-beacon-local-dryrun-result.json` |
+| Shared helpers | `live-beacon-lib.cjs` | — |
+
+**Live order** (after lead's pre-change backup + `./upgrade.sh v0.8.0` with the new
+`/opt/flxbl/Caddyfile.site` overlaid; 35 migrations; 9 containers):
+
+```bash
+cd ~/Developer/flxbl-launch-audit-2026-12-24
+export PATH="$HOME/.nvm/versions/node/v24.24.0/bin:$PATH"
+
+# 1. Caddy: backup, validate, reload or recreate caddy ONLY (inode pitfall); /beacon -> 308 proves the new config
+node phase10/qa/live-beacon-caddy-apply.cjs --preflight-only
+node phase10/qa/live-beacon-caddy-apply.cjs
+
+# 2. Provision the one Beacon workspace + schema + seed (idempotent; state 0600)
+node phase10/qa/live-beacon-provision.cjs --preflight-only
+node phase10/qa/live-beacon-provision.cjs
+
+# 3. Static: pre-change hub tar, upload gallery + beacon, in-place replace preserving hookboard + prior apps
+node phase10/qa/live-beacon-deploy.cjs --preflight-only
+node phase10/qa/live-beacon-deploy.cjs
+
+# 4. Smoke: HTTP/CSP/WS + two-context real browser live event, then smoke-row cleanup
+BASE_URL=https://showcase.getflxbl.com bash deploy/smoke.sh
+node phase10/qa/live-beacon-smoke.cjs
+
+# 5. Only after green: W8/lead switch the landing Beacon card/live link and deploy landing.
+
+# Operator reset (optional; deletes + re-seeds only the Beacon workspace):
+node phase10/qa/live-beacon-reset.cjs --preflight-only
+node phase10/qa/live-beacon-reset.cjs
+
+# Rollback (only if the window is not green; do NOT half-host):
+node phase10/qa/live-beacon-rollback.cjs --preflight-only
+node phase10/qa/live-beacon-rollback.cjs
+```
+
+**Order notes:** step 1 must precede step 2 (the proxy/CSP must be live; the script asserts
+`/api/v1/auth/me` 401 and `/beacon` 308 before mutating). Provision seeds against
+`SHOWCASE_SEED_BASE` (default `https://api.getflxbl.com`), so it does not depend on the static
+upload. Do not run `deploy/smoke.sh` full mode before step 3 (`/beacon/` 404 until deployed).
+The Caddy reload closes open WebSockets; Beacon's reconnect → refetch path is exercised by the
+smoke's `forceDisconnect()` step.
+
+**Local real-CSP dry-run (no live mutation):**
+
+```bash
+bash deploy/build-apps.sh                                     # rebuilds all four app builds into deploy/site/
+node phase10/qa/live-beacon-local-dryrun.cjs                  # caddy validate+adapt, deploy/smoke.sh, HTTP/CSP/WS/seed via local Caddy :5191
+node phase10/qa/live-beacon-local-dryrun.cjs --with-browser   # + two-context Playwright if a local Beacon workspace is seeded
+```
+
+The dry-run wraps the **exact** showcase block from `deploy/Caddyfile.site` in a local `:5191`
+site (`auto_https off`, backend → `host.docker.internal:3001`, hookboard → local stub), starts
+`caddy:2-alpine`, and proves `/beacon` 308, `/beacon/` 200, `/beacon/assets/*` immutable, the CSP
+`connect-src` header, `/api` allow/deny, and an unauthenticated `graphql-transport-ws` handshake
+through the real block → 4401. It never touches the live VPS.
+
+**Backups / rollback:** the pre-change `pg_dump` + Caddyfile come from the lead's
+`live-phase10-prechange-backup.cjs`; the Beacon scripts add
+`/root/Caddyfile.site.pre-beacon-<runId>` and `/root/flxbl-showcase-backup-<runId>.tgz` (contains
+the old hub + hookboard + the three phase-8 app dirs). Rollback restores the old hub in place
+(never touches `hookboard/`, `relaydesk/`, `fieldledger/`, `stockroom/`; removes `beacon/`) and
+the old Caddyfile, then reloads/recreates **caddy only**. The DB is not reverted: the Beacon
+workspace stays inert and the 0600 state file is kept so a retry is idempotent. If landing was
+already switched to the Beacon live card, restore/redeploy landing from its pre-change backup
+too. Never restore the DB for an app-only rollback.
+
+**Writes / invariants:** provision inserts exactly one invite (`createdBy='w4-beacon-provision'`),
+one user, one tenant, one schema and flips that tenant's single `tenant_plans` row to
+`SELF_HOST/ACTIVE`; before/after snapshots assert every pre-existing tenant/plan/user/schema/
+invite row is unchanged and only our rows were added. The smoke's `[smoke <runId>]` Incident +
+IncidentUpdate rows are created through the room/API and removed via tenant-scoped
+`DELETE /api/v1/dynamic/<Entity>/batch`; counts must return to the pre-smoke baseline. No API
+key, webhook or second workspace is created.
+
 ## 1. What gets served (app-hosting bundle — live since 25 Dec 2026)
 
 One host, `https://showcase.getflxbl.com` (canonical plan; the landing site expects this shape via
@@ -279,6 +390,7 @@ One host, `https://showcase.getflxbl.com` (canonical plan; the landing site expe
 | `/relaydesk/` | RelayDesk — Svelte 5, hash routes | built `relaydesk/dist` |
 | `/fieldledger/` | FieldLedger — React 19, history routes + basename | built `fieldledger/dist` |
 | `/stockroom/` | Stockroom — vanilla TypeScript, hash routes | built `stockroom/dist` |
+| `/beacon/` | Beacon — React 19 realtime incident room (phase 10), SPA fallback | built `beacon/dist` |
 | `/api/*` | reverse proxy to the FLXBL API | `FLXBL_API_UPSTREAM` |
 | `/shots/*`, `/fonts/*` | gallery screenshots (24 Dec 2026) and self-hosted fonts | `gallery/` |
 
@@ -288,13 +400,17 @@ Serving the apps on the same origin as a `/api/*` Caddy proxy keeps them working
 setup, no app env config and no API keys in the browser**. The apps are built with Vite
 `--base=/<slug>/`; FieldLedger's `BrowserRouter` basename follows `import.meta.env.BASE_URL`;
 Stockroom's "Showcase hub" link resolves to `/` in a production build and `:5180` in dev.
+Beacon (phase 10) is built with `--base=/beacon/`, uses the same `/api` proxy for REST and the
+`graphql-transport-ws` WebSocket (`/api/v1/dynamic-gql/ws`), and needs only the CSP
+`connect-src 'self' wss://showcase.getflxbl.com;` plus its own SPA handle — no new reverse proxy.
 
 ShiftKind (Vue 3) and HireLoop (Preact) stay **repo-only** — not part of this public demo.
 
 **Hookboard is separate and already live** (see §0): built public-demo app at `/hookboard/` plus
 the receiver/BFF behind `/hookboard/api/*` and `/hookboard/hooks/*`. It is not part of this
-three-app bundle, has no `/api/*` proxy on the host (the browser only calls same-origin
-`/hookboard/api/demo/*`), and does not appear in §1–§8.
+three-app phase-8 bundle, has no `/api/*` proxy on the host (the browser only calls same-origin
+`/hookboard/api/demo/*`), and does not appear in §1–§8. Beacon is the phase-10 addition; its
+runbook is §0.8.
 
 ## 2. Prerequisites for the app subpaths (met for the 25 Dec 2026 phase-8 live deploy)
 
@@ -349,16 +465,17 @@ FieldLedger `dist/assets/index-BU14gu4r.js`, Stockroom `dist/assets/index-BMNdtu
 ## 4. Configure the gallery for "live" links
 
 `gallery/gallery.config.js` is the single switch. **The checked-in file since 25 Dec 2026 is the
-live phase-8 config:** `demoBaseUrl: 'https://showcase.getflxbl.com'`, `demosLive: true`, plus the
-explicit **`liveDemoUrls.hookboard: 'https://showcase.getflxbl.com/hookboard/'`**. The three
-original demo buttons therefore resolve to `https://showcase.getflxbl.com/<slug>/` with the label
-**Open live demo**; Hookboard resolves from its explicit URL; the topbar status becomes
-"Live demos · 4 apps · 2 source-only". ShiftKind and HireLoop have no button here — they stay
-source-only.
+live phase-10 config:** `demoBaseUrl: 'https://showcase.getflxbl.com'`, `demosLive: true`, plus the
+explicit **`liveDemoUrls.hookboard: 'https://showcase.getflxbl.com/hookboard/'`** and
+`localDemoUrls.beacon: 'http://localhost:5187/'`. RelayDesk, FieldLedger, Stockroom and Beacon
+resolve to `https://showcase.getflxbl.com/<slug>/` with the label **Open live demo**; Hookboard
+resolves from its explicit URL; the topbar status becomes
+"Live demos · 5 apps · 2 source-only". ShiftKind and HireLoop have no button here — they stay
+source-only. (Phase-10 Beacon hosting is §0.8; §0.6/§6 are the historical phase-6/8 record.)
 
 The pre-phase-8 defaults (`demoBaseUrl: ''`, `demosLive: false`, Hookboard-only live) were replaced
 by `configure-gallery.mjs --live`; `--reset` restores them for local-only work (on localhost the
-three buttons then say "Open local demo" and point at the Vite dev servers `:5181/:5182/:5185`; on
+buttons then say "Open local demo" and point at the Vite dev servers `:5181/:5182/:5185/:5187`; on
 any other host without `demoBaseUrl` they say "Live demo · not public yet" and link to the source
 — never a dead demo link). `gallery.js` resolves per slug — `liveDemoUrls[slug]`, then
 `demosLive` + `demoBaseUrl`, then the localhost fallback.

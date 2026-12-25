@@ -794,6 +794,8 @@ code {
   gap: clamp(24px, 3.4vw, 44px) clamp(24px, 4vw, 56px);
 }
 .how-card { border-top: 1px solid var(--rule-strong); padding-top: 16px; }
+/* Phase 10: five how-cards — the last (Subscriptions) spans both columns. */
+.how-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .how-card__num {
   font-family: var(--mono);
   font-size: 9.5px;

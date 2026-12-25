@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the three public showcase apps for subpath hosting and stage them in deploy/site/.
+# Build the public showcase apps for subpath hosting and stage them in deploy/site/.
 #
 #   bash deploy/build-apps.sh              # assumes node_modules are installed
 #   bash deploy/build-apps.sh --install    # runs `npm ci` in each app first
@@ -8,6 +8,7 @@
 #   deploy/site/relaydesk/    (built with --base=/relaydesk/)
 #   deploy/site/fieldledger/  (built with --base=/fieldledger/ — BrowserRouter basename follows BASE_URL)
 #   deploy/site/stockroom/    (built with --base=/stockroom/)
+#   deploy/site/beacon/       (built with --base=/beacon/ — realtime incident room, phase 10)
 #
 # Node 24 (see repo README). Requires network only for `--install` (packages: @sarbu89/client etc).
 set -euo pipefail
@@ -53,11 +54,12 @@ fi
 build_app relaydesk   'npm run build -- --base=/relaydesk/'
 build_app fieldledger 'npm run build -- --base=/fieldledger/'
 build_app stockroom   'npm run build -- --base=/stockroom/'
+build_app beacon      'npm run build -- --base=/beacon/'
 
 # Tiny marker so `docker compose` can see what is staged.
 {
   echo "built-at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  for slug in relaydesk fieldledger stockroom; do
+  for slug in relaydesk fieldledger stockroom beacon; do
     echo "$slug=$(find "$SITE/$slug" -type f | wc -l | tr -d ' ') files"
   done
 } > "$SITE/BUILD-INFO.txt"
